@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Screens · Lynch &amp; CAN SLIM</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f7f5; --surface-1: #ffffff; --border: #e4e4e0; --grid: #ececea;
+  --text-primary: #191919; --text-secondary: #666666; --text-muted: #8a8a8a;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  --good: #0aac23; --good-text: #006c10; --warning: #fbb315; --critical: #dc3c3d; --critical-text: #b42324;
+  --chip: #f0f0ee; --accent-bg: #e8f1fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #111111; --surface-1: #191919; --border: #2d2d2d; --grid: #262626;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --text-muted: #7a7a7a;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+    --good-text: #3ccf55; --critical-text: #f07374; --chip: #242424; --accent-bg: #16263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111; --surface-1: #191919; --border: #2d2d2d; --grid: #262626;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --text-muted: #7a7a7a;
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+  --good-text: #3ccf55; --critical-text: #f07374; --chip: #242424; --accent-bg: #16263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text-primary);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0 0 12px; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile .label { color: var(--text-secondary); font-size: 12px; }
+.tile .value { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.tile .note { color: var(--text-muted); font-size: 12px; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 17px; margin: 6px 0 4px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 16px; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 5px; border-radius: 1px; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.chart-wrap { position: relative; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none;
+  white-space: nowrap; z-index: 5; font-variant-numeric: tabular-nums; }
+.tip b { display: block; margin-bottom: 2px; }
+.changes ul { margin: 4px 0 10px; padding-left: 18px; }
+.changes li { margin: 2px 0; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--chip); color: var(--text-secondary); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 12px; flex-wrap: wrap; }
+.tabs button { border: 0; background: none; padding: 9px 14px; font: inherit; color: var(--text-secondary); cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--series-1); font-weight: 600; }
+.tabs .count { font-size: 11px; background: var(--chip); padding: 1px 6px; border-radius: 8px; margin-left: 4px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.filters input, .filters select { font: inherit; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface-1); color: var(--text-primary); }
+.filters label { display: inline-flex; gap: 6px; align-items: center; color: var(--text-secondary); }
+.desc { color: var(--text-secondary); font-size: 13px; margin: 0 0 10px; max-width: 900px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--surface-1); }
+th:hover { color: var(--text-primary); }
+th.l, td.l { text-align: left; }
+th .arr { font-size: 10px; margin-left: 2px; }
+tr:hover td { background: var(--accent-bg); }
+td a { color: var(--text-primary); font-weight: 600; text-decoration: none; }
+td a:hover { text-decoration: underline; }
+.nm { color: var(--text-secondary); max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+.ck { font-weight: 700; font-size: 13px; }
+.ck.y { color: var(--good-text); } .ck.n { color: var(--critical-text); } .ck.u { color: var(--text-muted); }
+.pos { color: var(--good-text); } .neg { color: var(--critical-text); }
+.pass { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; }
+.pass.y { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good-text); }
+.empty { padding: 28px; text-align: center; color: var(--text-secondary); }
+footer { margin-top: 24px; color: var(--text-muted); font-size: 12px; }
+.themebtn { font: inherit; font-size: 12px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary);
+  padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Stock Screens</h1>
+      <div class="sub">Peter Lynch &amp; CAN SLIM screens on the S&amp;P 500 · updated <span id="gen"></span></div>
+    </div>
+    <button class="themebtn" id="themeBtn">Toggle theme</button>
+  </header>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>S&amp;P 500 (SPY) trend, last 12 months</h2>
+      <div class="legend" id="spyLegend"></div>
+      <div class="chart-wrap" id="spyChart"></div>
+    </div>
+    <div class="card changes" id="changes"></div>
+  </section>
+
+  <section class="card">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <p class="desc" id="tabDesc"></p>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search ticker or name" aria-label="Search">
+      <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
+      <select id="cat" aria-label="Lynch category"><option value="">All Lynch categories</option></select>
+      <label><input type="checkbox" id="passOnly" checked> Passing only</label>
+      <span class="sub" id="rowCount"></span>
+    </div>
+    <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card" style="margin-top:16px" id="histCard">
+    <h2>Number of stocks passing each screen</h2>
+    <div class="legend" id="histLegend"></div>
+    <div class="chart-wrap" id="histChart"></div>
+  </section>
+
+  <footer>
+    Data: Yahoo Finance via yfinance. RS rating is a percentile within this universe, not all U.S. stocks as IBD's is.
+    Growth is the annual EPS CAGR over up to 3 years. These are automated screens, not investment advice.
+  </footer>
+</div>
+
+<script id="data" type="application/json">{{ data_json|safe }}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const S = D.stocks, C = D.config;
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, d = 1, suf = '') => v == null ? '–' : Number(v).toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d}) + suf;
+const signed = (v, d = 1, suf = '%') => v == null ? '–' : `<span class="${v >= 0 ? 'pos' : 'neg'}">${v > 0 ? '+' : ''}${fmt(v, d)}${suf}</span>`;
+const check = v => v === true ? '<span class="ck y" title="Pass">✓</span>' : v === false ? '<span class="ck n" title="Fail">✗</span>' : '<span class="ck u" title="No data">–</span>';
+
+$('#gen').textContent = new Date(D.generated).toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'});
+
+// Theme toggle
+$('#themeBtn').onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+  drawAll();
+};
+
+// ---------- Tiles ----------
+function tiles() {
+  const m = D.market;
+  const mColor = m.status.startsWith('Confirmed') ? 'var(--good)' : m.status.includes('pressure') ? 'var(--warning)' : 'var(--critical)';
+  const mIcon = m.status.startsWith('Confirmed') ? '▲' : m.status.includes('pressure') ? '◆' : '▼';
+  $('#tiles').innerHTML = `
+    <div class="card tile"><div class="label">Market direction (CAN SLIM "M")</div>
+      <div class="status"><span style="color:${mColor}">${mIcon}</span>${esc(m.status)}</div>
+      <div class="note">${m.distribution_days} distribution days in the last 25 sessions</div></div>
+    <div class="card tile"><div class="label">SPY</div><div class="value">$${fmt(m.price, 2)}</div>
+      <div class="note">${signed(m.ret_ytd)} YTD · 50-day avg $${fmt(m.dma50, 0)} · 200-day avg $${fmt(m.dma200, 0)}</div></div>
+    <div class="card tile"><div class="label">Pass the Lynch screen</div><div class="value">${D.counts.lynch}</div>
+      <div class="note">PEG ≤ ${C.lynch.max_peg}, growth ${C.lynch.min_growth}–${C.lynch.max_growth}%, debt/equity ≤ ${C.lynch.max_debt_to_equity}</div></div>
+    <div class="card tile"><div class="label">Pass the CAN SLIM screen</div><div class="value">${D.counts.canslim}</div>
+      <div class="note">C + A + N + L all pass, price above its 50-day average</div></div>
+    <div class="card tile"><div class="label">Stocks scored</div><div class="value">${D.counts.scored}</div>
+      <div class="note">of ${D.counts.universe} in universe + watchlist</div></div>`;
+}
+
+// ---------- Changes ----------
+function changes() {
+  const a = D.alerts, names = Object.fromEntries(S.map(s => [s.symbol, s.name]));
+  let h = '<h2>Changes since last update</h2>';
+  if (!D.history || D.history.length < 2) h += '<p class="sub">This is the first run. Changes appear here after the next update.</p>';
+  else if (!a.any) h += '<p class="sub">No stocks entered or left either screen.</p>';
+  else {
+    if (a.market) h += `<p><b>${esc(a.market)}</b></p>`;
+    for (const [label, ch] of Object.entries(a.screens)) {
+      if (!ch.added.length && !ch.removed.length) continue;
+      h += `<div><b>${label}</b><ul>` +
+        ch.added.map(s => `<li><span class="ck y">＋</span> <b>${s}</b> <span class="sub">${esc(names[s])}</span> entered</li>`).join('') +
+        ch.removed.map(s => `<li><span class="ck n">−</span> <b>${s}</b> <span class="sub">${esc(names[s] || '')}</span> dropped out</li>`).join('') + '</ul></div>';
+    }
+    if (a.watchlist.length) h += '<div><b>Watchlist</b><ul>' + a.watchlist.map(w => `<li>${esc(w)}</li>`).join('') + '</ul></div>';
+  }
+  const wl = S.filter(s => s.on_watchlist);
+  h += `<h2 style="margin-top:14px">Watchlist</h2><div>` + wl.map(s =>
+    `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--grid)">
+      <span><b>${s.symbol}</b> <span class="tag">${esc(s.lynch_category)}</span></span>
+      <span class="sub">Lynch ${s.lynch_score}/6 ${s.lynch_pass ? '<span class="pass y">PASS</span>' : ''} · CAN SLIM ${s.canslim_score}/7 ${s.canslim_pass ? '<span class="pass y">PASS</span>' : ''}</span></div>`).join('') + '</div>';
+  $('#changes').innerHTML = h;
+}
+
+// ---------- Line chart (shared) ----------
+function lineChart(el, legendEl, dates, series, opts = {}) {
+  const W = el.clientWidth || 700, H = opts.height || 260, m = {t: 10, r: 64, b: 24, l: 48};
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const vals = series.flatMap(s => s.values).filter(v => v != null);
+  let lo = opts.zero ? 0 : Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.06 || 1; if (!opts.zero) { lo -= pad; hi += pad; } else hi = Math.max(4, Math.ceil(hi * 1.1 / 4) * 4);
+  const x = i => m.l + (dates.length < 2 ? iw / 2 : i / (dates.length - 1) * iw);
+  const y = v => m.t + ih - (v - lo) / (hi - lo) * ih;
+  const ticks = 4, tv = [...Array(ticks + 1)].map((_, i) => lo + (hi - lo) * i / ticks);
+  let svg = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(opts.label || '')}">`;
+  tv.forEach(v => svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--grid')}"/>
+    <text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${opts.fmtY ? opts.fmtY(v) : fmt(v, 0)}</text>`);
+  const step = Math.max(1, Math.ceil(dates.length / 6));
+  dates.forEach((d, i) => { if (i % step === 0) svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${opts.fmtX ? opts.fmtX(d) : d}</text>`; });
+  series.forEach(s => {
+    let path = '', pen = false;
+    s.values.forEach((v, i) => { if (v == null) { pen = false; return; } path += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; });
+    svg += `<path d="${path}" fill="none" stroke="${css(s.color)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (dates.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.values[0])}" r="4" fill="${css(s.color)}"/>`;
+  });
+  // direct end labels, nudged apart
+  const ends = series.map(s => ({s, v: [...s.values].reverse().find(v => v != null)})).filter(e => e.v != null)
+    .map(e => ({...e, yy: y(e.v)})).sort((a, b) => a.yy - b.yy);
+  for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 13) ends[i].yy = ends[i - 1].yy + 13;
+  ends.forEach(e => svg += `<text x="${W - m.r + 6}" y="${e.yy + 4}" style="fill:${css('--text-primary')}">${esc(e.s.short || e.s.name)}</text>`);
+  svg += `<line id="xh" y1="${m.t}" y2="${m.t + ih}" stroke="${css('--text-muted')}" stroke-dasharray="3,3" style="display:none"/>`;
+  series.forEach((s, k) => svg += `<circle class="hd" data-k="${k}" r="4" fill="${css(s.color)}" stroke="${css('--surface-1')}" stroke-width="2" style="display:none"/>`);
+  svg += `<rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg><div class="tip"></div>`;
+  el.innerHTML = svg;
+  legendEl.innerHTML = series.map(s => `<span><i style="background:${css(s.color)}"></i>${esc(s.name)}</span>`).join('');
+  const sv = el.querySelector('svg'), tip = el.querySelector('.tip'), xh = sv.querySelector('#xh'), dots = sv.querySelectorAll('.hd');
+  sv.addEventListener('mousemove', ev => {
+    const r = sv.getBoundingClientRect(), px = ev.clientX - r.left;
+    const i = Math.max(0, Math.min(dates.length - 1, Math.round((px - m.l) / iw * (dates.length - 1))));
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.style.display = '';
+    dots.forEach(d => { const v = series[d.dataset.k].values[i]; if (v == null) { d.style.display = 'none'; return; }
+      d.setAttribute('cx', x(i)); d.setAttribute('cy', y(v)); d.style.display = ''; });
+    tip.innerHTML = `<b>${esc(dates[i])}</b>` + series.map(s => `<div><span class="dot" style="background:${css(s.color)};width:8px;height:8px"></span> ${esc(s.name)}: ${s.values[i] == null ? '–' : (opts.fmtTip ? opts.fmtTip(s.values[i]) : fmt(s.values[i], 2))}</div>`).join('');
+    tip.style.display = 'block';
+    const tx = x(i) + 12 + tip.offsetWidth > W ? x(i) - tip.offsetWidth - 12 : x(i) + 12;
+    tip.style.left = tx + 'px'; tip.style.top = (m.t + 4) + 'px';
+  });
+  sv.addEventListener('mouseleave', () => { tip.style.display = 'none'; xh.style.display = 'none'; dots.forEach(d => d.style.display = 'none'); });
+}
+
+const monthFmt = d => new Date(d + 'T00:00').toLocaleDateString(undefined, {month: 'short', year: '2-digit'});
+function drawAll() {
+  const sr = D.market.series;
+  lineChart($('#spyChart'), $('#spyLegend'), sr.dates, [
+    {name: 'SPY close', short: 'SPY', values: sr.close, color: '--series-1'},
+    {name: '50-day average', short: '50-day', values: sr.dma50, color: '--series-2'},
+    {name: '200-day average', short: '200-day', values: sr.dma200, color: '--series-3'},
+  ], {fmtX: monthFmt, fmtY: v => '$' + fmt(v, 0), fmtTip: v => '$' + fmt(v, 2), label: 'SPY price with 50 and 200 day averages'});
+  const h = D.history || [];
+  lineChart($('#histChart'), $('#histLegend'), h.map(r => r.date), [
+    {name: 'Peter Lynch', short: 'Lynch', values: h.map(r => r.lynch), color: '--series-1'},
+    {name: 'CAN SLIM', short: 'CAN SLIM', values: h.map(r => r.canslim), color: '--series-2'},
+  ], {height: 180, zero: true, fmtTip: v => fmt(v, 0), label: 'Count of stocks passing each screen over time'});
+  renderTable();
+}
+
+// ---------- Tables ----------
+function spark(vals) {
+  if (!vals || vals.length < 2) return '';
+  const w = 72, h = 20, lo = Math.min(...vals), hi = Math.max(...vals);
+  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * w).toFixed(1)},${(h - 2 - (v - lo) / ((hi - lo) || 1) * (h - 4)).toFixed(1)}`).join(' ');
+  return `<svg width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${css('--series-1')}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+}
+const base = [
+  {k: 'symbol', t: 'Ticker', l: 1, f: s => `<a href="https://finance.yahoo.com/quote/${s.symbol.replace('.', '-')}" target="_blank" rel="noopener">${s.symbol}</a>`},
+  {k: 'name', t: 'Name', l: 1, f: s => `<span class="nm" title="${esc(s.name)}">${esc(s.name)}</span>`},
+  {k: 'price', t: 'Price', f: s => fmt(s.price, 2)},
+  {k: 'spark', t: '6 months', sort: false, f: s => spark(s.spark)},
+];
+const TABS = {
+  lynch: {
+    label: 'Peter Lynch', pass: 'lynch_pass', defaultSort: ['peg', 1],
+    desc: `From <i>One Up on Wall Street</i>: growth at a reasonable price. PEG = P/E ÷ EPS growth (under 1 is attractive, under 0.5 is excellent).
+      Lynch ratio = (growth + dividend yield) ÷ P/E (1.5 is good, 2 or more is excellent). A stock passes when it is a fast grower or a stalwart
+      with growth of ${C.lynch.min_growth}–${C.lynch.max_growth}%, PEG ≤ ${C.lynch.max_peg}, and debt/equity ≤ ${C.lynch.max_debt_to_equity}.`,
+    cols: [...base,
+      {k: 'lynch_category', t: 'Category', l: 1, f: s => `<span class="tag">${esc(s.lynch_category)}</span>`},
+      {k: 'pe', t: 'P/E', f: s => fmt(s.pe)},
+      {k: 'eps_cagr', t: 'EPS growth', f: s => signed(s.eps_cagr)},
+      {k: 'peg', t: 'PEG', f: s => fmt(s.peg, 2)},
+      {k: 'lynch_ratio', t: 'Lynch ratio', f: s => fmt(s.lynch_ratio, 2)},
+      {k: 'div_yield', t: 'Yield', f: s => fmt(s.div_yield, 2, '%')},
+      {k: 'debt_to_equity', t: 'Debt/equity', f: s => fmt(s.debt_to_equity, 2)},
+      {k: 'net_cash_pct_mcap', t: 'Net cash % of market cap', f: s => signed(s.net_cash_pct_mcap, 0)},
+      {k: 'market_cap_b', t: 'Market cap ($B)', f: s => fmt(s.market_cap_b, 0)},
+      ...['growth', 'peg', 'lynch_ratio', 'debt', 'net_cash'].map(c => ({k: 'ly_' + c, t: {growth: 'Growth', peg: 'PEG', lynch_ratio: 'Ratio', debt: 'Debt', net_cash: 'Cash'}[c], f: s => check(s['ly_' + c])})),
+      {k: 'lynch_score', t: 'Score', f: s => `${s.lynch_score}/6`},
+    ]},
+  canslim: {
+    label: 'CAN SLIM', pass: 'canslim_pass', defaultSort: ['rs_rating', -1],
+    desc: `William O'Neil's method, the basis of MarketSmith and IBD. <b>C</b>: latest quarter EPS up ≥ ${C.canslim.c_min_quarterly_eps_growth}% year over year.
+      <b>A</b>: annual EPS growth ≥ ${C.canslim.a_min_annual_eps_growth}% with ROE ≥ ${C.canslim.a_min_roe}%. <b>N</b>: within ${C.canslim.n_max_pct_off_high}% of the 52-week high.
+      <b>S</b>: 50-day up/down volume ≥ ${C.canslim.s_min_updown_volume}. <b>L</b>: RS rating ≥ ${C.canslim.l_min_rs_rating}. <b>I</b>: institutional ownership ≥ ${C.canslim.i_min_institutional}%.
+      <b>M</b>: market direction. A stock passes when C, A, N and L pass and its price is above the 50-day average.`,
+    cols: [...base,
+      {k: 'rs_rating', t: 'RS rating', f: s => s.rs_rating ?? '–'},
+      {k: 'eps_q_yoy', t: 'EPS last qtr', f: s => signed(s.eps_q_yoy, 0)},
+      {k: 'eps_cagr', t: 'EPS annual', f: s => signed(s.eps_cagr)},
+      {k: 'rev_growth', t: 'Sales growth', f: s => signed(s.rev_growth, 0)},
+      {k: 'roe', t: 'ROE', f: s => fmt(s.roe, 0, '%')},
+      {k: 'pct_off_high', t: '% off high', f: s => fmt(s.pct_off_high, 1, '%')},
+      {k: 'updown_vol', t: 'Up/down volume', f: s => fmt(s.updown_vol, 2)},
+      {k: 'inst_pct', t: 'Institutions', f: s => fmt(s.inst_pct, 0, '%')},
+      ...'CANSLIM'.split('').map(c => ({k: 'cs_' + c, t: c, f: s => check(s['cs_' + c])})),
+      {k: 'canslim_score', t: 'Score', f: s => `${s.canslim_score}/7`},
+    ]},
+  watch: {
+    label: 'Watchlist', filter: s => s.on_watchlist, defaultSort: ['symbol', 1],
+    desc: 'Your tickers from config.yaml, scored against both models whether or not they pass.',
+    cols: [...base,
+      {k: 'lynch_category', t: 'Lynch category', l: 1, f: s => `<span class="tag">${esc(s.lynch_category)}</span>`},
+      {k: 'peg', t: 'PEG', f: s => fmt(s.peg, 2)},
+      {k: 'lynch_score', t: 'Lynch score', f: s => `${s.lynch_score}/6`},
+      {k: 'lynch_pass', t: 'Lynch', f: s => s.lynch_pass ? '<span class="pass y">PASS</span>' : '–'},
+      {k: 'rs_rating', t: 'RS rating', f: s => s.rs_rating ?? '–'},
+      {k: 'pct_off_high', t: '% off high', f: s => fmt(s.pct_off_high, 1, '%')},
+      {k: 'canslim_score', t: 'CAN SLIM score', f: s => `${s.canslim_score}/7`},
+      {k: 'canslim_pass', t: 'CAN SLIM', f: s => s.canslim_pass ? '<span class="pass y">PASS</span>' : '–'},
+    ]},
+  all: {
+    label: 'All stocks', defaultSort: ['market_cap_b', -1],
+    desc: 'Every scored stock with headline metrics from both models.',
+    cols: [...base,
+      {k: 'sector', t: 'Sector', l: 1, f: s => esc(s.sector || '–')},
+      {k: 'market_cap_b', t: 'Market cap ($B)', f: s => fmt(s.market_cap_b, 0)},
+      {k: 'pe', t: 'P/E', f: s => fmt(s.pe)},
+      {k: 'peg', t: 'PEG', f: s => fmt(s.peg, 2)},
+      {k: 'rs_rating', t: 'RS rating', f: s => s.rs_rating ?? '–'},
+      {k: 'ret_12m', t: '12-month return', f: s => signed(s.ret_12m == null ? null : s.ret_12m * 100, 0)},
+      {k: 'lynch_score', t: 'Lynch score', f: s => `${s.lynch_score}/6`},
+      {k: 'canslim_score', t: 'CAN SLIM score', f: s => `${s.canslim_score}/7`},
+    ]},
+};
+let tab = 'lynch', sort = {...Object.fromEntries(Object.entries(TABS).map(([k, v]) => [k, v.defaultSort]))};
+
+$('#tabs').innerHTML = Object.entries(TABS).map(([k, v]) => {
+  const n = v.pass ? S.filter(s => s[v.pass]).length : v.filter ? S.filter(v.filter).length : S.length;
+  return `<button role="tab" data-t="${k}" aria-selected="${k === tab}">${v.label}<span class="count">${n}</span></button>`;
+}).join('');
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t;
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === tab)); renderTable(); };
+[...new Set(S.map(s => s.sector).filter(Boolean))].sort().forEach(s => $('#sector').insertAdjacentHTML('beforeend', `<option>${esc(s)}</option>`));
+[...new Set(S.map(s => s.lynch_category))].sort().forEach(s => $('#cat').insertAdjacentHTML('beforeend', `<option>${esc(s)}</option>`));
+['#q', '#sector', '#cat', '#passOnly'].forEach(id => $(id).addEventListener('input', renderTable));
+
+function renderTable() {
+  const T = TABS[tab], q = $('#q').value.trim().toLowerCase();
+  $('#tabDesc').innerHTML = T.desc;
+  $('#passOnly').parentElement.style.display = T.pass ? '' : 'none';
+  let rows = S.filter(s =>
+    (!T.filter || T.filter(s)) && (!T.pass || !$('#passOnly').checked || s[T.pass]) &&
+    (!q || s.symbol.toLowerCase().includes(q) || (s.name || '').toLowerCase().includes(q)) &&
+    (!$('#sector').value || s.sector === $('#sector').value) && (!$('#cat').value || s.lynch_category === $('#cat').value));
+  const [sk, dir] = sort[tab];
+  rows.sort((a, b) => {
+    let x = a[sk], y = b[sk];
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+    if (typeof x === 'boolean') { x = +x; y = +y; }
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir;
+  });
+  $('#rowCount').textContent = `${rows.length} stock${rows.length === 1 ? '' : 's'}`;
+  $('#tbl thead').innerHTML = '<tr>' + T.cols.map(c => `<th class="${c.l ? 'l' : ''}" data-k="${c.sort === false ? '' : c.k}">${c.t}${sk === c.k ? `<span class="arr">${dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('') + '</tr>';
+  $('#tbl tbody').innerHTML = rows.length ? rows.map(s => '<tr>' + T.cols.map(c => `<td class="${c.l ? 'l' : ''}">${c.f(s)}</td>`).join('') + '</tr>').join('')
+    : `<tr><td colspan="${T.cols.length}" class="empty">No stocks match. ${T.pass && $('#passOnly').checked ? 'Clear “Passing only” to see near misses.' : ''}</td></tr>`;
+}
+$('#tbl').addEventListener('click', e => {
+  const th = e.target.closest('th'); if (!th || !th.dataset.k) return;
+  const k = th.dataset.k, [sk, dir] = sort[tab];
+  sort[tab] = [k, sk === k ? -dir : (['symbol', 'name', 'sector', 'lynch_category', 'peg', 'pct_off_high', 'pe', 'debt_to_equity'].includes(k) ? 1 : -1)];
+  renderTable();
+});
+
+tiles(); changes(); drawAll();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+</script>
+</body>
+</html>

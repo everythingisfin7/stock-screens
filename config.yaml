@@ -1,0 +1,31 @@
+# Stock screening dashboard configuration.
+# Edit thresholds here; the nightly GitHub Action picks up changes automatically.
+
+universe: sp500            # sp500 | watchlist_only
+watchlist:                 # your own tickers, always scored against both models
+  - AAPL
+  - MSFT
+  - NVDA
+  - COST
+  - DECK
+
+lynch:
+  min_growth: 10           # % EPS growth (Lynch liked 20-25%; avoid "too hot" >50%)
+  max_growth: 50
+  max_peg: 1.0             # P/E divided by growth rate
+  min_lynch_ratio: 1.5     # (growth + dividend yield) / P/E  — 2.0+ is "excellent"
+  max_debt_to_equity: 0.8  # total debt / equity (0.8 = 80%)
+  min_market_cap_b: 1      # $ billions
+
+canslim:
+  c_min_quarterly_eps_growth: 25   # % latest quarter EPS vs same quarter a year ago
+  a_min_annual_eps_growth: 25      # % annual EPS CAGR over up to 3 years
+  a_min_roe: 17                    # % return on equity
+  n_max_pct_off_high: 15           # within X% of 52-week high
+  s_min_updown_volume: 1.0         # 50-day up-volume / down-volume ratio
+  l_min_rs_rating: 80              # 1-99 percentile of weighted 12-month performance
+  i_min_institutional: 30          # % shares held by institutions
+
+alerts:
+  github_issue: true       # open an issue (GitHub emails you) when screen membership changes
+  email: false             # also send via SMTP if SMTP_* secrets are configured

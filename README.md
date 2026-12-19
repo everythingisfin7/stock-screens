@@ -1,0 +1,72 @@
+# Stock Screens: Peter Lynch & CAN SLIM
+
+A self-updating dashboard that screens the S&P 500 (plus your watchlist) every weekday evening using
+**Peter Lynch's** growth-at-a-reasonable-price rules and a **CAN SLIM / MarketSmith-style** growth-leader screen.
+It runs free on GitHub Actions, publishes to GitHub Pages, and opens a GitHub issue (which GitHub emails to you)
+whenever a stock enters or leaves a screen.
+
+## What it computes
+
+**Peter Lynch** (*One Up on Wall Street*)
+| Metric | Definition | Default rule |
+|---|---|---|
+| EPS growth | Annual EPS CAGR over up to 3 years | 10–50% (Lynch avoided "too hot" growth) |
+| PEG | P/E ÷ growth | ≤ 1.0 |
+| Lynch ratio | (growth + dividend yield) ÷ P/E | ≥ 1.5 (2+ is excellent) |
+| Debt/equity | Total debt ÷ equity | ≤ 0.8 |
+| Net cash | (cash − debt) ÷ market cap | > 0 (bonus) |
+| Category | Slow grower, Stalwart, Fast grower, Cyclical, Turnaround, Asset play | Only fast growers and stalwarts can pass |
+
+**CAN SLIM** (William O'Neil, IBD/MarketSmith)
+| Letter | Implementation | Default rule |
+|---|---|---|
+| C | Latest quarter EPS vs. the same quarter a year earlier | ≥ 25% |
+| A | Annual EPS CAGR (3 years) and ROE | ≥ 25% and ROE ≥ 17% |
+| N | Distance from the 52-week high (proxy for new highs and breakouts) | within 15% |
+| S | 50-day up-volume ÷ down-volume | ≥ 1.0 |
+| L | RS rating: percentile of 0.4×3-month + 0.2×6, 9 and 12-month returns | ≥ 80 |
+| I | Institutional ownership | ≥ 30% |
+| M | SPY vs. its 50/200-day averages, plus distribution days in the last 25 sessions | Confirmed uptrend / under pressure / correction |
+
+A stock passes CAN SLIM when **C, A, N and L** all pass and its price is above the 50-day average. M is shown
+as a separate banner, so the list stays useful during corrections. Every threshold lives in `config.yaml`.
+
+## Setup (about 5 minutes)
+
+1. Push this folder to a new GitHub repository.
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+3. **Actions → Update stock screens → Run workflow** for the first build. After that it runs at 22:17 UTC every weekday.
+4. Your dashboard is at `https://<user>.github.io/<repo>/`.
+
+**Alerts:** issues are on by default; watch the repo (or keep notifications on) to get them by email.
+For direct email, set `alerts.email: true` and add the repo secrets `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
+`SMTP_PASS` and `ALERT_TO`. For Gmail, use an app password.
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+python -m screener.run              # full S&P 500, about 3 minutes
+python -m screener.run --limit 40   # quick test: 40 tickers + watchlist
+open site/index.html
+```
+
+## Layout
+
+```
+config.yaml           thresholds + watchlist
+screener/data.py      universe (S&P 500 list), prices and fundamentals from yfinance, with a cache
+screener/metrics.py   per-stock metrics, RS rating, market direction
+screener/screens.py   Lynch + CAN SLIM rules
+screener/alerts.py    change detection, issue/email text
+screener/run.py       pipeline → data/latest.json, data/history/, site/index.html
+templates/            dashboard (single static HTML page, data embedded)
+```
+
+## Caveats
+
+- Yahoo data via yfinance is unofficial. Occasional gaps are filled from the last cached value.
+- The RS rating ranks against the S&P 500 only. IBD ranks against about 6,000 stocks, so the numbers are not directly comparable.
+- MarketSmith's proprietary ratings (Composite, EPS rating, A/D, base patterns) are approximated, not reproduced.
+- The data layer is isolated in `screener/data.py`. A paid source, such as a Finviz Elite CSV export or Financial Modeling Prep, can replace it.
+- These are automated screens, not investment advice.

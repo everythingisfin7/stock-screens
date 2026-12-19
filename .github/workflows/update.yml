@@ -1,0 +1,76 @@
+name: Update stock screens
+
+on:
+  schedule:
+    - cron: "17 22 * * 1-5"   # 22:17 UTC on weekdays, after the U.S. market close
+  workflow_dispatch:           # "Run workflow" button for an on-demand refresh
+  push:
+    branches: [main]
+    paths: ["config.yaml", "templates/**", "screener/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: screens
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Restore fundamentals cache (fallback when Yahoo rate-limits a ticker)
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: fundamentals-${{ github.run_id }}
+          restore-keys: fundamentals-
+
+      - name: Run screens
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+        run: python -m screener.run
+
+      - name: Commit data snapshot
+        run: |
+          git config user.name "screens-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json data/history
+          git diff --cached --quiet || git commit -m "Screens update $(date -u +%F)"
+          git push
+
+      - name: Open an issue for screen changes
+        if: hashFiles('data/alerts.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q "github_issue: true" config.yaml; then
+            gh issue create --title "Screen changes $(date -u +%F)" --body-file data/alerts.md
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
