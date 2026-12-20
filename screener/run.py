@@ -118,6 +118,9 @@ def render(payload: dict) -> None:
     site.mkdir(exist_ok=True)
     (site / "index.html").write_text(html)
     shutil.copy(ROOT / "data/latest.json", site / "latest.json")
+    report = ROOT / "data/backtest/report.html"
+    if report.exists():
+        shutil.copy(report, site / "backtest.html")
     log.info("rendered site/index.html")
 
 

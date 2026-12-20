@@ -46,6 +46,24 @@ breakout on an actionable stock triggers an alert.
 A stock passes CAN SLIM when **C, A, N and L** all pass and its price is above the 50-day average. M is shown
 as a separate banner, so the list stays useful during corrections. Every threshold lives in `config.yaml`.
 
+## Backtest
+
+`python -m screener.backtest` replays the base-breakout detector over 10 years of daily prices for the S&P 1500,
+then writes `data/backtest/report.html`, published as **backtest.html** next to the dashboard. It also writes
+`summary.json` and `signals.csv`, which lists every breakout with its outcome.
+
+- **No look-ahead:** each breakout is detected using prices up to breakout day only, then bought at that day's close.
+- **Exits (defaults):** 8% stop, 20% profit target, or 6 months, whichever comes first. If a stock gaps past a level,
+  the trade fills at the open. Change them with `--stop`, `--target` and `--max-hold`.
+- **Results:** win rate, expectancy, average win and loss, profit factor, and 3-month return against SPY. Broken down
+  by pattern, volume confirmation, RS rating, market direction, index and year. Also a 10-slot portfolio of actionable
+  signals against SPY: CAGR, maximum drawdown and an equity curve.
+- **Limits:** only today's index members are tested (survivorship bias), and only the price-based parts of CAN SLIM
+  (the base, volume, RS rating and market direction). Yahoo has no point-in-time history for earnings and other fundamentals.
+
+Run it from **Actions → Backtest base breakouts → Run workflow**, where you can change the years, stop and target.
+It also runs monthly. A run takes about 15 minutes.
+
 ## Setup (about 5 minutes)
 
 1. Push this folder to a new GitHub repository.

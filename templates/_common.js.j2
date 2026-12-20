@@ -1,0 +1,53 @@
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, d = 1, suf = '') => v == null ? '–' : Number(v).toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d}) + suf;
+const check = v => v === true ? '<span class="ck y" title="Pass">✓</span>' : v === false ? '<span class="ck n" title="Fail">✗</span>' : '<span class="ck u" title="No data">–</span>';
+const signed = (v, d = 1, suf = '%') => v == null ? '–' : `<span class="${v >= 0 ? 'pos' : 'neg'}">${v > 0 ? '+' : ''}${fmt(v, d)}${suf}</span>`;
+
+// ---------- Line chart (shared) ----------
+function lineChart(el, legendEl, dates, series, opts = {}) {
+  const W = el.clientWidth || 700, H = opts.height || 260, m = {t: 10, r: 64, b: 24, l: 48};
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const vals = series.flatMap(s => s.values).filter(v => v != null);
+  let lo = opts.zero ? 0 : Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.06 || 1; if (!opts.zero) { lo -= pad; hi += pad; } else hi = Math.max(4, Math.ceil(hi * 1.1 / 4) * 4);
+  const x = i => m.l + (dates.length < 2 ? iw / 2 : i / (dates.length - 1) * iw);
+  const y = v => m.t + ih - (v - lo) / (hi - lo) * ih;
+  const ticks = 4, tv = [...Array(ticks + 1)].map((_, i) => lo + (hi - lo) * i / ticks);
+  let svg = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(opts.label || '')}">`;
+  tv.forEach(v => svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--grid')}"/>
+    <text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${opts.fmtY ? opts.fmtY(v) : fmt(v, 0)}</text>`);
+  const step = Math.max(1, Math.ceil(dates.length / 6));
+  dates.forEach((d, i) => { if (i % step === 0) svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${opts.fmtX ? opts.fmtX(d) : d}</text>`; });
+  series.forEach(s => {
+    let path = '', pen = false;
+    s.values.forEach((v, i) => { if (v == null) { pen = false; return; } path += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; });
+    svg += `<path d="${path}" fill="none" stroke="${css(s.color)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (dates.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.values[0])}" r="4" fill="${css(s.color)}"/>`;
+  });
+  // direct end labels, nudged apart
+  const ends = series.map(s => ({s, v: [...s.values].reverse().find(v => v != null)})).filter(e => e.v != null)
+    .map(e => ({...e, yy: y(e.v)})).sort((a, b) => a.yy - b.yy);
+  for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 13) ends[i].yy = ends[i - 1].yy + 13;
+  ends.forEach(e => svg += `<text x="${W - m.r + 6}" y="${e.yy + 4}" style="fill:${css('--text-primary')}">${esc(e.s.short || e.s.name)}</text>`);
+  svg += `<line id="xh" y1="${m.t}" y2="${m.t + ih}" stroke="${css('--text-muted')}" stroke-dasharray="3,3" style="display:none"/>`;
+  series.forEach((s, k) => svg += `<circle class="hd" data-k="${k}" r="4" fill="${css(s.color)}" stroke="${css('--surface-1')}" stroke-width="2" style="display:none"/>`);
+  svg += `<rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg><div class="tip"></div>`;
+  el.innerHTML = svg;
+  legendEl.innerHTML = series.map(s => `<span><i style="background:${css(s.color)}"></i>${esc(s.name)}</span>`).join('');
+  const sv = el.querySelector('svg'), tip = el.querySelector('.tip'), xh = sv.querySelector('#xh'), dots = sv.querySelectorAll('.hd');
+  sv.addEventListener('mousemove', ev => {
+    const r = sv.getBoundingClientRect(), px = ev.clientX - r.left;
+    const i = Math.max(0, Math.min(dates.length - 1, Math.round((px - m.l) / iw * (dates.length - 1))));
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.style.display = '';
+    dots.forEach(d => { const v = series[d.dataset.k].values[i]; if (v == null) { d.style.display = 'none'; return; }
+      d.setAttribute('cx', x(i)); d.setAttribute('cy', y(v)); d.style.display = ''; });
+    tip.innerHTML = `<b>${esc(dates[i])}</b>` + series.map(s => `<div><span class="dot" style="background:${css(s.color)};width:8px;height:8px"></span> ${esc(s.name)}: ${s.values[i] == null ? '–' : (opts.fmtTip ? opts.fmtTip(s.values[i]) : fmt(s.values[i], 2))}</div>`).join('');
+    tip.style.display = 'block';
+    const tx = x(i) + 12 + tip.offsetWidth > W ? x(i) - tip.offsetWidth - 12 : x(i) + 12;
+    tip.style.left = tx + 'px'; tip.style.top = (m.t + 4) + 'px';
+  });
+  sv.addEventListener('mouseleave', () => { tip.style.display = 'none'; xh.style.display = 'none'; dots.forEach(d => d.style.display = 'none'); });
+}
+

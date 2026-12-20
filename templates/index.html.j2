@@ -4,92 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stock Screens · Lynch &amp; CAN SLIM</title>
-<style>
-:root {
-  color-scheme: light;
-  --bg: #f7f7f5; --surface-1: #ffffff; --border: #e4e4e0; --grid: #ececea;
-  --text-primary: #191919; --text-secondary: #666666; --text-muted: #8a8a8a;
-  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
-  --good: #0aac23; --good-text: #006c10; --warning: #fbb315; --critical: #dc3c3d; --critical-text: #b42324;
-  --chip: #f0f0ee; --accent-bg: #e8f1fc;
-}
-@media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) {
-    color-scheme: dark;
-    --bg: #111111; --surface-1: #191919; --border: #2d2d2d; --grid: #262626;
-    --text-primary: #efefef; --text-secondary: #9c9c9c; --text-muted: #7a7a7a;
-    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
-    --good-text: #3ccf55; --critical-text: #f07374; --chip: #242424; --accent-bg: #16263a;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #111111; --surface-1: #191919; --border: #2d2d2d; --grid: #262626;
-  --text-primary: #efefef; --text-secondary: #9c9c9c; --text-muted: #7a7a7a;
-  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
-  --good-text: #3ccf55; --critical-text: #f07374; --chip: #242424; --accent-bg: #16263a;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text-primary);
-  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-.wrap { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.01em; }
-h2 { font-size: 15px; margin: 0 0 12px; }
-.sub { color: var(--text-secondary); font-size: 13px; }
-.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
-.tile .label { color: var(--text-secondary); font-size: 12px; }
-.tile .value { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0; }
-.tile .note { color: var(--text-muted); font-size: 12px; }
-.status { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 17px; margin: 6px 0 4px; }
-.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
-.grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 16px; }
-@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
-.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; flex-wrap: wrap; }
-.legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 5px; border-radius: 1px; }
-svg text { fill: var(--text-secondary); font-size: 11px; }
-.chart-wrap { position: relative; }
-.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
-  border-radius: 6px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none;
-  white-space: nowrap; z-index: 5; font-variant-numeric: tabular-nums; }
-.tip b { display: block; margin-bottom: 2px; }
-.changes ul { margin: 4px 0 10px; padding-left: 18px; }
-.changes li { margin: 2px 0; }
-.tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--chip); color: var(--text-secondary); }
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 12px; flex-wrap: wrap; }
-.tabs button { border: 0; background: none; padding: 9px 14px; font: inherit; color: var(--text-secondary); cursor: pointer;
-  border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--series-1); font-weight: 600; }
-.tabs .count { font-size: 11px; background: var(--chip); padding: 1px 6px; border-radius: 8px; margin-left: 4px; }
-.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
-.filters input, .filters select { font: inherit; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px;
-  background: var(--surface-1); color: var(--text-primary); }
-.filters label { display: inline-flex; gap: 6px; align-items: center; color: var(--text-secondary); }
-.desc { color: var(--text-secondary); font-size: 13px; margin: 0 0 10px; max-width: 900px; }
-.tablewrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
-th { font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--surface-1); }
-th:hover { color: var(--text-primary); }
-th.l, td.l { text-align: left; }
-th .arr { font-size: 10px; margin-left: 2px; }
-tr:hover td { background: var(--accent-bg); }
-td a { color: var(--text-primary); font-weight: 600; text-decoration: none; }
-td a:hover { text-decoration: underline; }
-.nm { color: var(--text-secondary); max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
-.ck { font-weight: 700; font-size: 13px; }
-.ck.y { color: var(--good-text); } .ck.n { color: var(--critical-text); } .ck.u { color: var(--text-muted); }
-.pos { color: var(--good-text); } .neg { color: var(--critical-text); }
-.pass { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; }
-.pass.y { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good-text); }
-.st { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-primary); }
-.st i { font-style: normal; font-size: 11px; width: 12px; text-align: center; }
-.empty { padding: 28px; text-align: center; color: var(--text-secondary); }
-footer { margin-top: 24px; color: var(--text-muted); font-size: 12px; }
-.themebtn { font: inherit; font-size: 12px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary);
-  padding: 5px 10px; border-radius: 6px; cursor: pointer; }
-</style>
+{% include "_style.html.j2" %}
 </head>
 <body>
 <div class="wrap">
@@ -98,7 +13,8 @@ footer { margin-top: 24px; color: var(--text-muted); font-size: 12px; }
       <h1>Stock Screens</h1>
       <div class="sub">Peter Lynch &amp; CAN SLIM screens on the <span id="uniName">S&amp;P 1500</span> · updated <span id="gen"></span></div>
     </div>
-    <button class="themebtn" id="themeBtn">Toggle theme</button>
+    <div style="display:flex;gap:8px"><a class="themebtn" href="backtest.html" style="text-decoration:none">Backtest →</a>
+    <button class="themebtn" id="themeBtn">Toggle theme</button></div>
   </header>
 
   <section class="tiles" id="tiles"></section>
@@ -142,11 +58,7 @@ footer { margin-top: 24px; color: var(--text-muted); font-size: 12px; }
 <script>
 const D = JSON.parse(document.getElementById('data').textContent);
 const S = D.stocks, C = D.config;
-const $ = s => document.querySelector(s);
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt = (v, d = 1, suf = '') => v == null ? '–' : Number(v).toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d}) + suf;
-const signed = (v, d = 1, suf = '%') => v == null ? '–' : `<span class="${v >= 0 ? 'pos' : 'neg'}">${v > 0 ? '+' : ''}${fmt(v, d)}${suf}</span>`;
+{% include "_common.js.j2" %}
 const STATUS = {
   'Breakout': ['▲', '--good'], 'In buy zone': ['●', '--good'], 'Near pivot': ['◆', '--warning'],
   'Forming': ['○', '--text-muted'], 'Extended': ['↗', '--series-2'], 'Back below pivot': ['▼', '--warning'],
@@ -163,7 +75,6 @@ function baseChart(s) {
   const bo = b.breakout_at != null ? `<circle cx="${X(b.breakout_at)}" cy="${Y(v[b.breakout_at])}" r="3" fill="${css('--good')}" stroke="${css('--surface-1')}" stroke-width="1.5"/>` : '';
   return `<svg width="${w}" height="${h}" role="img" aria-label="${esc(s.base_pattern)}, pivot ${fmt(s.pivot, 2)}">${band}${piv}<polyline points="${v.map((x, i) => X(i) + ',' + Y(x)).join(' ')}" fill="none" stroke="${css('--series-1')}" stroke-width="1.5" stroke-linejoin="round"/>${bo}</svg>`;
 }
-const check = v => v === true ? '<span class="ck y" title="Pass">✓</span>' : v === false ? '<span class="ck n" title="Fail">✗</span>' : '<span class="ck u" title="No data">–</span>';
 
 $('#gen').textContent = new Date(D.generated).toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'});
 
@@ -224,52 +135,6 @@ function changes() {
       <span><b>${s.symbol}</b> <span class="tag">${esc(s.lynch_category)}</span></span>
       <span class="sub">Lynch ${s.lynch_score}/6 ${s.lynch_pass ? '<span class="pass y">PASS</span>' : ''} · CAN SLIM ${s.canslim_score}/7 ${s.canslim_pass ? '<span class="pass y">PASS</span>' : ''}</span></div>`).join('') + '</div>';
   $('#changes').innerHTML = h;
-}
-
-// ---------- Line chart (shared) ----------
-function lineChart(el, legendEl, dates, series, opts = {}) {
-  const W = el.clientWidth || 700, H = opts.height || 260, m = {t: 10, r: 64, b: 24, l: 48};
-  const iw = W - m.l - m.r, ih = H - m.t - m.b;
-  const vals = series.flatMap(s => s.values).filter(v => v != null);
-  let lo = opts.zero ? 0 : Math.min(...vals), hi = Math.max(...vals);
-  const pad = (hi - lo) * 0.06 || 1; if (!opts.zero) { lo -= pad; hi += pad; } else hi = Math.max(4, Math.ceil(hi * 1.1 / 4) * 4);
-  const x = i => m.l + (dates.length < 2 ? iw / 2 : i / (dates.length - 1) * iw);
-  const y = v => m.t + ih - (v - lo) / (hi - lo) * ih;
-  const ticks = 4, tv = [...Array(ticks + 1)].map((_, i) => lo + (hi - lo) * i / ticks);
-  let svg = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(opts.label || '')}">`;
-  tv.forEach(v => svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--grid')}"/>
-    <text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${opts.fmtY ? opts.fmtY(v) : fmt(v, 0)}</text>`);
-  const step = Math.max(1, Math.ceil(dates.length / 6));
-  dates.forEach((d, i) => { if (i % step === 0) svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${opts.fmtX ? opts.fmtX(d) : d}</text>`; });
-  series.forEach(s => {
-    let path = '', pen = false;
-    s.values.forEach((v, i) => { if (v == null) { pen = false; return; } path += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; });
-    svg += `<path d="${path}" fill="none" stroke="${css(s.color)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    if (dates.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.values[0])}" r="4" fill="${css(s.color)}"/>`;
-  });
-  // direct end labels, nudged apart
-  const ends = series.map(s => ({s, v: [...s.values].reverse().find(v => v != null)})).filter(e => e.v != null)
-    .map(e => ({...e, yy: y(e.v)})).sort((a, b) => a.yy - b.yy);
-  for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 13) ends[i].yy = ends[i - 1].yy + 13;
-  ends.forEach(e => svg += `<text x="${W - m.r + 6}" y="${e.yy + 4}" style="fill:${css('--text-primary')}">${esc(e.s.short || e.s.name)}</text>`);
-  svg += `<line id="xh" y1="${m.t}" y2="${m.t + ih}" stroke="${css('--text-muted')}" stroke-dasharray="3,3" style="display:none"/>`;
-  series.forEach((s, k) => svg += `<circle class="hd" data-k="${k}" r="4" fill="${css(s.color)}" stroke="${css('--surface-1')}" stroke-width="2" style="display:none"/>`);
-  svg += `<rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg><div class="tip"></div>`;
-  el.innerHTML = svg;
-  legendEl.innerHTML = series.map(s => `<span><i style="background:${css(s.color)}"></i>${esc(s.name)}</span>`).join('');
-  const sv = el.querySelector('svg'), tip = el.querySelector('.tip'), xh = sv.querySelector('#xh'), dots = sv.querySelectorAll('.hd');
-  sv.addEventListener('mousemove', ev => {
-    const r = sv.getBoundingClientRect(), px = ev.clientX - r.left;
-    const i = Math.max(0, Math.min(dates.length - 1, Math.round((px - m.l) / iw * (dates.length - 1))));
-    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.style.display = '';
-    dots.forEach(d => { const v = series[d.dataset.k].values[i]; if (v == null) { d.style.display = 'none'; return; }
-      d.setAttribute('cx', x(i)); d.setAttribute('cy', y(v)); d.style.display = ''; });
-    tip.innerHTML = `<b>${esc(dates[i])}</b>` + series.map(s => `<div><span class="dot" style="background:${css(s.color)};width:8px;height:8px"></span> ${esc(s.name)}: ${s.values[i] == null ? '–' : (opts.fmtTip ? opts.fmtTip(s.values[i]) : fmt(s.values[i], 2))}</div>`).join('');
-    tip.style.display = 'block';
-    const tx = x(i) + 12 + tip.offsetWidth > W ? x(i) - tip.offsetWidth - 12 : x(i) + 12;
-    tip.style.left = tx + 'px'; tip.style.top = (m.t + 4) + 'px';
-  });
-  sv.addEventListener('mouseleave', () => { tip.style.display = 'none'; xh.style.display = 'none'; dots.forEach(d => d.style.display = 'none'); });
 }
 
 const monthFmt = d => new Date(d + 'T00:00').toLocaleDateString(undefined, {month: 'short', year: '2-digit'});

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtest · Base breakouts</title>
+{% include "_style.html.j2" %}
+<style>
+.sec td:first-child { padding-left: 20px; }
+tr.head td { font-weight: 600; background: var(--bg); text-align: left; }
+.note-list { color: var(--text-secondary); font-size: 13px; margin: 6px 0 0; padding-left: 18px; }
+.note-list li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Backtest: CAN SLIM base breakouts</h1>
+      <div class="sub" id="subtitle"></div>
+    </div>
+    <div style="display:flex;gap:8px"><a class="themebtn" href="index.html" style="text-decoration:none">← Dashboard</a>
+      <button class="themebtn" id="themeBtn">Toggle theme</button></div>
+  </header>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Portfolio: actionable breakouts vs. SPY (growth of $100)</h2>
+    <div class="legend" id="eqLegend"></div>
+    <div class="chart-wrap" id="eqChart"></div>
+    <p class="desc" id="pfDesc" style="margin-top:8px"></p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Trade results by group</h2>
+    <p class="desc">Every breakout bought at the close on breakout day and managed with the exit rules above, each trade on its own (no
+      position limit). Expectancy is the average result per trade. "3-month excess" is the stock's 3-month return minus SPY's over the same 3 months.</p>
+    <div class="tablewrap"><table id="grp"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>All signals</h2>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search ticker" aria-label="Search">
+      <select id="pat" aria-label="Pattern"><option value="">All patterns</option></select>
+      <select id="yr" aria-label="Year"><option value="">All years</option></select>
+      <label><input type="checkbox" id="act" checked> Actionable only</label>
+      <span class="sub" id="rowCount"></span>
+    </div>
+    <div class="tablewrap" style="max-height:640px;overflow:auto"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>How to read this</h2>
+    <ul class="note-list" id="caveats"></ul>
+  </section>
+  <footer>Price data: Yahoo Finance via yfinance. Historical simulation, not investment advice; past results don't predict future ones.</footer>
+</div>
+
+<script id="data" type="application/json">{{ data_json|safe }}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const P = D.params, PF = D.portfolio;
+{% include "_common.js.j2" %}
+const pct = (v, d = 1) => fmt(v, d, '%');
+$('#themeBtn').onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = cur === 'dark' ? 'light' : 'dark'; draw();
+};
+const yr = d => new Date(d + 'T00:00').toLocaleDateString(undefined, {month: 'short', year: 'numeric'});
+$('#subtitle').textContent = `${yr(P.start)} to ${yr(P.end)} · ${P.stocks.toLocaleString()} stocks (today's S&P 1500) · exit at −${P.stop}% stop, +${P.target}% target or ${Math.round(P.max_hold / 21)} months · run ${new Date(D.generated).toLocaleDateString()}`;
+
+const A = D.groups.find(g => g.group.startsWith('Actionable')) || {}, ALL = D.groups[0] || {};
+$('#tiles').innerHTML = `
+  <div class="card tile"><div class="label">Breakouts found</div><div class="value">${D.counts.signals.toLocaleString()}</div>
+    <div class="note">${D.counts.in_buy_zone.toLocaleString()} bought in the buy zone · ${D.counts.actionable.toLocaleString()} actionable</div></div>
+  <div class="card tile"><div class="label">Win rate, actionable</div><div class="value">${pct(A.win_rate)}</div>
+    <div class="note">all buy-zone breakouts: ${pct(ALL.win_rate)}</div></div>
+  <div class="card tile"><div class="label">Avg win / avg loss</div><div class="value">${signed(A.avg_win)} <span class="sub">/</span> ${signed(A.avg_loss)}</div>
+    <div class="note">profit factor ${fmt(A.profit_factor, 2)}</div></div>
+  <div class="card tile"><div class="label">Expectancy per trade</div><div class="value">${signed(A.avg, 2)}</div>
+    <div class="note">${fmt(A.trades, 0)} actionable trades, held ${fmt(A.avg_days, 0)} trading days on average</div></div>
+  <div class="card tile"><div class="label">Portfolio CAGR</div><div class="value">${signed(PF.cagr)}</div>
+    <div class="note">SPY ${signed(PF.spy_cagr)} per year</div></div>
+  <div class="card tile"><div class="label">Max drawdown</div><div class="value">${pct(PF.max_dd)}</div>
+    <div class="note">SPY ${pct(PF.spy_max_dd)}</div></div>`;
+$('#pfDesc').innerHTML = `Up to ${P.slots} positions at once, each sized at a tenth of the account when bought; actionable signals only
+  (bought in the buy zone, volume-confirmed, RS ≥ 70), highest RS first when several arrive the same day. Uninvested cash earns nothing.
+  ${PF.trades.toLocaleString()} trades; invested ${pct(PF.exposure, 0)} of days. Total return ${signed(PF.total, 0)} vs SPY ${signed(PF.spy_total, 0)}.`;
+
+function draw() {
+  const c = PF.curve;
+  lineChart($('#eqChart'), $('#eqLegend'), c.dates, [
+    {name: 'Breakout portfolio', short: 'Breakouts', values: c.strategy, color: '--series-1'},
+    {name: 'SPY (buy and hold)', short: 'SPY', values: c.spy, color: '--series-2'},
+  ], {height: 300, fmtX: d => d.slice(0, 4), fmtY: v => '$' + fmt(v, 0), fmtTip: v => '$' + fmt(v, 1), label: 'Growth of $100'});
+}
+
+// group table
+const GC = [['group', 'Group', 1], ['trades', 'Trades'], ['win_rate', 'Win rate'], ['avg', 'Expectancy'], ['median', 'Median'],
+  ['avg_win', 'Avg win'], ['avg_loss', 'Avg loss'], ['profit_factor', 'Profit factor'], ['avg_days', 'Days held'],
+  ['excess_3m', '3-month excess'], ['beat_spy_3m', 'Beat SPY at 3 months']];
+const cell = (k, g) => k === 'group' ? esc(g.group) : k === 'trades' ? `${g.trades.toLocaleString()}${g.open ? ` <span class="sub">+${g.open} open</span>` : ''}`
+  : ['avg', 'median', 'avg_win', 'avg_loss', 'excess_3m'].includes(k) ? signed(g[k], 2) : k === 'profit_factor' ? fmt(g[k], 2)
+  : k === 'avg_days' ? fmt(g[k], 0) : pct(g[k]);
+$('#grp thead').innerHTML = '<tr>' + GC.map(([k, t, l]) => `<th class="${l ? 'l' : ''}" style="cursor:default">${t}</th>`).join('') + '</tr>';
+let sec = null, body = '';
+for (const g of D.groups) {
+  if (g.section && g.section !== sec) { sec = g.section; body += `<tr class="head"><td colspan="${GC.length}">${esc(sec)}</td></tr>`; }
+  body += `<tr class="${g.section ? 'sec' : ''}">` + GC.map(([k, , l]) => `<td class="${l ? 'l' : ''}">${cell(k, g)}</td>`).join('') + '</tr>';
+}
+$('#grp tbody').innerHTML = body;
+
+// signals table
+const SIG = D.signals.rows.map(r => Object.fromEntries(D.signals.cols.map((c, i) => [c, r[i]])));
+[...new Set(SIG.map(s => s.pattern))].sort().forEach(p => $('#pat').insertAdjacentHTML('beforeend', `<option>${esc(p)}</option>`));
+[...new Set(SIG.map(s => s.date.slice(0, 4)))].sort().reverse().forEach(y => $('#yr').insertAdjacentHTML('beforeend', `<option>${y}</option>`));
+const SC = [
+  ['symbol', 'Ticker', 1, s => `<a href="https://finance.yahoo.com/quote/${esc(s.symbol)}" target="_blank" rel="noopener">${esc(s.symbol)}</a>`],
+  ['date', 'Breakout', 1, s => s.date], ['pattern', 'Pattern', 1, s => esc(s.pattern)],
+  ['weeks', 'Weeks', 0, s => s.weeks], ['depth', 'Depth', 0, s => pct(s.depth, 0)], ['entry', 'Entry', 0, s => fmt(s.entry, 2)],
+  ['pct_over_pivot', 'Past pivot', 0, s => pct(s.pct_over_pivot)], ['vol', 'Volume', 0, s => s.vol == null ? '–' : `${fmt(s.vol, 2)}× ${check(s.vol_ok)}`],
+  ['rs', 'RS', 0, s => s.rs ?? '–'], ['market', 'Market', 1, s => esc((s.market || '').replace('Market in ', '').replace('Uptrend under pressure', 'Under pressure'))],
+  ['exit_reason', 'Exit', 1, s => esc(s.exit_reason)], ['ret', 'Result', 0, s => signed(s.ret)], ['days', 'Days', 0, s => s.days],
+  ['fwd_3m', '3 months', 0, s => signed(s.fwd_3m)], ['ex3', 'vs SPY', 0, s => s.fwd_3m == null ? '–' : signed(s.fwd_3m - s.fwd_3m_spy)],
+];
+let sort = ['date', -1];
+function table() {
+  const q = $('#q').value.trim().toUpperCase();
+  let rows = SIG.filter(s => (!$('#act').checked || s.actionable) && (!q || s.symbol.includes(q)) &&
+    (!$('#pat').value || s.pattern === $('#pat').value) && (!$('#yr').value || s.date.startsWith($('#yr').value)));
+  const [k, dir] = sort, val = s => k === 'ex3' ? (s.fwd_3m == null ? null : s.fwd_3m - s.fwd_3m_spy) : s[k];
+  rows.sort((a, b) => { const x = val(a), y = val(b); if (x == null) return 1; if (y == null) return -1;
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir; });
+  $('#rowCount').textContent = `${rows.length.toLocaleString()} signals` + (rows.length > 1500 ? ' (first 1,500 shown)' : '');
+  $('#tbl thead').innerHTML = '<tr>' + SC.map(([c, t, l]) => `<th class="${l ? 'l' : ''}" data-k="${c}">${t}${c === k ? `<span class="arr">${dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('') + '</tr>';
+  $('#tbl tbody').innerHTML = rows.slice(0, 1500).map(s => '<tr>' + SC.map(([, , l, f]) => `<td class="${l ? 'l' : ''}">${f(s)}</td>`).join('') + '</tr>').join('');
+}
+$('#tbl').addEventListener('click', e => { const th = e.target.closest('th'); if (!th) return;
+  sort = [th.dataset.k, sort[0] === th.dataset.k ? -sort[1] : -1]; table(); });
+['#q', '#pat', '#yr', '#act'].forEach(id => $(id).addEventListener('input', table));
+
+$('#caveats').innerHTML = [
+  `<b>No look-ahead.</b> Each breakout is detected using only prices up to and including breakout day, and bought at that day's close.`,
+  `<b>Survivorship bias.</b> Only today's S&P 1500 members are tested. Companies that failed and left the index are missing, which flatters the results.`,
+  `<b>Fundamentals aren't tested.</b> Yahoo has no point-in-time earnings history, so the C, A and I letters aren't applied. Only the price-based parts of CAN SLIM are: the base, breakout volume, RS rating and market direction.`,
+  `<b>Fills.</b> Stops and targets fill at the level, or at the open if the stock gaps past it. If both are hit on the same day the stop is assumed. There are no commissions or slippage.`,
+  `<b>Buying at the close.</b> In practice CAN SLIM buys at the pivot during the day, so real entries would often be a little lower than these.`,
+].map(x => `<li>${x}</li>`).join('');
+draw(); table();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
+</script>
+</body>
+</html>
