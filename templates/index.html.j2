@@ -159,7 +159,7 @@ $('#themeBtn').onclick = () => {
 // ---------- Tiles ----------
 function fundNote() {
   const f = D.counts.fundamentals; if (!f) return '';
-  const old = f.oldest_days != null ? ` · fundamentals at most ${f.oldest_days} day${f.oldest_days === 1 ? '' : 's'} old` : '';
+  const old = f.oldest_days == null ? '' : f.oldest_days === 0 ? ' · fundamentals refreshed today' : ` · fundamentals at most ${f.oldest_days} day${f.oldest_days === 1 ? '' : 's'} old`;
   return (f.missing ? ` · ${f.missing} without fundamentals` : '') + old;
 }
 const IDX = [...new Set(S.map(s => s.index).filter(i => i && i.startsWith('S&P')))];
