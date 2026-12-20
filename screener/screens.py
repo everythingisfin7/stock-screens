@@ -72,4 +72,14 @@ def apply_canslim(df: pd.DataFrame, c: dict, market_ok: bool) -> pd.DataFrame:
     # Core growth-leader filter; M is reported separately so the list stays useful in corrections
     core = ["cs_C", "cs_A", "cs_N", "cs_L"]
     df["canslim_pass"] = df[core].apply(lambda s: bool((s == True).all()), axis=1) & df["above_50dma"]  # noqa: E712
+
+    # Base breakouts: a sound base near or just through its pivot, on a stock with leadership traits
+    rs_ok = df["rs_rating"].fillna(0) >= c.get("breakout_min_rs", 70)
+    score_ok = df["canslim_score"] >= c.get("breakout_min_score", 4)
+    for col in ("base_status", "breakout_vol_ok"):
+        if col not in df:
+            df[col] = None
+    df["breakout_watch"] = df["base_status"].isin(["Near pivot", "Breakout", "In buy zone"]) & rs_ok & score_ok
+    # alert-worthy: broke out within the last 15 days on volume at least 40% above average
+    df["breakout_alert"] = (df["base_status"] == "Breakout") & (df["breakout_vol_ok"] == True) & rs_ok & score_ok  # noqa: E712
     return df

@@ -28,6 +28,21 @@ whenever a stock enters or leaves a screen.
 | I | Institutional ownership | ≥ 30% |
 | M | SPY vs. its 50/200-day averages, plus distribution days in the last 25 sessions | Confirmed uptrend / under pressure / correction |
 
+**Base breakouts** (`screener/patterns.py`) detect O'Neil's chart bases on daily prices:
+| Pattern | Rules |
+|---|---|
+| Flat base | At least 5 weeks, 3–15% deep |
+| Cup with handle | At least 7 weeks, 12–50% deep, U-shaped; handle at least 1 week, at most 15% deep, in the upper half |
+| Cup without handle | Same cup rules with no valid handle; pivot is the left high |
+| Double bottom | W shape, second low at or up to 5% under the first, middle peak in the upper half |
+
+Every base needs a prior advance of at least 30%. The pivot (buy point) is the handle high, the double bottom's middle
+peak, or the left high, plus 10¢. Status is one of: Forming, Near pivot (within 5%), Breakout (closed above the pivot
+in the last 15 days), In buy zone (0–5% above), Extended (more than 5% above), Back below pivot, and Failed breakout
+(8% or more below). Breakout volume of at least 1.4× the 50-day average confirms a breakout. **Actionable** stocks
+are near or in the buy zone with an RS rating of at least 70 and at least 4 of 7 CAN SLIM letters. A volume-confirmed
+breakout on an actionable stock triggers an alert.
+
 A stock passes CAN SLIM when **C, A, N and L** all pass and its price is above the 50-day average. M is shown
 as a separate banner, so the list stays useful during corrections. Every threshold lives in `config.yaml`.
 

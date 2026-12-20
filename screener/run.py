@@ -67,6 +67,7 @@ def main() -> None:
         "market": market,
         "counts": {"universe": len(syms), "scored": len(rows),
                    "lynch": int(df["lynch_pass"].sum()), "canslim": int(df["canslim_pass"].sum()),
+                   "breakout_watch": int(df["breakout_watch"].sum()), "breakouts": int(df["breakout_alert"].sum()),
                    "fundamentals": fstats},
         "alerts": alerts,
         "stocks": rows,
@@ -77,7 +78,9 @@ def main() -> None:
     render(payload)
 
     if alerts["any"] and prev is not None:
-        names = {r["symbol"]: r["name"] for r in rows}
+        names = {r["symbol"]: r["name"] + (
+            f" ({r['base_pattern'].lower()}, pivot ${r['pivot']:,.2f}, volume {r['breakout_vol']:.1f}× average)"
+            if r.get("breakout_alert") else "") for r in rows}
         md = al.to_markdown(alerts, date, names)
         (ROOT / "data/alerts.md").write_text(md)
         if cfg.get("alerts", {}).get("email"):
@@ -97,10 +100,12 @@ def update_history(payload: dict) -> list[dict]:
         "spy": payload["market"]["price"],
         "lynch": [r["symbol"] for r in payload["stocks"] if r["lynch_pass"]],
         "canslim": [r["symbol"] for r in payload["stocks"] if r["canslim_pass"]],
+        "breakout_watch": [r["symbol"] for r in payload["stocks"] if r.get("breakout_watch")],
     }
     (hdir / f"{payload['date']}.json").write_text(json.dumps(snap))
     hist = [json.loads(p.read_text()) for p in sorted(hdir.glob("*.json"))[-180:]]
     return [{"date": h["date"], "lynch": len(h["lynch"]), "canslim": len(h["canslim"]),
+             "breakout_watch": len(h["breakout_watch"]) if "breakout_watch" in h else None,
              "market": h["market"]} for h in hist]
 
 

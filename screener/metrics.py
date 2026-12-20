@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from .data import num, yahoo_symbol
+from .patterns import detect_base
 
 CYCLICAL_SECTORS = {"Energy", "Materials"}
 CYCLICAL_KEYWORDS = ("Automobile", "Automotive", "Airlines", "Homebuilding", "Steel", "Construction Machinery",
@@ -92,6 +93,7 @@ def build_metrics(universe: pd.DataFrame, prices: dict, funds: dict) -> pd.DataF
                "index": u["index"], "in_sp500": bool(u["in_sp500"]), "on_watchlist": bool(u["on_watchlist"]),
                "fund_date": f.get("fetched"), "fund_stale": bool(f.get("stale"))}
         row.update(price_metrics(px))
+        row.update(detect_base(px))
         row.update(eps_metrics(f))
         price = row["price"]
         # Price-driven ratios use today's close, so rotating fundamentals refreshes never make them stale

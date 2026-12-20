@@ -32,6 +32,8 @@ canslim:
   s_min_updown_volume: 1.0         # 50-day up-volume / down-volume ratio
   l_min_rs_rating: 80              # 1-99 percentile of weighted 12-month performance
   i_min_institutional: 30          # % shares held by institutions
+  breakout_min_rs: 70              # base breakouts: only stocks with RS rating at least this
+  breakout_min_score: 4            # ...and at least this many of the 7 CAN SLIM letters
 
 alerts:
   github_issue: true       # open an issue (GitHub emails you) when screen membership changes

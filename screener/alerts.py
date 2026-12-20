@@ -5,7 +5,8 @@ import os
 import smtplib
 from email.message import EmailMessage
 
-SCREENS = {"lynch_pass": "Peter Lynch", "canslim_pass": "CAN SLIM"}
+SCREENS = {"lynch_pass": "Peter Lynch", "canslim_pass": "CAN SLIM", "breakout_alert": "Base breakouts"}
+ADDED_ONLY = {"Base breakouts"}   # breakouts age out on their own; only new ones are news
 
 
 def diff_screens(prev: dict | None, rows: list[dict], market: dict) -> dict:
@@ -14,13 +15,16 @@ def diff_screens(prev: dict | None, rows: list[dict], market: dict) -> dict:
     for key, label in SCREENS.items():
         now = {r["symbol"] for r in rows if r.get(key)}
         before = {s for s, r in prev_rows.items() if r.get(key)} if prev else now
-        changes[label] = {"added": sorted(now - before), "removed": sorted(before - now)}
+        changes[label] = {"added": sorted(now - before),
+                          "removed": [] if label in ADDED_ONLY else sorted(before - now)}
     watch = []
     for r in rows:
         if not r.get("on_watchlist") or r["symbol"] not in prev_rows:
             continue
         p = prev_rows[r["symbol"]]
         for key, label in SCREENS.items():
+            if label in ADDED_ONLY:
+                continue
             if bool(r.get(key)) != bool(p.get(key)):
                 watch.append(f"{r['symbol']} {'now passes' if r.get(key) else 'no longer passes'} {label}")
     prev_status = (prev or {}).get("market", {}).get("status")
@@ -40,7 +44,8 @@ def to_markdown(alerts: dict, date: str, names: dict[str, str]) -> str:
     for label, ch in alerts["screens"].items():
         if ch["added"] or ch["removed"]:
             lines.append(f"### {label}")
-            lines += [f"- 🟢 **{s}** {names.get(s, '')} entered" for s in ch["added"]]
+            verb = "broke out" if label in ADDED_ONLY else "entered"
+            lines += [f"- 🟢 **{s}** {names.get(s, '')} {verb}" for s in ch["added"]]
             lines += [f"- 🔴 **{s}** {names.get(s, '')} dropped out" for s in ch["removed"]]
             lines.append("")
     if alerts["watchlist"]:

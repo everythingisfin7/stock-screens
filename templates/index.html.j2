@@ -83,6 +83,8 @@ td a:hover { text-decoration: underline; }
 .pos { color: var(--good-text); } .neg { color: var(--critical-text); }
 .pass { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; }
 .pass.y { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good-text); }
+.st { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-primary); }
+.st i { font-style: normal; font-size: 11px; width: 12px; text-align: center; }
 .empty { padding: 28px; text-align: center; color: var(--text-secondary); }
 footer { margin-top: 24px; color: var(--text-muted); font-size: 12px; }
 .themebtn { font: inherit; font-size: 12px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary);
@@ -118,7 +120,7 @@ footer { margin-top: 24px; color: var(--text-muted); font-size: 12px; }
       <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
       <select id="idx" aria-label="Index"><option value="">All indexes</option></select>
       <select id="cat" aria-label="Lynch category"><option value="">All Lynch categories</option></select>
-      <label><input type="checkbox" id="passOnly" checked> Passing only</label>
+      <label><input type="checkbox" id="passOnly" checked> <span id="passLabel">Passing only</span></label>
       <span class="sub" id="rowCount"></span>
     </div>
     <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
@@ -145,6 +147,22 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = (v, d = 1, suf = '') => v == null ? '–' : Number(v).toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d}) + suf;
 const signed = (v, d = 1, suf = '%') => v == null ? '–' : `<span class="${v >= 0 ? 'pos' : 'neg'}">${v > 0 ? '+' : ''}${fmt(v, d)}${suf}</span>`;
+const STATUS = {
+  'Breakout': ['▲', '--good'], 'In buy zone': ['●', '--good'], 'Near pivot': ['◆', '--warning'],
+  'Forming': ['○', '--text-muted'], 'Extended': ['↗', '--series-2'], 'Back below pivot': ['▼', '--warning'],
+  'Failed breakout': ['✗', '--critical'],
+};
+const status = st => { if (!st) return '–'; const [ic, col] = STATUS[st] || ['•', '--text-muted'];
+  return `<span class="st"><i style="color:var(${col})" aria-hidden="true">${ic}</i>${esc(st)}</span>`; };
+function baseChart(s) {
+  const b = s.base_chart; if (!b || !b.close || b.close.length < 2) return '';
+  const v = b.close, w = 150, h = 36, lo = Math.min(...v, s.pivot) * 0.98, hi = Math.max(...v, s.pivot) * 1.01;
+  const X = i => (i / (v.length - 1) * w).toFixed(1), Y = x => (h - (x - lo) / (hi - lo) * h).toFixed(1);
+  const band = `<rect x="${X(b.base_from)}" y="0" width="${(w - X(b.base_from)).toFixed(1)}" height="${h}" fill="${css('--chip')}"/>`;
+  const piv = `<line x1="0" x2="${w}" y1="${Y(s.pivot)}" y2="${Y(s.pivot)}" stroke="${css('--series-2')}" stroke-width="1" stroke-dasharray="3,2"/>`;
+  const bo = b.breakout_at != null ? `<circle cx="${X(b.breakout_at)}" cy="${Y(v[b.breakout_at])}" r="3" fill="${css('--good')}" stroke="${css('--surface-1')}" stroke-width="1.5"/>` : '';
+  return `<svg width="${w}" height="${h}" role="img" aria-label="${esc(s.base_pattern)}, pivot ${fmt(s.pivot, 2)}">${band}${piv}<polyline points="${v.map((x, i) => X(i) + ',' + Y(x)).join(' ')}" fill="none" stroke="${css('--series-1')}" stroke-width="1.5" stroke-linejoin="round"/>${bo}</svg>`;
+}
 const check = v => v === true ? '<span class="ck y" title="Pass">✓</span>' : v === false ? '<span class="ck n" title="Fail">✗</span>' : '<span class="ck u" title="No data">–</span>';
 
 $('#gen').textContent = new Date(D.generated).toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'});
@@ -178,6 +196,8 @@ function tiles() {
       <div class="note">PEG ≤ ${C.lynch.max_peg}, growth ${C.lynch.min_growth}–${C.lynch.max_growth}%, debt/equity ≤ ${C.lynch.max_debt_to_equity}</div></div>
     <div class="card tile"><div class="label">Pass the CAN SLIM screen</div><div class="value">${D.counts.canslim}</div>
       <div class="note">C + A + N + L all pass, price above its 50-day average</div></div>
+    <div class="card tile"><div class="label">Base breakout watch</div><div class="value">${D.counts.breakout_watch ?? '–'}</div>
+      <div class="note">${D.counts.breakouts ? `${D.counts.breakouts} broke out on heavy volume in the last 15 days` : 'Sound bases near or just past their buy point'}</div></div>
     <div class="card tile"><div class="label">Stocks scored</div><div class="value">${D.counts.scored}</div>
       <div class="note">of ${D.counts.universe} in universe + watchlist${fundNote()}</div></div>`;
 }
@@ -318,6 +338,28 @@ const TABS = {
       {k: 'inst_pct', t: 'Institutions', f: s => fmt(s.inst_pct, 0, '%')},
       ...'CANSLIM'.split('').map(c => ({k: 'cs_' + c, t: c, f: s => check(s['cs_' + c])})),
       {k: 'canslim_score', t: 'Score', f: s => `${s.canslim_score}/7`},
+      {k: 'base_status', t: 'Base', l: 1, f: s => s.base_pattern ? `${status(s.base_status)} <span class="sub">${esc(s.base_pattern)}</span>` : '–'},
+    ]},
+  breakouts: {
+    label: 'Base breakouts', pass: 'breakout_watch', filter: s => !!s.base_pattern, passLabel: 'Actionable only', defaultSort: ['pct_from_pivot', -1],
+    desc: `Chart bases detected with O'Neil's rules: <b>flat base</b> (at least 5 weeks, up to 15% deep), <b>cup with or without handle</b>
+      (at least 7 weeks, 12–50% deep, handle in the upper half), and <b>double bottom</b> (W shape with an undercut second low). Each needs a
+      prior advance of at least 30%. The pivot (buy point) is the handle high, the middle peak or the left high, plus 10¢. A breakout is a
+      close above the pivot; volume at least 40% above the 50-day average confirms it. The buy zone is up to 5% past the pivot, and
+      8% below is a failed breakout. <b>Actionable</b> means near or in the buy zone, with an RS rating of at least ${C.canslim.breakout_min_rs ?? 70}
+      and at least ${C.canslim.breakout_min_score ?? 4} of 7 CAN SLIM letters. In the chart, the shaded area is the base and the dashed line is the pivot.`,
+    cols: [base[0], base[1], base[2], base[3],
+      {k: 'base_chart', t: '9 months', sort: false, f: baseChart},
+      {k: 'base_pattern', t: 'Pattern', l: 1, f: s => esc(s.base_pattern)},
+      {k: 'base_status', t: 'Status', l: 1, f: s => status(s.base_status)},
+      {k: 'pivot', t: 'Pivot', f: s => fmt(s.pivot, 2)},
+      {k: 'pct_from_pivot', t: 'From pivot', f: s => signed(s.pct_from_pivot)},
+      {k: 'base_weeks', t: 'Weeks', f: s => s.base_weeks ?? '–'},
+      {k: 'base_depth', t: 'Depth', f: s => fmt(s.base_depth, 0, '%')},
+      {k: 'breakout_vol', t: 'Breakout volume', f: s => s.breakout_vol == null ? '–' : `${fmt(s.breakout_vol, 2)}× ${check(s.breakout_vol_ok)}`},
+      {k: 'breakout_date', t: 'Breakout date', f: s => s.breakout_date ? new Date(s.breakout_date + 'T00:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'}) : '–'},
+      {k: 'rs_rating', t: 'RS rating', f: s => s.rs_rating ?? '–'},
+      {k: 'canslim_score', t: 'CAN SLIM', f: s => `${s.canslim_score}/7`},
     ]},
   watch: {
     label: 'Watchlist', filter: s => s.on_watchlist, defaultSort: ['symbol', 1],
@@ -363,6 +405,7 @@ function renderTable() {
   const T = TABS[tab], q = $('#q').value.trim().toLowerCase();
   $('#tabDesc').innerHTML = T.desc;
   $('#passOnly').parentElement.style.display = T.pass ? '' : 'none';
+  $('#passLabel').textContent = T.passLabel || 'Passing only';
   let rows = S.filter(s =>
     (!T.filter || T.filter(s)) && (!T.pass || !$('#passOnly').checked || s[T.pass]) &&
     (!q || s.symbol.toLowerCase().includes(q) || (s.name || '').toLowerCase().includes(q)) &&
@@ -378,7 +421,7 @@ function renderTable() {
   $('#rowCount').textContent = `${rows.length} stock${rows.length === 1 ? '' : 's'}`;
   $('#tbl thead').innerHTML = '<tr>' + T.cols.map(c => `<th class="${c.l ? 'l' : ''}" data-k="${c.sort === false ? '' : c.k}">${c.t}${sk === c.k ? `<span class="arr">${dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`).join('') + '</tr>';
   $('#tbl tbody').innerHTML = rows.length ? rows.map(s => '<tr>' + T.cols.map(c => `<td class="${c.l ? 'l' : ''}">${c.f(s)}</td>`).join('') + '</tr>').join('')
-    : `<tr><td colspan="${T.cols.length}" class="empty">No stocks match. ${T.pass && $('#passOnly').checked ? 'Clear “Passing only” to see near misses.' : ''}</td></tr>`;
+    : `<tr><td colspan="${T.cols.length}" class="empty">No stocks match. ${T.pass && $('#passOnly').checked ? `Clear “${T.passLabel || 'Passing only'}” to see near misses.` : ''}</td></tr>`;
 }
 $('#tbl').addEventListener('click', e => {
   const th = e.target.closest('th'); if (!th || !th.dataset.k) return;
