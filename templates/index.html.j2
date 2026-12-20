@@ -171,7 +171,7 @@ function tiles() {
     <div class="card tile"><div class="label">Pass the CAN SLIM screen</div><div class="value">${D.counts.canslim}</div>
       <div class="note">C + A + N + L all pass, price above its 50-day average</div></div>
     <div class="card tile"><div class="label">Stocks scored</div><div class="value">${D.counts.scored}</div>
-      <div class="note">of ${D.counts.universe} in universe + watchlist</div></div>`;
+      <div class="note">of ${D.counts.universe} in universe + watchlist${D.counts.fundamentals && D.counts.fundamentals.stale ? ` · ${D.counts.fundamentals.stale} using earlier fundamentals` : ''}</div></div>`;
 }
 
 // ---------- Changes ----------

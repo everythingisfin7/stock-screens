@@ -43,7 +43,10 @@ def main() -> None:
 
     prices = download_prices(syms)
     market = market_direction(prices["SPY"])
-    funds = fetch_fundamentals(syms)
+    dcfg = cfg.get("data", {})
+    funds, fstats = fetch_fundamentals(syms, workers=dcfg.get("workers", 2),
+                                       delay=dcfg.get("delay_seconds", 0.4),
+                                       retry_pause=dcfg.get("retry_pause_seconds", 90))
     df = build_metrics(universe, prices, funds)
     df = apply_lynch(df, cfg["lynch"])
     df = apply_canslim(df, cfg["canslim"], market["ok"])
@@ -59,7 +62,8 @@ def main() -> None:
         "config": cfg,
         "market": market,
         "counts": {"universe": len(syms), "scored": len(rows),
-                   "lynch": int(df["lynch_pass"].sum()), "canslim": int(df["canslim_pass"].sum())},
+                   "lynch": int(df["lynch_pass"].sum()), "canslim": int(df["canslim_pass"].sum()),
+                   "fundamentals": fstats},
         "alerts": alerts,
         "stocks": rows,
     }

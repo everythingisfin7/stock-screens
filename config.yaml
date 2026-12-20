@@ -9,6 +9,11 @@ watchlist:                 # your own tickers, always scored against both models
   - COST
   - DECK
 
+data:                      # how gently to request fundamentals from Yahoo
+  workers: 2               # parallel requests
+  delay_seconds: 0.4       # minimum gap between requests (all workers combined)
+  retry_pause_seconds: 90  # wait before retrying failures one at a time
+
 lynch:
   min_growth: 10           # % EPS growth (Lynch liked 20-25%; avoid "too hot" >50%)
   max_growth: 50

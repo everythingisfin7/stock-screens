@@ -89,7 +89,8 @@ def build_metrics(universe: pd.DataFrame, prices: dict, funds: dict) -> pd.DataF
         row = {"symbol": sym, "name": info.get("longName") or u["name"],
                "sector": u["sector"] or info.get("sector"),
                "sub_industry": u["sub_industry"] or info.get("industry"),
-               "in_sp500": bool(u["in_sp500"]), "on_watchlist": bool(u["on_watchlist"])}
+               "in_sp500": bool(u["in_sp500"]), "on_watchlist": bool(u["on_watchlist"]),
+               "fund_date": f.get("fetched"), "fund_stale": bool(f.get("stale"))}
         row.update(price_metrics(px))
         row.update(eps_metrics(f))
         price = row["price"]
