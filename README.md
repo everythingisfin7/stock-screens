@@ -1,6 +1,6 @@
 # Stock Screens: Peter Lynch & CAN SLIM
 
-A self-updating dashboard that screens the S&P 500 (plus your watchlist) every weekday evening using
+A self-updating dashboard that screens the S&P 1500 (S&P 500 large caps, S&P 400 mid caps and S&P 600 small caps, plus your watchlist) every weekday evening using
 **Peter Lynch's** growth-at-a-reasonable-price rules and a **CAN SLIM / MarketSmith-style** growth-leader screen.
 It runs free on GitHub Actions, publishes to GitHub Pages, and opens a GitHub issue (which GitHub emails to you)
 whenever a stock enters or leaves a screen.
@@ -46,7 +46,7 @@ For direct email, set `alerts.email: true` and add the repo secrets `SMTP_HOST`,
 
 ```bash
 pip install -r requirements.txt
-python -m screener.run              # full S&P 500, about 3 minutes
+python -m screener.run              # full S&P 1500: ~35 min the first time, ~20 min after
 python -m screener.run --limit 40   # quick test: 40 tickers + watchlist
 open site/index.html
 ```
@@ -55,7 +55,7 @@ open site/index.html
 
 ```
 config.yaml           thresholds + watchlist
-screener/data.py      universe (S&P 500 list), prices and fundamentals from yfinance, with a cache
+screener/data.py      universe (S&P 1500 lists), prices and throttled fundamentals from yfinance, with a cache
 screener/metrics.py   per-stock metrics, RS rating, market direction
 screener/screens.py   Lynch + CAN SLIM rules
 screener/alerts.py    change detection, issue/email text
@@ -66,7 +66,12 @@ templates/            dashboard (single static HTML page, data embedded)
 ## Caveats
 
 - Yahoo data via yfinance is unofficial. Occasional gaps are filled from the last cached value.
-- The RS rating ranks against the S&P 500 only. IBD ranks against about 6,000 stocks, so the numbers are not directly comparable.
+- The RS rating ranks against the S&P 1500. IBD ranks against about 6,000 stocks, so the numbers are close but not identical.
+- To stay under Yahoo's rate limits, EPS, debt and ownership data are refreshed for 750 stocks per night, oldest first,
+  so each stock is refreshed about every two days (`data.max_refresh_per_run`). P/E, market cap and dividend yield are
+  recomputed from each night's close, so they're always current.
+- Index members come from the S&P 500 dataset on GitHub and Wikipedia's S&P 400/600 lists. The last good list is saved
+  in `data/universe.csv` and used if a source is unavailable. Stocks whose prices stopped (acquired or delisted) are skipped.
 - MarketSmith's proprietary ratings (Composite, EPS rating, A/D, base patterns) are approximated, not reproduced.
 - The data layer is isolated in `screener/data.py`. A paid source, such as a Finviz Elite CSV export or Financial Modeling Prep, can replace it.
 - These are automated screens, not investment advice.

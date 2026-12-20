@@ -1,0 +1,1503 @@
+symbol,name,sector,sub_industry,index
+MMM,3M,Industrials,Industrial Conglomerates,S&P 500
+AOS,A. O. Smith,Industrials,Building Products,S&P 500
+ABT,Abbott Laboratories,Health Care,Health Care Equipment,S&P 500
+ABBV,AbbVie,Health Care,Biotechnology,S&P 500
+ACN,Accenture,Information Technology,IT Consulting & Other Services,S&P 500
+ADBE,Adobe Inc.,Information Technology,Application Software,S&P 500
+AMD,Advanced Micro Devices,Information Technology,Semiconductors,S&P 500
+AFL,Aflac,Financials,Life & Health Insurance,S&P 500
+A,Agilent Technologies,Health Care,Life Sciences Tools & Services,S&P 500
+APD,Air Products,Materials,Industrial Gases,S&P 500
+ABNB,Airbnb,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500
+AKAM,Akamai Technologies,Information Technology,Internet Services & Infrastructure,S&P 500
+ALB,Albemarle Corporation,Materials,Specialty Chemicals,S&P 500
+ARE,Alexandria Real Estate Equities,Real Estate,Office REITs,S&P 500
+ALGN,Align Technology,Health Care,Health Care Supplies,S&P 500
+ALLE,Allegion,Industrials,Building Products,S&P 500
+LNT,Alliant Energy,Utilities,Electric Utilities,S&P 500
+ALL,Allstate,Financials,Property & Casualty Insurance,S&P 500
+GOOGL,Alphabet Inc. (Class A),Communication Services,Interactive Media & Services,S&P 500
+GOOG,Alphabet Inc. (Class C),Communication Services,Interactive Media & Services,S&P 500
+MO,Altria,Consumer Staples,Tobacco,S&P 500
+AMZN,Amazon,Consumer Discretionary,Broadline Retail,S&P 500
+AMCR,Amcor,Materials,Paper & Plastic Packaging Products & Materials,S&P 500
+AEE,Ameren,Utilities,Multi-Utilities,S&P 500
+AEP,American Electric Power,Utilities,Electric Utilities,S&P 500
+AXP,American Express,Financials,Consumer Finance,S&P 500
+AIG,American International Group,Financials,Multi-line Insurance,S&P 500
+AMT,American Tower,Real Estate,Telecom Tower REITs,S&P 500
+AWK,American Water Works,Utilities,Water Utilities,S&P 500
+AMP,Ameriprise Financial,Financials,Asset Management & Custody Banks,S&P 500
+AME,Ametek,Industrials,Electrical Components & Equipment,S&P 500
+AMGN,Amgen,Health Care,Biotechnology,S&P 500
+APH,Amphenol,Information Technology,Electronic Components,S&P 500
+ADI,Analog Devices,Information Technology,Semiconductors,S&P 500
+AON,Aon plc,Financials,Insurance Brokers,S&P 500
+APA,APA Corporation,Energy,Oil & Gas Exploration & Production,S&P 500
+APO,Apollo Global Management,Financials,Asset Management & Custody Banks,S&P 500
+AAPL,Apple Inc.,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500
+AMAT,Applied Materials,Information Technology,Semiconductor Materials & Equipment,S&P 500
+APP,AppLovin,Communication Services,Advertising,S&P 500
+APTV,Aptiv,Consumer Discretionary,Automotive Parts & Equipment,S&P 500
+ACGL,Arch Capital Group,Financials,Property & Casualty Insurance,S&P 500
+ADM,Archer Daniels Midland,Consumer Staples,Agricultural Products & Services,S&P 500
+ARES,Ares Management,Financials,Asset Management & Custody Banks,S&P 500
+ANET,Arista Networks,Information Technology,Communications Equipment,S&P 500
+AJG,Arthur J. Gallagher & Co.,Financials,Insurance Brokers,S&P 500
+AIZ,Assurant,Financials,Multi-line Insurance,S&P 500
+T,AT&T,Communication Services,Integrated Telecommunication Services,S&P 500
+ATO,Atmos Energy,Utilities,Gas Utilities,S&P 500
+ADSK,Autodesk,Information Technology,Application Software,S&P 500
+ADP,Automatic Data Processing,Industrials,Human Resource & Employment Services,S&P 500
+AZO,AutoZone,Consumer Discretionary,Automotive Retail,S&P 500
+AVY,Avery Dennison,Materials,Paper & Plastic Packaging Products & Materials,S&P 500
+AXON,Axon Enterprise,Industrials,Aerospace & Defense,S&P 500
+BKR,Baker Hughes,Energy,Oil & Gas Equipment & Services,S&P 500
+BALL,Ball Corporation,Materials,"Metal, Glass & Plastic Containers",S&P 500
+BAC,Bank of America,Financials,Diversified Banks,S&P 500
+BAX,Baxter International,Health Care,Health Care Equipment,S&P 500
+BDX,Becton Dickinson,Health Care,Health Care Equipment,S&P 500
+BRK.B,Berkshire Hathaway,Financials,Multi-Sector Holdings,S&P 500
+BBY,Best Buy,Consumer Discretionary,Computer & Electronics Retail,S&P 500
+BIIB,Biogen,Health Care,Biotechnology,S&P 500
+BLK,BlackRock,Financials,Asset Management & Custody Banks,S&P 500
+BX,Blackstone Inc.,Financials,Asset Management & Custody Banks,S&P 500
+XYZ,"Block, Inc.",Financials,Transaction & Payment Processing Services,S&P 500
+BE,Bloom Energy,Industrials,Electrical Components & Equipment,S&P 500
+BNY,BNY Mellon,Financials,Asset Management & Custody Banks,S&P 500
+BA,Boeing,Industrials,Aerospace & Defense,S&P 500
+BKNG,Booking Holdings,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500
+BSX,Boston Scientific,Health Care,Health Care Equipment,S&P 500
+BMY,Bristol Myers Squibb,Health Care,Pharmaceuticals,S&P 500
+AVGO,Broadcom,Information Technology,Semiconductors,S&P 500
+BR,Broadridge Financial Solutions,Industrials,Data Processing & Outsourced Services,S&P 500
+BRO,Brown & Brown,Financials,Insurance Brokers,S&P 500
+BF.B,Brown–Forman,Consumer Staples,Distillers & Vintners,S&P 500
+BG,Bunge Global,Consumer Staples,Agricultural Products & Services,S&P 500
+BXP,"BXP, Inc.",Real Estate,Office REITs,S&P 500
+CHRW,C.H. Robinson,Industrials,Air Freight & Logistics,S&P 500
+CDNS,Cadence Design Systems,Information Technology,Application Software,S&P 500
+CPT,Camden Property Trust,Real Estate,Multi-Family Residential REITs,S&P 500
+COF,Capital One,Financials,Consumer Finance,S&P 500
+CAH,Cardinal Health,Health Care,Health Care Distributors,S&P 500
+CCL,Carnival Corporation,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500
+CARR,Carrier Global,Industrials,Building Products,S&P 500
+CVNA,Carvana,Consumer Discretionary,Automotive Retail,S&P 500
+CASY,Casey's,Consumer Staples,Food Retail,S&P 500
+CAT,Caterpillar Inc.,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 500
+CBOE,Cboe Global Markets,Financials,Financial Exchanges & Data,S&P 500
+CBRE,CBRE Group,Real Estate,Real Estate Services,S&P 500
+CDW,CDW Corporation,Information Technology,Technology Distributors,S&P 500
+COR,Cencora,Health Care,Health Care Distributors,S&P 500
+CNC,Centene Corporation,Health Care,Managed Health Care,S&P 500
+CNP,CenterPoint Energy,Utilities,Multi-Utilities,S&P 500
+CF,CF Industries,Materials,Fertilizers & Agricultural Chemicals,S&P 500
+CRL,Charles River Laboratories,Health Care,Life Sciences Tools & Services,S&P 500
+SCHW,Charles Schwab Corporation,Financials,Investment Banking & Brokerage,S&P 500
+CHTR,Charter Communications,Communication Services,Cable & Satellite,S&P 500
+CVX,Chevron Corporation,Energy,Integrated Oil & Gas,S&P 500
+CMG,Chipotle Mexican Grill,Consumer Discretionary,Restaurants,S&P 500
+CB,Chubb Limited,Financials,Property & Casualty Insurance,S&P 500
+CHD,Church & Dwight,Consumer Staples,Household Products,S&P 500
+CIEN,Ciena,Information Technology,Communications Equipment,S&P 500
+CI,Cigna,Health Care,Health Care Services,S&P 500
+CINF,Cincinnati Financial,Financials,Property & Casualty Insurance,S&P 500
+CTAS,Cintas,Industrials,Diversified Support Services,S&P 500
+CSCO,Cisco,Information Technology,Communications Equipment,S&P 500
+C,Citigroup,Financials,Diversified Banks,S&P 500
+CFG,Citizens Financial Group,Financials,Regional Banks,S&P 500
+CLX,Clorox,Consumer Staples,Household Products,S&P 500
+CME,CME Group,Financials,Financial Exchanges & Data,S&P 500
+CMS,CMS Energy,Utilities,Multi-Utilities,S&P 500
+KO,Coca-Cola Company (The),Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 500
+CTSH,Cognizant,Information Technology,IT Consulting & Other Services,S&P 500
+COHR,Coherent Corp.,Information Technology,Electronic Components,S&P 500
+COIN,Coinbase,Financials,Financial Exchanges & Data,S&P 500
+CL,Colgate-Palmolive,Consumer Staples,Household Products,S&P 500
+CMCSA,Comcast,Communication Services,Cable & Satellite,S&P 500
+FIX,Comfort Systems USA,Industrials,Construction & Engineering,S&P 500
+COP,ConocoPhillips,Energy,Oil & Gas Exploration & Production,S&P 500
+ED,Consolidated Edison,Utilities,Multi-Utilities,S&P 500
+STZ,Constellation Brands,Consumer Staples,Distillers & Vintners,S&P 500
+CEG,Constellation Energy,Utilities,Electric Utilities,S&P 500
+COO,Cooper Companies (The),Health Care,Health Care Supplies,S&P 500
+CPRT,Copart,Industrials,Diversified Support Services,S&P 500
+GLW,Corning Inc.,Information Technology,Electronic Components,S&P 500
+CPAY,Corpay,Financials,Transaction & Payment Processing Services,S&P 500
+CSGP,CoStar Group,Real Estate,Real Estate Services,S&P 500
+COST,Costco,Consumer Staples,Consumer Staples Merchandise Retail,S&P 500
+CRH,CRH plc,Materials,Construction Materials,S&P 500
+CRWD,CrowdStrike,Information Technology,Systems Software,S&P 500
+CCI,Crown Castle,Real Estate,Telecom Tower REITs,S&P 500
+CSX,CSX Corporation,Industrials,Rail Transportation,S&P 500
+CMI,Cummins,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 500
+CVS,CVS Health,Health Care,Health Care Services,S&P 500
+DHR,Danaher Corporation,Health Care,Life Sciences Tools & Services,S&P 500
+DRI,Darden Restaurants,Consumer Discretionary,Restaurants,S&P 500
+DDOG,Datadog,Information Technology,Application Software,S&P 500
+DVA,DaVita,Health Care,Health Care Services,S&P 500
+DECK,Deckers Brands,Consumer Discretionary,Footwear,S&P 500
+DE,Deere & Company,Industrials,Agricultural & Farm Machinery,S&P 500
+DELL,Dell Technologies,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500
+DAL,Delta Air Lines,Industrials,Passenger Airlines,S&P 500
+DVN,Devon Energy,Energy,Oil & Gas Exploration & Production,S&P 500
+DXCM,Dexcom,Health Care,Health Care Equipment,S&P 500
+FANG,Diamondback Energy,Energy,Oil & Gas Exploration & Production,S&P 500
+DLR,Digital Realty,Real Estate,Data Center REITs,S&P 500
+DG,Dollar General,Consumer Staples,Consumer Staples Merchandise Retail,S&P 500
+DLTR,Dollar Tree,Consumer Staples,Consumer Staples Merchandise Retail,S&P 500
+D,Dominion Energy,Utilities,Multi-Utilities,S&P 500
+DPZ,Domino's,Consumer Discretionary,Restaurants,S&P 500
+DASH,DoorDash,Consumer Discretionary,Specialized Consumer Services,S&P 500
+DOV,Dover Corporation,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+DOW,Dow Inc.,Materials,Commodity Chemicals,S&P 500
+DHI,D. R. Horton,Consumer Discretionary,Homebuilding,S&P 500
+DTE,DTE Energy,Utilities,Multi-Utilities,S&P 500
+DUK,Duke Energy,Utilities,Electric Utilities,S&P 500
+DD,DuPont,Industrials,Industrial Conglomerates,S&P 500
+ETN,Eaton Corporation,Industrials,Electrical Components & Equipment,S&P 500
+EBAY,eBay Inc.,Consumer Discretionary,Broadline Retail,S&P 500
+ECHO,EchoStar,Communication Services,Wireless Telecommunication Services,S&P 500
+ECL,Ecolab,Materials,Specialty Chemicals,S&P 500
+EIX,Edison International,Utilities,Electric Utilities,S&P 500
+EW,Edwards Lifesciences,Health Care,Health Care Equipment,S&P 500
+ELV,Elevance Health,Health Care,Managed Health Care,S&P 500
+EME,Emcor,Industrials,Construction & Engineering,S&P 500
+EMR,Emerson Electric,Industrials,Electrical Components & Equipment,S&P 500
+ETR,Entergy,Utilities,Electric Utilities,S&P 500
+EOG,EOG Resources,Energy,Oil & Gas Exploration & Production,S&P 500
+EQT,EQT Corporation,Energy,Oil & Gas Exploration & Production,S&P 500
+EFX,Equifax,Industrials,Research & Consulting Services,S&P 500
+EQIX,Equinix,Real Estate,Data Center REITs,S&P 500
+ERIE,Erie Indemnity,Financials,Insurance Brokers,S&P 500
+ESS,Essex Property Trust,Real Estate,Multi-Family Residential REITs,S&P 500
+EL,Estée Lauder Companies (The),Consumer Staples,Personal Care Products,S&P 500
+EG,Everest Group,Financials,Reinsurance,S&P 500
+EVRG,Evergy,Utilities,Electric Utilities,S&P 500
+P,Everpure,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500
+ES,Eversource Energy,Utilities,Electric Utilities,S&P 500
+EXC,Exelon,Utilities,Electric Utilities,S&P 500
+EXE,Expand Energy,Energy,Oil & Gas Exploration & Production,S&P 500
+EXPE,Expedia Group,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500
+EXPD,Expeditors International,Industrials,Air Freight & Logistics,S&P 500
+EXR,Extra Space Storage,Real Estate,Self-Storage REITs,S&P 500
+XOM,ExxonMobil,Energy,Integrated Oil & Gas,S&P 500
+FFIV,"F5, Inc.",Information Technology,Communications Equipment,S&P 500
+FDS,FactSet,Financials,Financial Exchanges & Data,S&P 500
+FICO,Fair Isaac,Information Technology,Application Software,S&P 500
+FAST,Fastenal,Industrials,Trading Companies & Distributors,S&P 500
+FRT,Federal Realty Investment Trust,Real Estate,Retail REITs,S&P 500
+FDX,FedEx,Industrials,Air Freight & Logistics,S&P 500
+FDXF,FedEx Freight,Industrials,Cargo Ground Transportation,S&P 500
+FERG,Ferguson Enterprises,Industrials,Trading Companies & Distributors,S&P 500
+FIS,Fidelity National Information Services,Financials,Transaction & Payment Processing Services,S&P 500
+FITB,Fifth Third Bancorp,Financials,Regional Banks,S&P 500
+FSLR,First Solar,Information Technology,Semiconductors,S&P 500
+FE,FirstEnergy,Utilities,Electric Utilities,S&P 500
+FISV,Fiserv,Financials,Transaction & Payment Processing Services,S&P 500
+FLEX,Flex Ltd.,Information Technology,Electronic Manufacturing Services,S&P 500
+F,Ford Motor Company,Consumer Discretionary,Automobile Manufacturers,S&P 500
+FTNT,Fortinet,Information Technology,Systems Software,S&P 500
+FTV,Fortive,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+FOXA,Fox Corporation (Class A),Communication Services,Broadcasting,S&P 500
+FOX,Fox Corporation (Class B),Communication Services,Broadcasting,S&P 500
+BEN,Franklin Resources,Financials,Asset Management & Custody Banks,S&P 500
+FCX,Freeport-McMoRan,Materials,Copper,S&P 500
+GRMN,Garmin,Consumer Discretionary,Consumer Electronics,S&P 500
+IT,Gartner,Information Technology,IT Consulting & Other Services,S&P 500
+GE,GE Aerospace,Industrials,Aerospace & Defense,S&P 500
+GEHC,GE HealthCare,Health Care,Health Care Equipment,S&P 500
+GEV,GE Vernova,Industrials,Heavy Electrical Equipment,S&P 500
+GEN,Gen Digital,Information Technology,Systems Software,S&P 500
+GNRC,Generac,Industrials,Heavy Electrical Equipment,S&P 500
+GD,General Dynamics,Industrials,Aerospace & Defense,S&P 500
+GIS,General Mills,Consumer Staples,Packaged Foods & Meats,S&P 500
+GM,General Motors,Consumer Discretionary,Automobile Manufacturers,S&P 500
+GPC,Genuine Parts Company,Consumer Discretionary,Distributors,S&P 500
+GILD,Gilead Sciences,Health Care,Biotechnology,S&P 500
+GPN,Global Payments,Financials,Transaction & Payment Processing Services,S&P 500
+GL,Globe Life,Financials,Life & Health Insurance,S&P 500
+GDDY,GoDaddy,Information Technology,Internet Services & Infrastructure,S&P 500
+GS,Goldman Sachs,Financials,Investment Banking & Brokerage,S&P 500
+HAL,Halliburton,Energy,Oil & Gas Equipment & Services,S&P 500
+HIG,Hartford (The),Financials,Property & Casualty Insurance,S&P 500
+HAS,Hasbro,Consumer Discretionary,Leisure Products,S&P 500
+HCA,HCA Healthcare,Health Care,Health Care Facilities,S&P 500
+DOC,Healthpeak Properties,Real Estate,Health Care REITs,S&P 500
+HSIC,Henry Schein,Health Care,Health Care Distributors,S&P 500
+HSY,Hershey Company (The),Consumer Staples,Packaged Foods & Meats,S&P 500
+HPE,Hewlett Packard Enterprise,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500
+HLT,Hilton Worldwide,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500
+HD,Home Depot (The),Consumer Discretionary,Home Improvement Retail,S&P 500
+HONA,Honeywell Aerospace,Industrials,Aerospace & Defense,S&P 500
+HON,Honeywell Technologies,Industrials,Industrial Conglomerates,S&P 500
+HRL,Hormel Foods,Consumer Staples,Packaged Foods & Meats,S&P 500
+HST,Host Hotels & Resorts,Real Estate,Hotel & Resort REITs,S&P 500
+HWM,Howmet Aerospace,Industrials,Aerospace & Defense,S&P 500
+HPQ,HP Inc.,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500
+HUBB,Hubbell Incorporated,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+HUM,Humana,Health Care,Managed Health Care,S&P 500
+HBAN,Huntington Bancshares,Financials,Regional Banks,S&P 500
+HII,Huntington Ingalls Industries,Industrials,Aerospace & Defense,S&P 500
+IBM,IBM,Information Technology,IT Consulting & Other Services,S&P 500
+IEX,IDEX Corporation,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+IDXX,Idexx Laboratories,Health Care,Health Care Equipment,S&P 500
+ITW,Illinois Tool Works,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+ILMN,"Illumina, Inc.",Health Care,Life Sciences Tools & Services,S&P 500
+INCY,Incyte,Health Care,Biotechnology,S&P 500
+IR,Ingersoll Rand,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+PODD,Insulet Corporation,Health Care,Health Care Equipment,S&P 500
+INTC,Intel,Information Technology,Semiconductors,S&P 500
+IBKR,Interactive Brokers,Financials,Investment Banking & Brokerage,S&P 500
+ICE,Intercontinental Exchange,Financials,Financial Exchanges & Data,S&P 500
+IFF,International Flavors & Fragrances,Materials,Specialty Chemicals,S&P 500
+IP,International Paper,Materials,Paper & Plastic Packaging Products & Materials,S&P 500
+INTU,Intuit,Information Technology,Application Software,S&P 500
+ISRG,Intuitive Surgical,Health Care,Health Care Equipment,S&P 500
+IVZ,Invesco,Financials,Asset Management & Custody Banks,S&P 500
+INVH,Invitation Homes,Real Estate,Single-Family Residential REITs,S&P 500
+IQV,IQVIA,Health Care,Life Sciences Tools & Services,S&P 500
+IRM,Iron Mountain,Real Estate,Other Specialized REITs,S&P 500
+JBHT,J.B. Hunt,Industrials,Cargo Ground Transportation,S&P 500
+JBL,Jabil,Information Technology,Electronic Manufacturing Services,S&P 500
+JKHY,Jack Henry & Associates,Financials,Transaction & Payment Processing Services,S&P 500
+J,Jacobs Solutions,Industrials,Construction & Engineering,S&P 500
+JNJ,Johnson & Johnson,Health Care,Pharmaceuticals,S&P 500
+JCI,Johnson Controls,Industrials,Building Products,S&P 500
+JPM,JPMorgan Chase,Financials,Diversified Banks,S&P 500
+KDP,Keurig Dr Pepper,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 500
+KEY,KeyCorp,Financials,Regional Banks,S&P 500
+KEYS,Keysight Technologies,Information Technology,Electronic Equipment & Instruments,S&P 500
+KMB,Kimberly-Clark,Consumer Staples,Household Products,S&P 500
+KIM,Kimco Realty,Real Estate,Retail REITs,S&P 500
+KMI,Kinder Morgan,Energy,Oil & Gas Storage & Transportation,S&P 500
+KKR,KKR & Co.,Financials,Asset Management & Custody Banks,S&P 500
+KLAC,KLA Corporation,Information Technology,Semiconductor Materials & Equipment,S&P 500
+KHC,Kraft Heinz,Consumer Staples,Packaged Foods & Meats,S&P 500
+KR,Kroger,Consumer Staples,Food Retail,S&P 500
+LHX,L3Harris,Industrials,Aerospace & Defense,S&P 500
+LH,Labcorp,Health Care,Health Care Services,S&P 500
+LRCX,Lam Research,Information Technology,Semiconductor Materials & Equipment,S&P 500
+LVS,Las Vegas Sands,Consumer Discretionary,Casinos & Gaming,S&P 500
+LDOS,Leidos,Industrials,Diversified Support Services,S&P 500
+LEN,Lennar,Consumer Discretionary,Homebuilding,S&P 500
+LII,Lennox International,Industrials,Building Products,S&P 500
+LLY,Lilly (Eli),Health Care,Pharmaceuticals,S&P 500
+LIN,Linde plc,Materials,Industrial Gases,S&P 500
+LYV,Live Nation Entertainment,Communication Services,Movies & Entertainment,S&P 500
+LMT,Lockheed Martin,Industrials,Aerospace & Defense,S&P 500
+L,Loews Corporation,Financials,Multi-line Insurance,S&P 500
+LOW,Lowe's,Consumer Discretionary,Home Improvement Retail,S&P 500
+LULU,Lululemon Athletica,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 500
+LITE,Lumentum,Information Technology,Communications Equipment,S&P 500
+LYB,LyondellBasell,Materials,Specialty Chemicals,S&P 500
+MTB,M&T Bank,Financials,Regional Banks,S&P 500
+MPC,Marathon Petroleum,Energy,Oil & Gas Refining & Marketing,S&P 500
+MAR,Marriott International,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500
+MRSH,Marsh McLennan,Financials,Insurance Brokers,S&P 500
+MLM,Martin Marietta Materials,Materials,Construction Materials,S&P 500
+MRVL,Marvell Technology,Information Technology,Semiconductors,S&P 500
+MAS,Masco,Industrials,Building Products,S&P 500
+MA,Mastercard,Financials,Transaction & Payment Processing Services,S&P 500
+MKC,McCormick & Company,Consumer Staples,Packaged Foods & Meats,S&P 500
+MCD,McDonald's,Consumer Discretionary,Restaurants,S&P 500
+MCK,McKesson,Health Care,Health Care Distributors,S&P 500
+MDT,Medtronic,Health Care,Health Care Equipment,S&P 500
+MRK,Merck & Co.,Health Care,Pharmaceuticals,S&P 500
+META,Meta Platforms,Communication Services,Interactive Media & Services,S&P 500
+MET,MetLife,Financials,Life & Health Insurance,S&P 500
+MTD,Mettler Toledo,Health Care,Life Sciences Tools & Services,S&P 500
+MGM,MGM Resorts,Consumer Discretionary,Casinos & Gaming,S&P 500
+MCHP,Microchip Technology,Information Technology,Semiconductors,S&P 500
+MU,Micron Technology,Information Technology,Semiconductors,S&P 500
+MSFT,Microsoft,Information Technology,Systems Software,S&P 500
+MAA,Mid-America Apartment Communities,Real Estate,Multi-Family Residential REITs,S&P 500
+MRNA,Moderna,Health Care,Biotechnology,S&P 500
+MDLZ,Mondelez International,Consumer Staples,Packaged Foods & Meats,S&P 500
+MPWR,Monolithic Power Systems,Information Technology,Semiconductors,S&P 500
+MNST,Monster Beverage,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 500
+MCO,Moody's Corporation,Financials,Financial Exchanges & Data,S&P 500
+MS,Morgan Stanley,Financials,Investment Banking & Brokerage,S&P 500
+MOS,Mosaic Company (The),Materials,Fertilizers & Agricultural Chemicals,S&P 500
+MSI,Motorola Solutions,Information Technology,Communications Equipment,S&P 500
+MSCI,MSCI,Financials,Financial Exchanges & Data,S&P 500
+NDAQ,"Nasdaq, Inc.",Financials,Financial Exchanges & Data,S&P 500
+NTAP,NetApp,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500
+NFLX,Netflix,Communication Services,Movies & Entertainment,S&P 500
+NEM,Newmont,Materials,Gold,S&P 500
+NWSA,News Corp (Class A),Communication Services,Publishing,S&P 500
+NWS,News Corp (Class B),Communication Services,Publishing,S&P 500
+NEE,NextEra Energy,Utilities,Multi-Utilities,S&P 500
+NKE,"Nike, Inc.",Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 500
+NI,NiSource,Utilities,Multi-Utilities,S&P 500
+NDSN,Nordson Corporation,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+NSC,Norfolk Southern,Industrials,Rail Transportation,S&P 500
+NTRS,Northern Trust,Financials,Asset Management & Custody Banks,S&P 500
+NOC,Northrop Grumman,Industrials,Aerospace & Defense,S&P 500
+NCLH,Norwegian Cruise Line Holdings,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500
+NRG,NRG Energy,Utilities,Independent Power Producers & Energy Traders,S&P 500
+NUE,Nucor,Materials,Steel,S&P 500
+NVDA,Nvidia,Information Technology,Semiconductors,S&P 500
+NVR,"NVR, Inc.",Consumer Discretionary,Homebuilding,S&P 500
+NXPI,NXP Semiconductors,Information Technology,Semiconductors,S&P 500
+ORLY,O'Reilly Automotive,Consumer Discretionary,Automotive Retail,S&P 500
+OXY,Occidental Petroleum,Energy,Oil & Gas Exploration & Production,S&P 500
+OKTA,"Okta, Inc.",Information Technology,Application Software,S&P 500
+ODFL,Old Dominion,Industrials,Cargo Ground Transportation,S&P 500
+OMC,Omnicom Group,Communication Services,Advertising,S&P 500
+ON,ON Semiconductor,Information Technology,Semiconductors,S&P 500
+OKE,Oneok,Energy,Oil & Gas Storage & Transportation,S&P 500
+ORCL,Oracle Corporation,Information Technology,Application Software,S&P 500
+OTIS,Otis Worldwide,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+PCAR,Paccar,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 500
+PKG,Packaging Corporation of America,Materials,Paper & Plastic Packaging Products & Materials,S&P 500
+PLTR,Palantir Technologies,Information Technology,Application Software,S&P 500
+PANW,Palo Alto Networks,Information Technology,Systems Software,S&P 500
+PH,Parker Hannifin,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+PAYX,Paychex,Industrials,Human Resource & Employment Services,S&P 500
+PYPL,PayPal,Financials,Transaction & Payment Processing Services,S&P 500
+PNR,Pentair,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+PEP,PepsiCo,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 500
+PFE,Pfizer,Health Care,Pharmaceuticals,S&P 500
+PCG,PG&E Corporation,Utilities,Multi-Utilities,S&P 500
+PM,Philip Morris International,Consumer Staples,Tobacco,S&P 500
+PSX,Phillips 66,Energy,Oil & Gas Refining & Marketing,S&P 500
+PNW,Pinnacle West Capital,Utilities,Multi-Utilities,S&P 500
+PNC,PNC Financial Services,Financials,Diversified Banks,S&P 500
+PPG,PPG Industries,Materials,Specialty Chemicals,S&P 500
+PPL,PPL Corporation,Utilities,Electric Utilities,S&P 500
+PFG,Principal Financial Group,Financials,Life & Health Insurance,S&P 500
+PG,Procter & Gamble,Consumer Staples,Personal Care Products,S&P 500
+PGR,Progressive Corporation,Financials,Property & Casualty Insurance,S&P 500
+PLD,Prologis,Real Estate,Industrial REITs,S&P 500
+PRU,Prudential Financial,Financials,Life & Health Insurance,S&P 500
+PTC,PTC Inc.,Information Technology,Application Software,S&P 500
+PEG,Public Service Enterprise Group,Utilities,Electric Utilities,S&P 500
+PSA,Public Storage,Real Estate,Self-Storage REITs,S&P 500
+PHM,PulteGroup,Consumer Discretionary,Homebuilding,S&P 500
+Q,Qnity Electronics,Information Technology,Semiconductor Materials & Equipment,S&P 500
+QCOM,Qualcomm,Information Technology,Semiconductors,S&P 500
+PWR,Quanta Services,Industrials,Construction & Engineering,S&P 500
+DGX,Quest Diagnostics,Health Care,Health Care Services,S&P 500
+RL,Ralph Lauren Corporation,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 500
+RJF,Raymond James Financial,Financials,Investment Banking & Brokerage,S&P 500
+RDDT,Reddit,Communication Services,Interactive Media & Services,S&P 500
+O,Realty Income,Real Estate,Retail REITs,S&P 500
+REG,Regency Centers,Real Estate,Retail REITs,S&P 500
+REGN,Regeneron Pharmaceuticals,Health Care,Biotechnology,S&P 500
+RF,Regions Financial Corporation,Financials,Regional Banks,S&P 500
+RSG,Republic Services,Industrials,Environmental & Facilities Services,S&P 500
+RMD,ResMed,Health Care,Health Care Equipment,S&P 500
+RVTY,Revvity,Health Care,Health Care Equipment,S&P 500
+HOOD,Robinhood Markets,Financials,Investment Banking & Brokerage,S&P 500
+RKT,Rocket Companies,Financials,Commercial & Residential Mortgage Finance,S&P 500
+ROK,Rockwell Automation,Industrials,Electrical Components & Equipment,S&P 500
+ROL,"Rollins, Inc.",Industrials,Environmental & Facilities Services,S&P 500
+ROP,Roper Technologies,Information Technology,Electronic Equipment & Instruments,S&P 500
+ROST,Ross Stores,Consumer Discretionary,Apparel Retail,S&P 500
+RCL,Royal Caribbean Group,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500
+RTX,RTX Corporation,Industrials,Aerospace & Defense,S&P 500
+SPGI,S&P Global,Financials,Financial Exchanges & Data,S&P 500
+CRM,Salesforce,Information Technology,Application Software,S&P 500
+SNDK,Sandisk,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500
+SBAC,SBA Communications,Real Estate,Telecom Tower REITs,S&P 500
+SLB,Schlumberger,Energy,Oil & Gas Equipment & Services,S&P 500
+STX,Seagate Technology,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500
+SRE,Sempra,Utilities,Multi-Utilities,S&P 500
+NOW,ServiceNow,Information Technology,Systems Software,S&P 500
+SN,SharkNinja,Consumer Discretionary,Household Appliances,S&P 500
+SHW,Sherwin-Williams,Materials,Specialty Chemicals,S&P 500
+SPG,Simon Property Group,Real Estate,Retail REITs,S&P 500
+SKYD,Skydance,Communication Services,Movies & Entertainment,S&P 500
+SWKS,Skyworks Solutions,Information Technology,Semiconductors,S&P 500
+SJM,J.M. Smucker Company (The),Consumer Staples,Packaged Foods & Meats,S&P 500
+SW,Smurfit Westrock,Materials,Paper & Plastic Packaging Products & Materials,S&P 500
+SNA,Snap-on,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+SOLV,Solventum,Health Care,Health Care Technology,S&P 500
+SO,Southern Company,Utilities,Electric Utilities,S&P 500
+LUV,Southwest Airlines,Industrials,Passenger Airlines,S&P 500
+SWK,Stanley Black & Decker,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+SBUX,Starbucks,Consumer Discretionary,Restaurants,S&P 500
+STT,State Street Corporation,Financials,Asset Management & Custody Banks,S&P 500
+STLD,Steel Dynamics,Materials,Steel,S&P 500
+STE,Steris,Health Care,Health Care Equipment,S&P 500
+SYK,Stryker Corporation,Health Care,Health Care Equipment,S&P 500
+SMCI,Supermicro,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500
+SYF,Synchrony Financial,Financials,Consumer Finance,S&P 500
+SNPS,Synopsys,Information Technology,Application Software,S&P 500
+SYY,Sysco,Consumer Staples,Food Distributors,S&P 500
+TMUS,T-Mobile US,Communication Services,Wireless Telecommunication Services,S&P 500
+TROW,T. Rowe Price,Financials,Asset Management & Custody Banks,S&P 500
+TTWO,Take-Two Interactive,Communication Services,Interactive Home Entertainment,S&P 500
+TPR,"Tapestry, Inc.",Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 500
+TRGP,Targa Resources,Energy,Oil & Gas Storage & Transportation,S&P 500
+TGT,Target Corporation,Consumer Staples,Consumer Staples Merchandise Retail,S&P 500
+TEL,TE Connectivity,Information Technology,Electronic Manufacturing Services,S&P 500
+TDY,Teledyne Technologies,Information Technology,Electronic Equipment & Instruments,S&P 500
+TER,Teradyne,Information Technology,Semiconductor Materials & Equipment,S&P 500
+TSLA,"Tesla, Inc.",Consumer Discretionary,Automobile Manufacturers,S&P 500
+TXN,Texas Instruments,Information Technology,Semiconductors,S&P 500
+TPL,Texas Pacific Land Corporation,Energy,Oil & Gas Exploration & Production,S&P 500
+TXT,Textron,Industrials,Aerospace & Defense,S&P 500
+TMO,Thermo Fisher Scientific,Health Care,Life Sciences Tools & Services,S&P 500
+TJX,TJX Companies,Consumer Discretionary,Apparel Retail,S&P 500
+TKO,TKO Group Holdings,Communication Services,Movies & Entertainment,S&P 500
+TSCO,Tractor Supply,Consumer Discretionary,Other Specialty Retail,S&P 500
+TT,Trane Technologies,Industrials,Building Products,S&P 500
+TDG,TransDigm Group,Industrials,Aerospace & Defense,S&P 500
+TRV,Travelers Companies (The),Financials,Property & Casualty Insurance,S&P 500
+TRMB,Trimble Inc.,Information Technology,Application Software,S&P 500
+TFC,Truist Financial,Financials,Diversified Banks,S&P 500
+TWLO,Twilio,Information Technology,Systems Software,S&P 500
+TYL,Tyler Technologies,Information Technology,Application Software,S&P 500
+TSN,Tyson Foods,Consumer Staples,Packaged Foods & Meats,S&P 500
+USB,U.S. Bancorp,Financials,Diversified Banks,S&P 500
+UBER,Uber,Industrials,Passenger Ground Transportation,S&P 500
+UDR,"UDR, Inc.",Real Estate,Multi-Family Residential REITs,S&P 500
+ULTA,Ulta Beauty,Consumer Discretionary,Other Specialty Retail,S&P 500
+UNP,Union Pacific Corporation,Industrials,Rail Transportation,S&P 500
+UAL,United Airlines Holdings,Industrials,Passenger Airlines,S&P 500
+UPS,United Parcel Service,Industrials,Air Freight & Logistics,S&P 500
+URI,United Rentals,Industrials,Trading Companies & Distributors,S&P 500
+UNH,UnitedHealth Group,Health Care,Managed Health Care,S&P 500
+UHS,Universal Health Services,Health Care,Health Care Facilities,S&P 500
+VLO,Valero Energy,Energy,Oil & Gas Refining & Marketing,S&P 500
+VEEV,Veeva Systems,Health Care,Health Care Technology,S&P 500
+VTR,Ventas,Real Estate,Health Care REITs,S&P 500
+VLTO,Veralto,Industrials,Environmental & Facilities Services,S&P 500
+VRSN,Verisign,Information Technology,Internet Services & Infrastructure,S&P 500
+VRSK,Verisk Analytics,Industrials,Research & Consulting Services,S&P 500
+VZ,Verizon,Communication Services,Integrated Telecommunication Services,S&P 500
+VRTX,Vertex Pharmaceuticals,Health Care,Biotechnology,S&P 500
+VRT,Vertiv,Industrials,Electrical Components & Equipment,S&P 500
+VTRS,Viatris,Health Care,Pharmaceuticals,S&P 500
+VICI,Vici Properties,Real Estate,Hotel & Resort REITs,S&P 500
+V,Visa Inc.,Financials,Transaction & Payment Processing Services,S&P 500
+VST,Vistra Corp.,Utilities,Electric Utilities,S&P 500
+VMRK,Vivmark Residential,Real Estate,Multi-Family Residential REITs,S&P 500
+VMC,Vulcan Materials Company,Materials,Construction Materials,S&P 500
+VYLR,Vylor,Consumer Staples,Agricultural Products & Services,S&P 500
+WRB,W. R. Berkley Corporation,Financials,Property & Casualty Insurance,S&P 500
+GWW,W. W. Grainger,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+WAB,Wabtec,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 500
+WMT,Walmart,Consumer Staples,Consumer Staples Merchandise Retail,S&P 500
+DIS,Walt Disney Company (The),Communication Services,Movies & Entertainment,S&P 500
+WM,Waste Management,Industrials,Environmental & Facilities Services,S&P 500
+WAT,Waters Corporation,Health Care,Life Sciences Tools & Services,S&P 500
+WEC,WEC Energy Group,Utilities,Electric Utilities,S&P 500
+WFC,Wells Fargo,Financials,Diversified Banks,S&P 500
+WELL,Welltower,Real Estate,Health Care REITs,S&P 500
+WST,West Pharmaceutical Services,Health Care,Health Care Supplies,S&P 500
+WDC,Western Digital,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 500
+WY,Weyerhaeuser,Real Estate,Timber REITs,S&P 500
+WSM,"Williams-Sonoma, Inc.",Consumer Discretionary,Homefurnishing Retail,S&P 500
+WMB,Williams Companies,Energy,Oil & Gas Storage & Transportation,S&P 500
+WTW,Willis Towers Watson,Financials,Insurance Brokers,S&P 500
+WDAY,"Workday, Inc.",Information Technology,Application Software,S&P 500
+WYNN,Wynn Resorts,Consumer Discretionary,Casinos & Gaming,S&P 500
+XEL,Xcel Energy,Utilities,Multi-Utilities,S&P 500
+XYL,Xylem Inc.,Industrials,Industrial Machinery & Supplies & Components,S&P 500
+YUM,Yum! Brands,Consumer Discretionary,Restaurants,S&P 500
+ZBRA,Zebra Technologies,Information Technology,Electronic Equipment & Instruments,S&P 500
+ZBH,Zimmer Biomet,Health Care,Health Care Equipment,S&P 500
+ZTS,Zoetis,Health Care,Pharmaceuticals,S&P 500
+AA,Alcoa,Materials,Aluminum,S&P 400
+AAL,American Airlines Group,Industrials,Passenger Airlines,S&P 400
+AAON,AAON,Industrials,Building Products,S&P 400
+ACI,Albertsons,Consumer Staples,Food Retail,S&P 400
+ACM,AECOM,Industrials,Construction & Engineering,S&P 400
+ADC,Agree Realty,Real Estate,Retail REITs,S&P 400
+AEIS,Advanced Energy,Information Technology,Semiconductor Materials & Equipment,S&P 400
+AFG,American Financial Group,Financials,Multi-line Insurance,S&P 400
+AGCO,AGCO,Industrials,Agricultural & Farm Machinery,S&P 400
+AGNC,AGNC Investment,Financials,Mortgage REITs,S&P 400
+AHR,American Healthcare REIT,Real Estate,Health Care REITs,S&P 400
+AIT,Applied Industrial Technologies,Industrials,Trading Companies & Distributors,S&P 400
+ALGM,Allegro MicroSystems,Information Technology,Semiconductors,S&P 400
+ALK,Alaska Air Group,Industrials,Passenger Airlines,S&P 400
+ALLY,Ally Financial,Financials,Consumer Finance,S&P 400
+ALSN,Allison Transmission,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 400
+ALV,Autoliv,Consumer Discretionary,Automotive Parts & Equipment,S&P 400
+AM,Antero Midstream,Energy,Oil & Gas Storage & Transportation,S&P 400
+AMG,Affiliated Managers Group,Financials,Asset Management & Custody Banks,S&P 400
+AMH,American Homes 4 Rent,Real Estate,Single-Family Residential REITs,S&P 400
+AMKR,Amkor Technology,Information Technology,Semiconductors,S&P 400
+AN,AutoNation,Consumer Discretionary,Automotive Retail,S&P 400
+ANF,Abercrombie & Fitch,Consumer Discretionary,Apparel Retail,S&P 400
+APG,APi Group,Industrials,Construction & Engineering,S&P 400
+APPF,AppFolio,Information Technology,Application Software,S&P 400
+AR,Antero Resources,Energy,Oil & Gas Exploration & Production,S&P 400
+ARMK,Aramark,Consumer Discretionary,Distributors,S&P 400
+ARW,Arrow Electronics,Information Technology,Technology Distributors,S&P 400
+ARWR,Arrowhead Pharmaceuticals,Health Care,Biotechnology,S&P 400
+ASB,Associated Bank,Financials,Regional Banks,S&P 400
+ASH,Ashland Inc.[2],Materials,Diversified Chemicals,S&P 400
+ATI,ATI Inc.,Industrials,Aerospace & Defense,S&P 400
+ATR,AptarGroup,Materials,"Metal, Glass & Plastic Containers",S&P 400
+AVAV,AeroVironment,Industrials,Aerospace & Defense,S&P 400
+AVNT,Avient,Materials,Specialty Chemicals,S&P 400
+AVT,Avnet,Information Technology,Technology Distributors,S&P 400
+AVTR,Avantor,Health Care,Life Sciences Tools & Services,S&P 400
+AXTA,Axalta,Materials,Specialty Chemicals,S&P 400
+AYI,Acuity Inc.[3],Industrials,Electrical Components & Equipment,S&P 400
+BAH,Booz Allen Hamilton,Industrials,Research & Consulting Services,S&P 400
+BBWI,"Bath & Body Works, Inc.",Consumer Discretionary,Other Specialty Retail,S&P 400
+BC,Brunswick,Consumer Discretionary,Leisure Products,S&P 400
+BCO,Brink's,Industrials,Security & Alarm Services,S&P 400
+BDC,Belden Inc.,Information Technology,Electronic Components,S&P 400
+BHF,Brighthouse Financial,Financials,Life & Health Insurance,S&P 400
+BILL,Bill Holdings,Information Technology,Application Software,S&P 400
+BIO,Bio-Rad Laboratories,Health Care,Life Sciences Tools & Services,S&P 400
+BJ,BJ's Wholesale Club,Consumer Staples,Consumer Staples Merchandise Retail,S&P 400
+BMRN,BioMarin Pharmaceutical,Health Care,Biotechnology,S&P 400
+BRKR,Bruker,Health Care,Health Care Equipment,S&P 400
+BROS,Dutch Bros Inc.,Consumer Discretionary,Restaurants,S&P 400
+BRX,Brixmor Property Group,Real Estate,Retail REITs,S&P 400
+BSY,Bentley Systems,Information Technology,Application Software,S&P 400
+BTSG,BrightSpring Health Services,Health Care,Health Care Services,S&P 400
+BURL,Burlington Stores,Consumer Discretionary,Apparel Retail,S&P 400
+BWA,BorgWarner,Consumer Discretionary,Automotive Parts & Equipment,S&P 400
+BWXT,BWX Technologies,Industrials,Aerospace & Defense,S&P 400
+BYD,Boyd Gaming,Consumer Discretionary,Casinos & Gaming,S&P 400
+CACI,CACI International,Industrials,Diversified Support Services,S&P 400
+CAR,Avis Budget Group,Industrials,Passenger Ground Transportation,S&P 400
+CART,Maplebear Inc.,Consumer Staples,Food Retail,S&P 400
+CAVA,Cava Group,Consumer Discretionary,Restaurants,S&P 400
+CBSH,Commerce Bancshares,Financials,Regional Banks,S&P 400
+CBT,Cabot Corp,Materials,Diversified Chemicals,S&P 400
+CCK,Crown Holdings,Materials,Paper & Plastic Packaging Products & Materials,S&P 400
+CDE,Coeur Mining,Materials,Gold,S&P 400
+CDP,COPT Defense Properties,Real Estate,Office REITs,S&P 400
+CELH,Celsius Holdings,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 400
+CFR,Frost Bank,Financials,Regional Banks,S&P 400
+CG,Carlyle Group (The),Financials,Asset Management & Custody Banks,S&P 400
+CGNX,Cognex,Information Technology,Electronic Equipment & Instruments,S&P 400
+CHDN,Churchill Downs Inc.,Consumer Discretionary,Casinos & Gaming,S&P 400
+CHE,Chemed Corp.,Health Care,Health Care Services,S&P 400
+CHH,Choice Hotels,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 400
+CHRD,Chord Energy,Energy,Oil & Gas Exploration & Production,S&P 400
+CHWY,Chewy,Consumer Discretionary,Other Specialty Retail,S&P 400
+CHYM,Chime Financial,Financials,Consumer Finance,S&P 400
+CLF,Cleveland-Cliffs,Materials,Steel,S&P 400
+CLH,Clean Harbors,Industrials,Environmental & Facilities Services,S&P 400
+CMC,Commercial Metals,Materials,Steel,S&P 400
+CNH,CNH Industrial,Industrials,Agricultural & Farm Machinery,S&P 400
+CNM,Core & Main,Industrials,Trading Companies & Distributors,S&P 400
+CNO,CNO Financial Group,Financials,Life & Health Insurance,S&P 400
+CNX,CNX Resources,Energy,Oil & Gas Exploration & Production,S&P 400
+COKE,Coca-Cola Consolidated,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 400
+COLB,Columbia Banking System,Financials,Regional Banks,S&P 400
+COLM,Columbia Sportswear,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 400
+CORT,Corcept Therapeutics,Health Care,Pharmaceuticals,S&P 400
+CR,Crane,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+CRBG,Corebridge Financial,Financials,Asset Management & Custody Banks,S&P 400
+CROX,Crocs,Consumer Discretionary,Footwear,S&P 400
+CRS,Carpenter Technology,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+CRUS,Cirrus Logic,Information Technology,Semiconductors,S&P 400
+CSL,Carlisle Companies,Industrials,Building Products[5],S&P 400
+CTRE,CareTrust REIT,Real Estate,Health Care REITs,S&P 400
+CTVA,Corteva,Materials,Fertilizers & Agricultural Chemicals,S&P 400
+CUBE,CubeSmart,Real Estate,Industrial REITs,S&P 400
+CUZ,Cousins Properties,Real Estate,Office REITs,S&P 400
+CVLT,CommVault Systems,Information Technology,Systems Software,S&P 400
+CW,Curtiss-Wright,Industrials,Aerospace & Defense,S&P 400
+CXT,Crane NXT,Information Technology,Electronic Equipment & Instruments,S&P 400
+CYTK,Cytokinetics,Health Care,Biotechnology,S&P 400
+DAR,Darling Ingredients,Consumer Staples,Agricultural Products & Services,S&P 400
+DBX,Dropbox,Information Technology,Application Software,S&P 400
+DCI,Donaldson Company,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+DINO,HF Sinclair,Energy,Oil & Gas Refining & Marketing,S&P 400
+DKS,Dick's Sporting Goods,Consumer Discretionary,Other Specialty Retail,S&P 400
+DLB,Dolby,Information Technology,Application Software,S&P 400
+DOCN,DigitalOcean,Information Technology,Internet Services & Infrastructure,S&P 400
+DOCS,Doximity,Health Care,Health Care Technology,S&P 400
+DOCU,Docusign,Information Technology,Application Software,S&P 400
+DT,Dynatrace,Information Technology,Application Software,S&P 400
+DTM,DT Midstream,Energy,Oil & Gas Storage & Transportation,S&P 400
+DUOL,Duolingo,Consumer Discretionary,Education Services,S&P 400
+DY,Dycom Industries,Industrials,Construction & Engineering,S&P 400
+EAT,Brinker International,Consumer Discretionary,Restaurants,S&P 400
+EEFT,Euronet Worldwide,Financials,Transaction & Payment Processing Services,S&P 400
+EGP,EastGroup Properties,Real Estate,Industrial REITs,S&P 400
+EHC,Encompass Health,Health Care,Health Care Facilities,S&P 400
+ELAN,Elanco,Health Care,Pharmaceuticals,S&P 400
+ELF,e.l.f. Beauty,Consumer Staples,Personal Care Products,S&P 400
+ELS,Equity Lifestyle Properties,Real Estate,Single-Family Residential REITs,S&P 400
+ENS,EnerSys,Industrials,Electrical Components & Equipment,S&P 400
+ENSG,Ensign Group,Health Care,Health Care Facilities,S&P 400
+ENTG,Entegris,Information Technology,Semiconductor Materials & Equipment,S&P 400
+EPR,EPR Properties,Real Estate,Other Specialized REITs,S&P 400
+EQH,Equitable Holdings,Financials,Diversified Financial Services,S&P 400
+ESAB,ESAB,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+ESNT,Essent Group Ltd.,Financials,Commercial & Residential Mortgage Finance,S&P 400
+EVR,Evercore,Financials,Investment Banking & Brokerage,S&P 400
+EWBC,East West Bancorp,Financials,Regional Banks,S&P 400
+EXEL,Exelixis,Health Care,Biotechnology,S&P 400
+EXLS,EXL Service,Industrials,Data Processing & Outsourced Services,S&P 400
+EXP,Eagle Materials,Materials,Construction Materials,S&P 400
+EXPO,"Exponent, Inc.",Industrials,Research & Consulting Services,S&P 400
+FAF,First American Financial Corporation,Financials,Property & Casualty Insurance,S&P 400
+FBIN,Fortune Brands Innovations,Industrials,Building Products,S&P 400
+FCFS,FirstCash,Financials,Consumer Finance,S&P 400
+FCN,FTI Consulting,Industrials,Research & Consulting Services,S&P 400
+FFIN,First Financial Bankshares,Financials,Regional Banks,S&P 400
+FHI,Federated Hermes,Financials,Asset Management & Custody Banks,S&P 400
+FHN,First Horizon,Financials,Regional Banks,S&P 400
+FIVE,Five Below,Consumer Discretionary,Other Specialty Retail,S&P 400
+FLG,Flagstar Bank,Financials,Regional Banks,S&P 400
+FLR,Fluor,Industrials,Construction & Engineering,S&P 400
+FLS,Flowserve,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+FN,Fabrinet,Information Technology,Electronic Manufacturing Services,S&P 400
+FNB,FNB Corporation,Financials,Regional Banks,S&P 400
+FND,Floor & Decor,Consumer Discretionary,Home Improvement Retail,S&P 400
+FNF,Fidelity National Financial,Financials,Property & Casualty Insurance,S&P 400
+FORM,FormFactor,Information Technology,Semiconductor Materials & Equipment,S&P 400
+FOUR,Shift4,Financials,Transaction & Payment Processing Services,S&P 400
+FR,First Industrial Realty Trust,Real Estate,Industrial REITs,S&P 400
+FTI,TechnipFMC,Energy,Oil & Gas Equipment & Services,S&P 400
+G,Genpact,Industrials,Data Processing & Outsourced Services,S&P 400
+GAP,Gap Inc.,Consumer Discretionary,Apparel Retail,S&P 400
+GATX,GATX,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 400
+GBCI,Glacier Bancorp,Financials,Regional Banks,S&P 400
+GEF,"Greif, Inc.",Materials,"Metal, Glass & Plastic Containers",S&P 400
+GGG,Graco Inc.,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+GHC,Graham Holdings,Consumer Discretionary,Education Services,S&P 400
+GKOS,Glaukos,Health Care,Health Care Equipment,S&P 400
+GLPI,Gaming and Leisure Properties,Real Estate,Other Specialized REITs,S&P 400
+GME,GameStop,Consumer Discretionary,Computer & Electronics Retail,S&P 400
+GMED,Globus Medical,Health Care,Health Care Equipment,S&P 400
+GNTX,Gentex,Consumer Discretionary,Automotive Parts & Equipment,S&P 400
+GPK,Graphic Packaging,Materials,Paper & Plastic Packaging Products & Materials,S&P 400
+GWRE,Guidewire Software,Information Technology,Application Software,S&P 400
+GXO,GXO Logistics,Industrials,Air Freight & Logistics,S&P 400
+H,Hyatt,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 400
+HAE,Haemonetics,Health Care,Health Care Supplies,S&P 400
+HALO,Halozyme,Health Care,Biotechnology,S&P 400
+HGV,Hilton Grand Vacations,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 400
+HIMS,Hims & Hers Health,Health Care,Health Care Services,S&P 400
+HL,Hecla Mining,Materials,Silver,S&P 400
+HLI,Houlihan Lokey,Financials,Investment Banking & Brokerage,S&P 400
+HLNE,Hamilton Lane,Financials,Asset Management & Custody Banks,S&P 400
+HOG,Harley-Davidson,Consumer Discretionary,Motorcycle Manufacturers,S&P 400
+HOMB,Home BancShares,Financials,Regional Banks,S&P 400
+HQY,HealthEquity,Health Care,Managed Health Care,S&P 400
+HR,Healthcare Realty Trust,Real Estate,Health Care REITs,S&P 400
+HRB,H&R Block,Consumer Discretionary,Specialized Consumer Services,S&P 400
+HUBS,HubSpot,Information Technology,Application Software,S&P 400
+HWC,Hancock Whitney,Financials,Regional Banks,S&P 400
+HXL,Hexcel,Industrials,Aerospace & Defense,S&P 400
+HZN,Bright Horizon Energy Corporation,Utilities,Multi-Utilities,S&P 400
+IBOC,Intl Bancshares Corp,Financials,Regional Banks,S&P 400
+IDA,Idacorp,Utilities,Electric Utilities,S&P 400
+IDCC,InterDigital,Information Technology,Communications Equipment,S&P 400
+IESC,IES Holdings,Industrials,Construction & Engineering,S&P 400
+INGR,Ingredion,Consumer Staples,Agricultural Products & Services,S&P 400
+IPGP,IPG Photonics,Information Technology,Electronic Manufacturing Services,S&P 400
+IRT,Independence Realty Trust,Real Estate,Multi-Family Residential REITs,S&P 400
+ITT,ITT Inc.,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+JAZZ,Jazz Pharmaceuticals,Health Care,Pharmaceuticals,S&P 400
+JEF,Jefferies,Financials,Multi-Sector Holdings,S&P 400
+JHX,James Hardie Industries,Materials,Construction Materials,S&P 400
+JLL,Jones Lang LaSalle,Real Estate,Real Estate Services,S&P 400
+KBH,KB Home,Consumer Discretionary,Homebuilding,S&P 400
+KBR,"KBR, Inc.",Industrials,Diversified Support Services,S&P 400
+KD,Kyndryl,Information Technology,IT Consulting & Other Services,S&P 400
+KEX,Kirby Corporation,Industrials,Marine Transportation,S&P 400
+KNF,Knife River Corporation,Materials,Construction Materials,S&P 400
+KNSL,Kinsale Capital Group,Financials,Property & Casualty Insurance,S&P 400
+KNX,Knight-Swift,Industrials,Cargo Ground Transportation,S&P 400
+KRC,Kilroy Realty Corp,Real Estate,Office REITs,S&P 400
+KRG,Kite Realty Group Trust,Real Estate,Retail REITs,S&P 400
+KRYS,Krystal Biotech,Health Care,Biotechnology,S&P 400
+KTOS,Kratos Defense & Security Solutions,Industrials,Aerospace & Defense,S&P 400
+LAD,Lithia Motors,Consumer Discretionary,Automotive Retail,S&P 400
+LAMR,Lamar Advertising Company,Real Estate,Other Specialized REITs,S&P 400
+LEA,Lear,Consumer Discretionary,Automotive Parts & Equipment,S&P 400
+LECO,Lincoln Electric,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+LFUS,Littelfuse,Information Technology,Electronic Components,S&P 400
+LIVN,LivaNova,Health Care,Health Care Equipment,S&P 400
+LNTH,Lantheus Holdings,Health Care,Health Care Supplies,S&P 400
+LOPE,Grand Canyon Education,Consumer Discretionary,Education Services,S&P 400
+LPX,Louisiana-Pacific,Industrials,Building Products,S&P 400
+LSCC,Lattice Semiconductor,Information Technology,Semiconductors,S&P 400
+LSTR,Landstar System,Industrials,Cargo Ground Transportation,S&P 400
+M,Macy's,Consumer Discretionary,Broadline Retail,S&P 400
+MANH,Manhattan Associates,Information Technology,Application Software,S&P 400
+MAT,Mattel,Consumer Discretionary,Leisure Products,S&P 400
+MEDP,Medpace,Health Care,Life Sciences Tools & Services,S&P 400
+MIDD,Middleby,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+MKSI,MKS Inc.[18],Information Technology,Semiconductor Materials & Equipment,S&P 400
+MLI,Mueller Industries,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+MMS,Maximus Inc.,Industrials,Data Processing & Outsourced Services,S&P 400
+MOG.A,Moog Inc.,Industrials,Aerospace & Defense,S&P 400
+MOH,Molina Healthcare,Health Care,Managed Health Care,S&P 400
+MORN,"Morningstar, Inc.",Financials,Financial Exchanges & Data,S&P 400
+MP,MP Materials,Materials,Diversified Metals & Mining,S&P 400
+MSA,MSA Safety,Industrials,Office Services & Supplies,S&P 400
+MSM,MSC Industrial Direct,Industrials,Trading Companies & Distributors,S&P 400
+MTDR,Matador Resources,Energy,Oil & Gas Exploration & Production,S&P 400
+MTG,MGIC Investment Corporation,Financials,Reinsurance,S&P 400
+MTN,Vail Resorts,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 400
+MTSI,MACOM Technology Solutions,Information Technology,Semiconductors,S&P 400
+MTZ,MasTec,Industrials,Construction & Engineering,S&P 400
+MUR,Murphy Oil,Energy,Oil & Gas Exploration & Production,S&P 400
+MUSA,Murphy USA,Consumer Discretionary,Automotive Retail,S&P 400
+MZTI,The Marzetti Company,Consumer Staples,Packaged Foods & Meats,S&P 400
+NBIX,Neurocrine Biosciences,Health Care,Biotechnology,S&P 400
+NEU,NewMarket Corporation,Materials,Specialty Chemicals,S&P 400
+NFG,National Fuel Gas,Utilities,Gas Utilities,S&P 400
+NJR,New Jersey Resources,Utilities,Gas Utilities,S&P 400
+NLY,Annaly Capital Management,Financials,Mortgage REITs,S&P 400
+NNN,NNN Reit,Real Estate,Retail REITs,S&P 400
+NOV,NOV Inc.,Energy,Oil & Gas Equipment & Services,S&P 400
+NOVT,Novanta,Information Technology,Electronic Equipment & Instruments,S&P 400
+NTNX,Nutanix,Information Technology,Systems Software,S&P 400
+NVST,Envista Holdings,Health Care,Health Care Supplies,S&P 400
+NVT,nVent Electric plc,Industrials,Electrical Components & Equipment,S&P 400
+NXST,Nexstar Media Group,Communication Services,Broadcasting,S&P 400
+NXT,Nextpower,Industrials,Electrical Components & Equipment,S&P 400
+NYT,New York Times Company,Communication Services,Publishing,S&P 400
+OC,Owens Corning,Industrials,Building Products,S&P 400
+OGE,OGE Energy,Utilities,Multi-Utilities,S&P 400
+OGS,One Gas,Utilities,Gas Utilities,S&P 400
+OHI,Omega Healthcare Investors,Real Estate,Health Care REITs,S&P 400
+OLED,Universal Display,Information Technology,Semiconductors,S&P 400
+OLLI,Ollie's Bargain Outlet,Consumer Discretionary,Broadline Retail,S&P 400
+ONB,Old National Bank,Financials,Regional Banks,S&P 400
+ONTO,Onto Innovation,Information Technology,Semiconductor Materials & Equipment,S&P 400
+OPCH,Option Care Health,Health Care,Health Care Facilities,S&P 400
+ORA,Ormat Technologies,Utilities,Renewable Electricity,S&P 400
+ORI,Old Republic International,Financials,Property & Casualty Insurance,S&P 400
+OSK,Oshkosh,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 400
+OVV,Ovintiv,Energy,Oil & Gas Exploration & Production,S&P 400
+OZK,Bank OZK,Financials,Regional Banks,S&P 400
+PAG,Penske Automotive Group,Consumer Discretionary,Automotive Retail,S&P 400
+PATH,UiPath,Information Technology,Systems Software,S&P 400
+PAYC,Paycom,Industrials,Human Resource & Employment Services[25],S&P 400
+PB,Prosperity Bancshares,Financials,Regional Banks,S&P 400
+PBF,PBF Energy,Energy,Oil & Gas Refining & Marketing,S&P 400
+PCTY,Paylocity,Industrials,Human Resource & Employment Services,S&P 400
+PEGA,Pegasystems,Information Technology,Application Software,S&P 400
+PEN,"Penumbra, Inc.",Health Care,Health Care Equipment,S&P 400
+PFGC,Performance Food Group,Consumer Staples,Food Distributors,S&P 400
+PII,Polaris,Consumer Discretionary,Leisure Products,S&P 400
+PINS,Pinterest,Communication Services,Interactive Media & Services[26],S&P 400
+PK,Park Hotels & Resorts,Real Estate,Hotel & Resort REITs,S&P 400
+PLNT,Planet Fitness,Consumer Discretionary,Leisure Facilities,S&P 400
+PNFP,Pinnacle Financial Partners,Financials,Regional Banks,S&P 400
+POR,Portland General Electric,Utilities,Electric Utilities,S&P 400
+POST,Post Holdings,Consumer Staples,Packaged Foods & Meats,S&P 400
+PPC,Pilgrim's Pride,Consumer Staples,Packaged Foods & Meats,S&P 400
+PR,Permian Resources,Energy,Oil & Gas Exploration & Production,S&P 400
+PRI,Primerica,Financials,Life & Health Insurance,S&P 400
+PSN,Parsons Corporation,Industrials,Aerospace & Defense,S&P 400
+PVH,PVH Corp.,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 400
+QLYS,Qualys,Information Technology,Systems Software,S&P 400
+R,Ryder,Industrials,Cargo Ground Transportation,S&P 400
+RBA,RB Global,Industrials,Diversified Support Services,S&P 400
+RBC,RBC Bearings,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+REXR,Rexford Industrial Realty,Real Estate,Industrial REITs,S&P 400
+RGA,Reinsurance Group of America,Financials,Reinsurance,S&P 400
+RGEN,Repligen,Health Care,Biotechnology,S&P 400
+RGLD,Royal Gold,Materials,Gold,S&P 400
+RH,RH,Consumer Discretionary,Homefurnishing Retail,S&P 400
+RIG,Transocean,Energy,Oil & Gas Drilling[29],S&P 400
+RLI,RLI Corp.,Financials,Property & Casualty Insurance,S&P 400
+RMBS,Rambus,Information Technology,Semiconductors,S&P 400
+RNR,RenaissanceRe,Financials,Reinsurance,S&P 400
+ROIV,Roivant Sciences,Health Care,Biotechnology,S&P 400
+RPM,RPM International,Materials,Specialty Chemicals,S&P 400
+RRC,Range Resources,Energy,Oil & Gas Exploration & Production,S&P 400
+RRX,Regal Rexnord,Industrials,Electrical Components & Equipment,S&P 400
+RS,"Reliance, Inc.",Materials,Steel,S&P 400
+RYAN,Ryan Specialty,Financials,Insurance Brokers,S&P 400
+RYN,Rayonier,Real Estate,Timber REITs,S&P 400
+SAIA,Saia,Industrials,Cargo Ground Transportation,S&P 400
+SAIC,Science Applications Intl Corp,Industrials,Diversified Support Services,S&P 400
+SANM,Sanmina Corporation,Information Technology,Electronic Manufacturing Services,S&P 400
+SARO,StandardAero,Industrials,Aerospace & Defense,S&P 400
+SBRA,Sabra Health Care REIT,Real Estate,Health Care REITs,S&P 400
+SCI,Service Corp Intl,Consumer Discretionary,Specialized Consumer Services,S&P 400
+SEIC,SEI Investments Company,Financials,Asset Management & Custody Banks,S&P 400
+SF,Stifel,Financials,Investment Banking & Brokerage,S&P 400
+SFM,Sprouts Farmers Market,Consumer Staples,Food Retail,S&P 400
+SGI,Somnigroup International,Consumer Discretionary,Home Furnishings,S&P 400
+SHC,Sotera Health,Health Care,Health Care Services,S&P 400
+SIGI,Selective Insurance Group,Financials,Property & Casualty Insurance,S&P 400
+SIRI,SiriusXM,Communication Services,Broadcasting,S&P 400
+SITM,SiTime,Information Technology,Semiconductors,S&P 400
+SLAB,Silicon Labs,Information Technology,Semiconductors,S&P 400
+SLGN,Silgan Holdings,Materials,"Metal, Glass & Plastic Containers",S&P 400
+SLM,SLM Corp,Financials,Consumer Finance,S&P 400
+SMG,Scotts Miracle-Gro Company,Materials,Fertilizers & Agricultural Chemicals,S&P 400
+SMTC,Semtech,Information Technology,Semiconductors,S&P 400
+SNX,TD Synnex,Information Technology,Technology Distributors,S&P 400
+SOLS,Solstice Advanced Materials,Materials,Specialty Chemicals,S&P 400
+SON,Sonoco,Materials,Paper & Plastic Packaging Products & Materials,S&P 400
+SPXC,SPX Technologies,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+SR,Spire,Utilities,Gas Utilities,S&P 400
+SSB,South State Bank,Financials,Regional Banks,S&P 400
+SSD,Simpson Manufacturing,Industrials,Building Products,S&P 400
+ST,Sensata Technologies,Industrials,Electrical Components & Equipment,S&P 400
+STAG,STAG Industrial,Real Estate,Industrial REITs,S&P 400
+STRL,Sterling Infrastructure,Industrials,Construction & Engineering,S&P 400
+STWD,Starwood Property Trust,Financials,Mortgage REITs,S&P 400
+SUI,Sun Communities,Real Estate,Single-Family Residential REITs,S&P 400
+SWX,Southwest Gas Corp,Utilities,Gas Utilities,S&P 400
+SYNA,Synaptics,Information Technology,Semiconductors,S&P 400
+TEX,Terex,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 400
+THC,Tenet Health,Health Care,Health Care Facilities,S&P 400
+THG,Hanover Insurance,Financials,Property & Casualty Insurance,S&P 400
+THO,Thor Industries,Consumer Discretionary,Leisure Products,S&P 400
+TKR,Timken,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+TLN,Talen Energy,Utilities,Independent Power Producers & Energy Traders,S&P 400
+TNL,Travel + Leisure Co.,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 400
+TOL,Toll Brothers,Consumer Discretionary,Homebuilding,S&P 400
+TOST,"Toast, Inc.",Financials,Transaction & Payment Processing Services,S&P 400
+TREX,Trex,Industrials,Building Products,S&P 400
+TRU,TransUnion,Industrials,Research & Consulting Services,S&P 400
+TTC,Toro,Industrials,Agricultural & Farm Machinery,S&P 400
+TTEK,Tetra Tech,Industrials,Construction & Engineering,S&P 400
+TTMI,TTM Technologies,Information Technology,Electronic Manufacturing Services,S&P 400
+TXCP,Texas Capital Bancshares[35],Financials,Regional Banks,S&P 400
+TXNM,TXNM Energy,Utilities,Electric Utilities,S&P 400
+TXRH,Texas Roadhouse,Consumer Discretionary,Restaurants,S&P 400
+UBSI,United Bankshares,Financials,Regional Banks,S&P 400
+UFPI,UFP Industries,Industrials,Building Products,S&P 400
+UGI,UGI Corp,Utilities,Gas Utilities,S&P 400
+ULS,UL Solutions,Industrials,Research & Consulting Services,S&P 400
+UMBF,UMB Financial Corp.,Financials,Regional Banks,S&P 400
+UNM,Unum,Financials,Life & Health Insurance,S&P 400
+USFD,US Foods,Consumer Staples,Food Distributors,S&P 400
+UTHR,United Therapeutics,Health Care,Biotechnology,S&P 400
+VC,Visteon,Consumer Discretionary,Automotive Parts & Equipment,S&P 400
+VFC,VF Corporation,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 400
+VIAV,Viavi Solutions,Information Technology,Communications Equipment,S&P 400
+VICR,Vicor Corporation,Industrials,Electrical Components & Equipment,S&P 400
+VLY,Valley Bank,Financials,Regional Banks,S&P 400
+VMI,Valmont Industries,Industrials,Industrial Machinery & Supplies & Components,S&P 400
+VNO,Vornado Realty Trust,Real Estate,Office REITs,S&P 400
+VNOM,Viper Energy,Energy,Oil & Gas Storage & Transportation,S&P 400
+VNT,Vontier,Information Technology,Electronic Equipment & Instruments,S&P 400
+VOYA,Voya Financial,Financials,Multi-Sector Holdings,S&P 400
+VVV,Valvoline,Consumer Discretionary,Automotive Retail,S&P 400
+WAL,Western Alliance Bancorporation,Financials,Regional Banks,S&P 400
+WCC,WESCO International,Industrials,Trading Companies & Distributors,S&P 400
+WEX,WEX Inc.,Financials,Transaction & Payment Processing Services,S&P 400
+WFRD,Weatherford International,Energy,Oil & Gas Equipment & Services,S&P 400
+WH,Wyndham Hotels & Resorts,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 400
+WHR,Whirlpool Corporation,Consumer Discretionary,Household Appliances,S&P 400
+WING,Wingstop,Consumer Discretionary,Restaurants,S&P 400
+WLK,Westlake Corporation,Materials,Specialty Chemicals,S&P 400
+WMG,Warner Music Group,Communication Services,Movies & Entertainment,S&P 400
+WMS,Advanced Drainage Systems,Industrials,Building Products,S&P 400
+WPC,W. P. Carey,Real Estate,Diversified REITs,S&P 400
+WSO,Watsco,Industrials,Trading Companies & Distributors,S&P 400
+WTFC,Wintrust Financial,Financials,Regional Banks,S&P 400
+WTRG,Essential Utilities,Utilities,Water Utilities,S&P 400
+WTS,Watts Water Technologies,Industrials,Building Products,S&P 400
+WWD,"Woodward, Inc.",Industrials,Electrical Components & Equipment,S&P 400
+XPO,"XPO, Inc.",Industrials,Cargo Ground Transportation,S&P 400
+XRAY,Dentsply Sirona,Health Care,Health Care Supplies,S&P 400
+YETI,Yeti Holdings,Consumer Discretionary,Leisure Products,S&P 400
+ZION,Zions Bancorporation,Financials,Regional Banks,S&P 400
+AAMI,Acadian Asset Management Inc.,Financials,Asset Management & Custody Banks,S&P 600
+AAP,"Advance Auto Parts, Inc.",Consumer Discretionary,Automotive Retail,S&P 600
+AAT,American Assets Trust,Real Estate,Diversified REITs,S&P 600
+ABCB,Ameris Bancorp,Financials,Regional Banks,S&P 600
+ABG,Asbury Automotive Group,Consumer Discretionary,Automotive Retail,S&P 600
+ABM,"ABM Industries, Inc.",Industrials,Environmental & Facilities Services,S&P 600
+ABR,Arbor Realty Trust,Financials,Mortgage REITs,S&P 600
+ACAD,Acadia Pharmaceuticals,Health Care,Pharmaceuticals,S&P 600
+ACHC,Acadia Healthcare,Health Care,Health Care Facilities,S&P 600
+ACIW,ACI Worldwide,Information Technology,Application Software,S&P 600
+ACLS,"Axcelis Technologies, Inc.",Information Technology,Semiconductor Materials & Equipment,S&P 600
+ACMR,"ACM Research, Inc.",Information Technology,Semiconductor Materials & Equipment,S&P 600
+ACT,"Enact Holdings, Inc.",Financials,Commercial & Residential Mortgage Finance,S&P 600
+ADAM,"Adamas Trust, Inc.",Real Estate,Mortgage REITs,S&P 600
+ADEA,"Adeia, Inc.",Information Technology,IT Consulting & Other Services,S&P 600
+ADIG,ADI Global Distribution,Information Technology,Electronic Equipment & Instruments,S&P 600
+ADMA,"ADMA Biologics, Inc.",Health Care,Biotechnology,S&P 600
+ADNT,Adient,Consumer Discretionary,Automotive Parts & Equipment,S&P 600
+ADT,ADT Inc.,Consumer Discretionary,Specialized Consumer Services,S&P 600
+ADUS,Addus HomeCare Corp.,Health Care,Health Care Services,S&P 600
+AEO,American Eagle Outfitters,Consumer Discretionary,Apparel Retail,S&P 600
+AESI,"Atlas Energy Solutions, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+AGNT,"eXp World Holdings, Inc.",Real Estate,Real Estate Services,S&P 600
+AGO,Assured Guaranty Ltd.,Financials,Property & Casualty Insurance,S&P 600
+AGX,"Argan, Inc.",Industrials,Construction & Engineering,S&P 600
+AGYS,"Agilysys, Inc.",Information Technology,Application Software,S&P 600
+AHCO,AdaptHealth Corp.,Health Care,Health Care Equipment,S&P 600
+AIN,Albany International Corp.,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+AIR,AAR Corp.,Industrials,Aerospace & Defense,S&P 600
+AKR,Acadia Realty Trust,Real Estate,Retail REITs,S&P 600
+ALG,Alamo Group,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 600
+ALGT,Allegiant Travel Company,Industrials,Passenger Airlines,S&P 600
+ALHC,"Alignment Healthcare, Inc.",Health Care,Health Care Services,S&P 600
+ALKS,Alkermes plc,Health Care,Pharmaceuticals,S&P 600
+ALRM,"Alarm.Com, Inc.",Financials,Application Software,S&P 600
+AMN,"Amn Healthcare Services, Inc.",Health Care,Health Care Services,S&P 600
+AMPH,"Amphstar Pharmaceuticals, Inc.",Health Care,Pharmaceuticals,S&P 600
+AMR,"Alpha Metallurgical Resources, Inc.",Materials,Steel,S&P 600
+AMRX,Amneal Pharmaceuticals,Health Care,Pharmaceuticals,S&P 600
+AMSF,"Amerisafe, Inc.",Financials,Property & Casualty Insurance,S&P 600
+AMTM,Amentum,Industrials,Diversified Support Services,S&P 600
+ANDE,"The Andersons, Inc.",Consumer Staples,Food Distributors,S&P 600
+ANIP,"ANI Pharmaceuticals, Inc.",Health Care,Pharmaceuticals,S&P 600
+AORT,Artivion,Health Care,Health Care Equipment,S&P 600
+AOSL,"Alpha and Omega Semiconductor, Ltd.",Information Technology,Semiconductors,S&P 600
+APAM,"Artisan Partners Asset Management, Inc.",Financials,Asset Management & Custody Banks,S&P 600
+APLE,"Apple Hospitality REIT, Inc.",Real Estate,Hotel & Resort REITs,S&P 600
+APOG,"Apogee Enterprises, Inc.",Industrials,Building Products,S&P 600
+ARCB,ArcBest Corp.,Industrials,Cargo Ground Transportation,S&P 600
+ARLO,Arlo Technologies,Information Technology,Communications Equipment,S&P 600
+AROC,"Archrock, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+ARR,Armour Residential REIT,Real Estate,Mortgage REITs,S&P 600
+ASO,Academy Sports + Outdoors,Consumer Discretionary,Other Specialty Retail,S&P 600
+ASTE,"Astec Industries, Inc.",Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 600
+ASTH,"Astrana Health, Inc.",Health Care,Health Care Facilities,S&P 600
+ATEN,"A10 Networks, Inc.",Information Technology,Systems Software,S&P 600
+ATMU,Atmus Filtration Technologies Inc.,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+AUB,"Atlantic Union Bankshares, Corp.",Financials,Regional Banks,S&P 600
+AVA,Avista Corporation,Utilities,Multi-Utilities,S&P 600
+AWI,"Armstrong World Industries, Inc.",Industrials,Building Products,S&P 600
+AWR,American States Water Company,Utilities,Water Utilities,S&P 600
+AX,"Axos Financial, Inc.",Financials,Regional Banks,S&P 600
+AZTA,"Azenta, Inc.",Health Care,Life Sciences Tools & Services,S&P 600
+AZZ,"AZZ, Inc.",Industrials,Heavy Electrical Equipment,S&P 600
+BANC,"Banc Of California, Inc.",Financials,Regional Banks,S&P 600
+BANF,Bancfirst Corp,Financials,Regional Banks,S&P 600
+BANR,Banner Corporation,Financials,Regional Banks,S&P 600
+BBT,Beacon Financial Corp.,Financials,Regional Banks,S&P 600
+BCC,Boise Cascade,Industrials,Building Products,S&P 600
+BCPC,Balchem Corporation,Materials,Specialty Chemicals,S&P 600
+BFAM,Bright Horizons Family Solutions Inc.,Consumer Discretionary,Specialized Consumer Services,S&P 600
+BFH,"Bread Financial Holdings, Inc.",Financials,Consumer Finance,S&P 600
+BFS,"Saul Centers, Inc.",Real Estate,Retail REITs,S&P 600
+BGC,"BGC Group, Inc.",Financials,Investment Banking & Brokerage,S&P 600
+BHE,"Benchmark Electronics, Inc.",Information Technology,Electronic Manufacturing Services,S&P 600
+BJRI,"BJ's Restaurants, Inc.",Consumer Discretionary,Restaurants,S&P 600
+BKE,"The Buckle, Inc.",Consumer Discretionary,Apparel Retail,S&P 600
+BKU,"BankUnited, Inc.",Financials,Regional Banks,S&P 600
+BL,"BlackLine Systems, Inc.",Information Technology,Application Software,S&P 600
+BLKB,Blackbaud,Information Technology,Application Software,S&P 600
+BMI,"Badger Meter, Inc.",Information Technology,Electronic Equipment & Instruments,S&P 600
+BNL,"Broadstone Net Lease, Inc.",Real Estate,Industrial REITs,S&P 600
+BOH,Bank of Hawaii,Financials,Regional Banks,S&P 600
+BOOT,"Boot Barn Holdings, Inc.",Consumer Discretionary,Apparel Retail,S&P 600
+BOX,"Box, Inc.",Information Technology,Application Software,S&P 600
+BRC,Brady Corporation,Industrials,Commercial Printing,S&P 600
+BTU,"Peabody Energy, Inc.",Energy,Coal & Consumable Fuels,S&P 600
+BXMT,"Blackstone Mortgage Trust, Inc.",Financials,Mortgage REITs,S&P 600
+CACC,Credit Acceptance,Financials,Specialized Finance,S&P 600
+CAG,Conagra Brands,Consumer Staples,Packaged Foods & Meats,S&P 600
+CAKE,"The Cheesecake Factory, Inc.",Consumer Discretionary,Restaurants,S&P 600
+CALM,"Cal-Maine Foods, Inc.",Consumer Staples,Packaged Foods & Meats,S&P 600
+CALX,Calix,Information Technology,Application Software,S&P 600
+CALY,Callaway Golf Company,Consumer Discretionary,Leisure Products,S&P 600
+CARG,CarGurus,Communication Services,Interactive Media & Services,S&P 600
+CASH,"Pathward Financial, Inc.",Financials,Regional Banks,S&P 600
+CATY,Cathay General Bancorp,Financials,Regional Banks,S&P 600
+CBRL,Cracker Barrel,Consumer Discretionary,Restaurants,S&P 600
+CBU,"Community Bank System, Inc.",Financials,Regional Banks,S&P 600
+CC,Chemours,Materials,Diversified Chemicals,S&P 600
+CCOI,"Cogent Communications Holdings, Inc.",Communication Services,Alternative Carriers,S&P 600
+CCS,"Century Communities, Inc.",Consumer Discretionary,Homebuilding,S&P 600
+CE,Celanese,Materials,Specialty Chemicals,S&P 600
+CENT,Central Garden & Pet Company,Consumer Staples,Household Products,S&P 600
+CENTA,Central Garden & Pet Company (Class A),Consumer Staples,Household Products,S&P 600
+CENX,Century Aluminum Company,Materials,Aluminum,S&P 600
+CERT,"Certara, Inc.",Health Care,Health Care Technology,S&P 600
+CFFN,Capitol Federal Savings Bank,Financials,Regional Banks,S&P 600
+CHCO,City Holding Company,Financials,Regional Banks,S&P 600
+CHEF,"Chefs' Warehouse, Inc.",Consumer Staples,Food Distributors,S&P 600
+CLSK,"CleanSpark, Inc.",Information Technology,Internet Services & Infrastructure,S&P 600
+CNK,"Cinemark Holdings, Inc.",Communication Services,Movies & Entertainment,S&P 600
+CNMD,CONMED Corporation,Health Care,Health Care Equipment,S&P 600
+CNR,"Core Natural Resources, Inc.",Energy,Coal & Consumable Fuels,S&P 600
+CNS,"Cohen & Steers, Inc.",Financials,Asset Management & Custody Banks,S&P 600
+CNXC,Concentrix,Industrials,Data Processing & Outsourced Services,S&P 600
+CNXN,"PC Connection, Inc.",Information Technology,Technology Distributors,S&P 600
+COCO,The Vita Coco Company,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 600
+COHU,"Cohu, Inc.",Information Technology,Semiconductor Materials & Equipment,S&P 600
+COLL,"Collegium Pharmaceutical, Inc.",Health Care,Pharmaceuticals,S&P 600
+CON,"Concentra Group Holdings Parent, Inc.",Health Care,Health Care Services,S&P 600
+COTY,Coty,Consumer Staples,Personal Care Products,S&P 600
+CPB,The Campbell's Company,Consumer Staples,Packaged Foods & Meats,S&P 600
+CPF,Central Pacific Financial Corp.,Financials,Regional Banks,S&P 600
+CPK,Chesapeake Utilities Corp.,Utilities,Gas Utilities,S&P 600
+CRC,California Resources Corporation,Energy,Oil & Gas Exploration & Production,S&P 600
+CRGY,Crescent Energy Company,Energy,Oil & Gas Exploration & Production,S&P 600
+CRI,"Carter's, Inc.",Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 600
+CRK,"Comstock Resources, Inc.",Energy,Oil & Gas Exploration & Production,S&P 600
+CRSR,Corsair Gaming,Information Technology,"Technology Hardware, Storage & Peripherals",S&P 600
+CRVL,CorVel Corporation,Health Care,Health Care Services,S&P 600
+CSR,Centerspace Trust,Real Estate,Multi-Family Residential REITs,S&P 600
+CSW,"CSW Industrials, Inc.",Industrials,Industrial Conglomerates,S&P 600
+CTS,CTS Corporation,Information Technology,Electronic Manufacturing Services,S&P 600
+CUBI,"Customers Bancorp, Inc.",Financials,Regional Banks,S&P 600
+CURB,Curbline Properties Corp.,Real Estate,Retail REITs,S&P 600
+CVBF,CVB Financial Corp.,Financials,Regional Banks,S&P 600
+CVCO,"Cavco Industries, Inc.",Consumer Discretionary,Homebuilding,S&P 600
+CVI,"CVR Energy, Inc.",Energy,Oil & Gas Refining & Marketing,S&P 600
+CVSA,Covista Inc.,Consumer Discretionary,Education Services,S&P 600
+CWEN,"Clearway Energy, Inc.",Utilities,Renewable Electricity,S&P 600
+CWK,Cushman & Wakefield plc,Real Estate,Real Estate Services,S&P 600
+CWST,"Casella Waste Systems, Inc.",Industrials,Environmental & Facilities Services,S&P 600
+CWT,California Water Service Group,Utilities,Water Utilities,S&P 600
+CXM,"Sprinklr, Inc.",Information Technology,Application Software,S&P 600
+CXW,CoreCivic,Industrials,Diversified Support Services,S&P 600
+CZR,Caesars Entertainment,Consumer Discretionary,Casinos & Gaming,S&P 600
+DAN,Dana Incorporated,Consumer Discretionary,Automotive Parts & Equipment,S&P 600
+DAVE,"Dave, Inc.",Financials,Consumer Finance,S&P 600
+DBD,Diebold Nixdorf,Information Technology,Electronic Equipment & Instruments,S&P 600
+DCH,Dauch Corporation,Consumer Discretionary,Automotive Parts & Equipment,S&P 600
+DCOM,"Dime Community Bancshares, Inc.",Financials,Regional Banks,S&P 600
+DEA,"Easterly Government Properties, Inc.",Real Estate,Office REITs,S&P 600
+DEI,Douglas Emmett,Real Estate,Office REITs,S&P 600
+DFH,"Dream Finders Homes, Inc.",Consumer Discretionary,Homebuilding,S&P 600
+DFIN,"Donnelley Financial Solutions, Inc.",Financials,Financial Exchanges & Data,S&P 600
+DGII,Digi International Inc.,Information Technology,Communications Equipment,S&P 600
+DIOD,Diodes Incorporated,Information Technology,Semiconductors,S&P 600
+DLX,Deluxe Corporation,Industrials,Commercial Printing,S&P 600
+DMC,Del Monte Corporation,Consumer Staples,Packaged Foods & Meats,S&P 600
+DNOW,NOW Inc,Industrials,Trading Companies & Distributors,S&P 600
+DORM,"Dorman Products, Inc.",Consumer Discretionary,Automotive Parts & Equipment,S&P 600
+DRH,DiamondRock Hospitality Company,Real Estate,Hotel & Resort REITs,S&P 600
+DV,DoubleVerify Holdings Inc.,Communication Services,Advertising,S&P 600
+DXC,DXC Technology,Information Technology,IT Consulting & Other Services,S&P 600
+DXPE,"DXP Enterprises, Inc.",Industrials,Trading Companies & Distributors,S&P 600
+EBC,"Eastern Bankshares, Inc.",Financials,Regional Banks,S&P 600
+ECG,"Everus Construction Group, Inc.",Industrials,Construction & Engineering,S&P 600
+ECPG,"Encore Capital Group, Inc.",Financials,Consumer Finance,S&P 600
+EFC,"Ellington Financial, Inc.",Financials,Specialized Finance,S&P 600
+EFOR,Everforth Inc.,Information Technology,IT Consulting & Other Services,S&P 600
+EGBN,Eagle Bancorp Inc,Financials,Regional Banks,S&P 600
+EIG,"Employers Holdings, Inc.",Financials,Property & Casualty Insurance,S&P 600
+EMN,Eastman Chemical Company,Materials,Specialty Chemicals,S&P 600
+ENOV,Enovis,Health Care,Health Care Equipment,S&P 600
+ENPH,Enphase Energy,Information Technology,Semiconductor Materials & Equipment,S&P 600
+ENR,Energizer,Consumer Staples,Household Products,S&P 600
+ENVA,"Enova International, Inc.",Financials,Consumer Finance,S&P 600
+EPAC,Enerpac Tool Group,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+EPAM,EPAM Systems,Information Technology,IT Consulting & Other Services,S&P 600
+EPC,Edgewell Personal Care,Consumer Staples,Household Products,S&P 600
+EPRT,"Essential Properties Realty Trust, Inc.",Real Estate,Diversified REITs,S&P 600
+ESE,ESCO Technologies Inc.,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+ESI,Element Solutions,Materials,Specialty Chemicals,S&P 600
+ETSY,Etsy,Consumer Discretionary,Broadline Retail,S&P 600
+EVTC,"EVERTEC, Inc.",Financials,Transaction & Payment Processing Services,S&P 600
+EXTR,"Extreme Networks, Inc.",Information Technology,Communications Equipment,S&P 600
+EYE,National Vision Holdings,Consumer Discretionary,Other Specialty Retail,S&P 600
+EZPW,"EZCORP, Inc.",Financials,Consumer Finance,S&P 600
+FA,First Advantage Corporation,Industrials,Human Resource & Employment Services,S&P 600
+FBK,FB Financial Corp.,Financials,Regional Banks,S&P 600
+FBNC,First Bancorp (Southern Pines NC),Financials,Regional Banks,S&P 600
+FBP,First BanCorp (Puerto Rico),Financials,Regional Banks,S&P 600
+FBRT,"Franklin BSP Realty Trust, Inc.",Real Estate,Mortgage REITs,S&P 600
+FCF,"First Commonwealth Financial, Corp.",Financials,Regional Banks,S&P 600
+FCPT,"Four Corners Property Trust, Inc.",Real Estate,Other Specialized REITs,S&P 600
+FELE,Franklin Electric,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+FFBC,First Financial Bancorp,Financials,Regional Banks,S&P 600
+FG,"F&G Annuities & Life, Inc.",Financials,Life & Health Insurance,S&P 600
+FHB,"First Hawaiian, Inc.",Financials,Regional Banks,S&P 600
+FIBK,"First Interstate BancSystem, Inc.",Financials,Regional Banks,S&P 600
+FIVN,"Five9, Inc.",Information Technology,Application Software,S&P 600
+FIZZ,National Beverage Corp.,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 600
+FLO,Flowers Foods,Consumer Staples,Packaged Foods & Meats,S&P 600
+FMC,FMC Corporation,Materials,Fertilizers & Agricultural Chemicals,S&P 600
+FOXF,Fox Factory,Consumer Discretionary,Automotive Parts & Equipment,S&P 600
+FRSH,Freshworks,Information Technology,Application Software,S&P 600
+FRPT,Freshpet,Consumer Staples,Packaged Foods & Meats,S&P 600
+FSS,Federal Signal Corporation,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 600
+FTDR,"Frontdoor, Inc.",Consumer Discretionary,Specialized Consumer Services,S&P 600
+FTRE,Fortrea,Health Care,Biotechnology,S&P 600
+FUL,H.B. Fuller Company,Materials,Specialty Chemicals,S&P 600
+FULT,Fulton Financial Corporation,Financials,Regional Banks,S&P 600
+FUN,Six Flags,Consumer Discretionary,Leisure Facilities,S&P 600
+GBX,"The Greenbrier Companies, Inc.",Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 600
+GEO,"GEO Group, Inc.",Industrials,Environmental & Facilities Services,S&P 600
+GFF,Griffon Corporation,Industrials,Building Products,S&P 600
+GIII,"G-III Apparel Group, Ltd.",Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 600
+GNL,"Global Net Lease, Inc.",Real Estate,Diversified REITs,S&P 600
+GNW,"Genworth Financial, Inc.",Financials,Multi-line Insurance,S&P 600
+GO,Grocery Outlet,Consumer Staples,Food Retail,S&P 600
+GOLF,Acushnet Company,Consumer Discretionary,Leisure Products,S&P 600
+GPI,"Group 1 Automotive, Inc.",Consumer Discretionary,Automotive Retail,S&P 600
+GPOR,Gulfport Energy Corporation,Energy,Oil & Gas Exploration & Production,S&P 600
+GRBK,"Green Brick Partners, Inc.",Consumer Discretionary,Homebuilding,S&P 600
+GSHD,"Goosehead Insurance, Inc.",Financials,Insurance Brokers,S&P 600
+GT,Goodyear Tire and Rubber Company,Consumer Discretionary,Tires & Rubber,S&P 600
+GTES,Gates Corporation,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+GTM,ZoomInfo,Communication Services,Interactive Media & Services,S&P 600
+GTY,Getty Realty Corp.,Real Estate,Retail REITs,S&P 600
+GVA,"Granite Construction, Inc.",Industrials,Construction & Engineering,S&P 600
+HAFC,Hanmi Financial Corporation,Financials,Regional Banks,S&P 600
+HASI,"Hannon Armstrong Sustainable Infrastructure Capital, Inc.",Financials,Specialized Finance,S&P 600
+HAYW,"Hayward Holdings, Inc.",Industrials,Electrical Components & Equipment,S&P 600
+HCC,"Warrior Met Coal, Inc.",Materials,Steel,S&P 600
+HCI,"HCI Group, Inc.",Financials,Property & Casualty Insurance,S&P 600
+HCSG,"Healthcare Services Group, Inc.",Industrials,Environmental & Facilities Services,S&P 600
+HE,"Hawaiian Electric Industries, Inc.",Utilities,Electric Utilities,S&P 600
+HFWA,Heritage Financial Corporation,Financials,Regional Banks,S&P 600
+HHH,Howard Hughes Holdings,Real Estate,Real Estate Development,S&P 600
+HIW,Highwoods Properties,Real Estate,Office REITs,S&P 600
+HLIT,Harmonic Inc.,Information Technology,Communications Equipment,S&P 600
+HLX,"Helix Energy Solutions Group, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+HMN,Horace Mann Educators Corporation,Financials,Multi-line Insurance,S&P 600
+HNI,HNI Corporation,Industrials,Office Services & Supplies,S&P 600
+HOPE,"Hope Bancorp, Inc.",Financials,Regional Banks,S&P 600
+HP,"Helmerich & Payne, Inc.",Energy,Oil & Gas Drilling,S&P 600
+HRMY,"Harmony Biosciences Holdings, Inc.",Health Care,Biotechnology,S&P 600
+HSTM,"HealthStream, Inc.",Health Care,Health Care Technology,S&P 600
+HTH,Hilltop Holdings Inc.,Financials,Regional Banks,S&P 600
+HTLD,"Heartland Express, Inc.",Industrials,Cargo Ground Transportation,S&P 600
+HTO,H2O America,Utilities,Water Utilities,S&P 600
+HUBG,"Hub Group, Inc.",Industrials,Air Freight & Logistics,S&P 600
+HWKN,"Hawkins, Inc.",Materials,Commodity Chemicals,S&P 600
+HZO,"MarineMax, Inc.",Consumer Discretionary,Other Specialty Retail,S&P 600
+IART,Integra Lifesciences Holdings,Health Care,Health Care Equipment,S&P 600
+IBP,"Installed Building Products, Inc.",Consumer Discretionary,Homebuilding,S&P 600
+ICHR,"Ichor Holdings, Ltd.",Information Technology,Semiconductor Materials & Equipment,S&P 600
+ICUI,ICU Medical,Health Care,Health Care Supplies,S&P 600
+IIPR,"Innovative Industrial Properties, Inc.",Real Estate,Industrial REITs,S&P 600
+INDB,Independent Bank Corp.,Financials,Regional Banks,S&P 600
+INDV,Indivior,Health Care,Pharmaceuticals,S&P 600
+INSP,"Inspire Medical Systems, Inc.",Health Care,Health Care Equipment,S&P 600
+INSW,"International Seaways, Inc.",Energy,Oil & Gas Storage & Transportation,S&P 600
+INVA,"Innoviva, Inc.",Health Care,Pharmaceuticals,S&P 600
+INVX,"Innovex International, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+IOSP,"Innospec, Inc.",Materials,Specialty Chemicals,S&P 600
+IPAR,"Inter Parfums, Inc.",Consumer Staples,Household Products,S&P 600
+IRDM,Iridium Communications,Communication Services,Alternative Carriers,S&P 600
+ITGR,Integer Holdings Corporation,Health Care,Health Care Equipment,S&P 600
+ITRI,"Itron, Inc.",Information Technology,Electronic Equipment & Instruments,S&P 600
+IVT,InvenTrust Properties,Real Estate,Retail REITs,S&P 600
+JBGS,JBG Smith,Real Estate,Office REITs,S&P 600
+JBLU,JetBlue,Industrials,Passenger Airlines,S&P 600
+JBSS,"John B. Sanfilippo & Son, Inc.",Consumer Staples,Packaged Foods & Meats,S&P 600
+JBTM,JBT Marel Corporation,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+JJSF,J&J Snack Foods Corp.,Consumer Staples,Packaged Foods & Meats,S&P 600
+JOE,St. Joe Company,Real Estate,Real Estate Development,S&P 600
+JXN,"Jackson Financial, Inc.",Financials,Life & Health Insurance,S&P 600
+KAI,Kadant Inc.,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+KALU,Kaiser Aluminum Corporation,Materials,Aluminum,S&P 600
+KFY,Korn/Ferry International,Industrials,Human Resource & Employment Services,S&P 600
+KGS,"Kodiak Gas Services, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+KLIC,"Kulicke and Soffa Industries, Inc.",Information Technology,Semiconductor Materials & Equipment,S&P 600
+KMPR,Kemper Corporation,Financials,Multi-line Insurance,S&P 600
+KMT,Kennametal,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+KMX,"CarMax, Inc.",Consumer Discretionary,Automotive Retail,S&P 600
+KN,Knowles Corporation,Information Technology,Electronic Components,S&P 600
+KNTK,"Kinetik Holdings, Inc.",Energy,Oil & Gas Storage & Transportation,S&P 600
+KOP,"Koppers Holdings, Inc.",Materials,Commodity Chemicals,S&P 600
+KRMN,Karman Holdings,Industrials,Aerospace & Defense,S&P 600
+KSS,Kohl's Corp.,Consumer Discretionary,Broadline Retail,S&P 600
+KTB,Kontoor Brands,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 600
+KWR,Quaker Chemical Corporation,Materials,Specialty Chemicals,S&P 600
+LAUR,"Laureate Education, Inc.",Consumer Discretionary,Education Services,S&P 600
+LAZ,Lazard,Financials,Diversified Capital Markets,S&P 600
+LBRT,"Liberty Energy, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+LCII,LCI Industries,Consumer Discretionary,Automotive Parts & Equipment,S&P 600
+LEU,Centrus Energy Corp.,Energy,Coal & Consumable Fuels,S&P 600
+LFST,Lifestance Health,Health Care,Health Care Services,S&P 600
+LGIH,LGI Homes,Consumer Discretionary,Homebuilding,S&P 600
+LIF,Life360,Information Technology,Application Software,S&P 600
+LGND,"Ligand Pharmaceuticals, Inc.",Health Care,Biotechnology,S&P 600
+LKFN,Lakeland Financial,Financials,Regional Banks,S&P 600
+LKQ,LKQ Corporation,Consumer Discretionary,Distributors,S&P 600
+LMAT,LeMaitre Vascular,Health Care,Health Care Equipment,S&P 600
+LNC,Lincoln Financial,Financials,Multi-line Insurance,S&P 600
+LNN,Lindsay Corporation,Materials,Agricultural & Farm Machinery,S&P 600
+LPG,Dorian LPG Ltd.,Energy,Oil & Gas Storage & Transportation,S&P 600
+LQDA,Liquidia Corporation,Health Care,Pharmaceuticals,S&P 600
+LQDT,"Liquidity Services, Inc.",Industrials,Diversified Support Services,S&P 600
+LRN,"Stride, Inc.",Consumer Discretionary,Education Services,S&P 600
+LTC,"LTC Properties, Inc.",Real Estate,Health Care REITs,S&P 600
+LTH,"Life Time Group Holdings, Inc.",Consumer Discretionary,Leisure Facilities,S&P 600
+LUMN,Lumen Technologies,Communication Services,Alternative Carriers,S&P 600
+LW,Lamb Weston,Consumer Staples,Packaged Foods & Meats,S&P 600
+LXP,Lexington Realty Trust,Real Estate,Diversified REITs,S&P 600
+LYFT,"Lyft, Inc.",Industrials,Passenger Ground Transportation,S&P 600
+LZ,"LegalZoom.com, Inc.",Industrials,Research & Consulting Services,S&P 600
+LZB,"La-Z-Boy, Inc.",Consumer Discretionary,Home Furnishings,S&P 600
+MAC,Macerich,Real Estate,Retail REITs,S&P 600
+MAN,ManpowerGroup,Industrials,Human Resource & Employment Services,S&P 600
+MARA,"MARA Holdings, Inc.",Information Technology,Internet Services & Infrastructure,S&P 600
+MATW,Matthews International Corporation,Consumer Discretionary,Specialized Consumer Services,S&P 600
+MATX,"Matson, Inc.",Industrials,Marine Transportation,S&P 600
+MBC,"MasterBrand, Inc.",Industrials,Building Products,S&P 600
+MBGL,"Mobility Global, Inc.",Industrials,Data Processing & Outsourced Services,S&P 600
+MBIN,Merchants Bancorp,Financials,Regional Banks,S&P 600
+MC,Moelis & Company,Financials,Investment Banking & Brokerage,S&P 600
+MCRI,"Monarch Casino & Resort, Inc.",Consumer Discretionary,Casinos & Gaming,S&P 600
+MCY,Mercury General,Financials,Property & Casualty Insurance,S&P 600
+MD,Pediatrix Medical Group,Health Care,Health Care Services,S&P 600
+MDU,"MDU Resources Group, Inc.",Utilities,Multi-Utilities,S&P 600
+MFP,"Midera Food Processing, Inc.",Industrials,Industrial Machinery & Supplies & Components,S&P 600
+MGEE,"MGE Energy, Inc.",Utilities,Electric Utilities,S&P 600
+MGY,"Magnolia Oil & Gas, Corp.",Energy,Oil & Gas Exploration & Production,S&P 600
+MHK,Mohawk Industries,Consumer Discretionary,Home Furnishings,S&P 600
+MHO,"M/I Homes, Inc.",Consumer Discretionary,Homebuilding,S&P 600
+MIR,"Mirion Technologies, Inc.",Information Technology,Electronic Equipment & Instruments,S&P 600
+MKTX,MarketAxess,Financials,Financial Exchanges & Data,S&P 600
+MLKN,"MillerKnoll, Inc.",Industrials,Office Services & Supplies,S&P 600
+MMI,"Marcus & Millichap, Inc.",Real Estate,Real Estate Services,S&P 600
+MMSI,"Merit Medical Systems, Inc.",Health Care,Health Care Supplies,S&P 600
+MPT,Medical Properties Trust,Real Estate,Health Care REITs,S&P 600
+MRCY,Mercury Systems,Industrials,Electrical Components & Equipment,S&P 600
+MRP,"Millrose Properties, Inc.",Real Estate,Single-Family Residential REITs,S&P 600
+MRTN,"Marten Transport, Ltd.",Industrials,Cargo Ground Transportation,S&P 600
+MSEX,Middlesex Water Company,Utilities,Water Utilities,S&P 600
+MSGK,MSG Knickerbockers Corp.,Communication Services,Movies & Entertainment,S&P 600
+MTCH,Match Group,Communication Services,Interactive Media & Services,S&P 600
+MTH,Meritage Homes Corporation,Consumer Discretionary,Homebuilding,S&P 600
+MTRN,Materion Corp.,Materials,Diversified Metals & Mining,S&P 600
+MTUS,Metallus Inc,Materials,Steel,S&P 600
+MTX,Minerals Technologies,Materials,Specialty Chemicals,S&P 600
+MWA,Mueller Water Products,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+MXL,"MaxLinear, Inc.",Information Technology,Semiconductors,S&P 600
+MYRG,"MYR Group, Inc.",Industrials,Construction & Engineering,S&P 600
+NABL,"N-able, Inc.",Information Technology,Systems Software,S&P 600
+NATL,NCR Atleos,Financials,Transaction & Payment Processing Services,S&P 600
+NAVI,Navient,Financials,Consumer Finance,S&P 600
+NBHC,National Bank Holdings Corporation,Financials,Regional Banks,S&P 600
+NBTB,"NBT Bancorp, Inc.",Financials,Regional Banks,S&P 600
+NE,Noble Corporation,Energy,Oil & Gas Drilling,S&P 600
+NEO,"NeoGenomics Laboratories, Inc.",Health Care,Health Care Services,S&P 600
+NEOG,Neogen,Health Care,Health Care Supplies,S&P 600
+NGVT,"Ingevity, Corp.",Materials,Specialty Chemicals,S&P 600
+NHC,"National Healthcare, Corp.",Health Care,Health Care Facilities,S&P 600
+NHI,"National Health Investors, Inc.",Real Estate,Health Care REITs,S&P 600
+NIC,Nicolet Bankshares,Financials,Regional Banks,S&P 600
+NMIH,"NMI Holdings, Inc.",Financials,Commercial & Residential Mortgage Finance,S&P 600
+NOG,"Northern Oil and Gas, Inc.",Energy,Oil & Gas Exploration & Production,S&P 600
+NPK,"National Presto Industries, Inc.",Industrials,Aerospace & Defense,S&P 600
+NPO,"EnPro Industries, Inc.",Industrials,Industrial Machinery & Supplies & Components,S&P 600
+NSIT,"Insight Enterprises, Inc.",Industrials,Technology Distributors,S&P 600
+NSP,Insperity,Industrials,Human Resource & Employment Services,S&P 600
+NSSC,Napco Security Technologies,Information Technology,Electronic Equipment & Instruments,S&P 600
+NTCT,"NETSCOUT Systems, Inc.",Information Technology,Communications Equipment,S&P 600
+NTST,NETSTREIT Corp.,Real Estate,Retail REITs,S&P 600
+NWBI,"Northwest Bancshares, Inc.",Financials,Regional Banks,S&P 600
+NWL,Newell Brands,Consumer Discretionary,Housewares & Specialties,S&P 600
+NWN,NW Natural,Utilities,Gas Utilities,S&P 600
+NX,Quanex Building Products Corporation,Industrials,Building Products,S&P 600
+NXRT,"NexPoint Residential Trust, Inc.",Real Estate,Multi-Family Residential REITs,S&P 600
+OFG,OFG Bancorp,Financials,Regional Banks,S&P 600
+OGN,Organon & Co.,Health Care,Pharmaceuticals,S&P 600
+OI,"O-I Glass, Inc.",Materials,"Metal, Glass & Plastic Containers",S&P 600
+OII,"Oceaneering International, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+OLN,Olin Corporation,Materials,Diversified Chemicals,S&P 600
+OMCL,Omnicell,Health Care,Health Care Technology,S&P 600
+OPLN,"OPENLANE, Inc.",Industrials,Diversified Support Services,S&P 600
+OSIS,"OSI Systems, Inc.",Information Technology,Electronic Equipment & Instruments,S&P 600
+OSW,OneSpaWorld Holdings Limited,Consumer Discretionary,Leisure Facilities,S&P 600
+OTTR,Otter Tail Corporation,Utilities,Electric Utilities,S&P 600
+OUT,Outfront Media,Real Estate,Other Specialized REITs,S&P 600
+PAHC,Phibro Animal Health,Health Care,Pharmaceuticals,S&P 600
+PARR,"Par Pacific Holdings, Inc.",Energy,Oil & Gas Refining & Marketing,S&P 600
+PAYO,Payoneer Global Inc.,Financials,Transaction & Payment Processing Services,S&P 600
+PATK,"Patrick Industries, Inc.",Consumer Discretionary,Automotive Parts & Equipment,S&P 600
+PBH,Prestige Consumer Healthcare,Health Care,Pharmaceuticals,S&P 600
+PBI,"Pitney Bowes, Inc.",Industrials,Office Services & Supplies,S&P 600
+PCRX,"Pacira BioSciences, Inc.",Health Care,Pharmaceuticals,S&P 600
+PDFS,"PDF Solutions, Inc.",Information Technology,Semiconductor Materials & Equipment,S&P 600
+PEB,Pebblebrook Hotel Trust,Real Estate,Hotel & Resort REITs,S&P 600
+PECO,Phillips Edison & Company,Real Estate,Retail REITs,S&P 600
+PENG,"Penguin Solutions, Inc.",Information Technology,Semiconductors,S&P 600
+PENN,Penn Entertainment,Consumer Discretionary,Casinos & Gaming,S&P 600
+PFBC,Preferred Bank,Financials,Regional Banks,S&P 600
+PFS,"Provident Financial Services, Inc.",Financials,Regional Banks,S&P 600
+PGNY,"Progyny, Inc.",Health Care,Health Care Services,S&P 600
+PHIN,"PHINIA, Inc.",Consumer Discretionary,Automotive Retail,S&P 600
+PI,"Impinj, Inc.",Information Technology,Electronic Equipment & Instruments,S&P 600
+PIPR,Piper Sandler Companies,Financials,Investment Banking & Brokerage,S&P 600
+PJT,"PJT Partners, Inc.",Financials,Investment Banking & Brokerage,S&P 600
+PLAB,"Photronics, Inc.",Information Technology,Semiconductor Materials & Equipment,S&P 600
+PLMR,"Palomar Holdings, Inc.",Financials,Property & Casualty Insurance,S&P 600
+PLUS,"ePlus, Inc.",Information Technology,Technology Distributors,S&P 600
+PLXS,Plexus Corp.,Information Technology,Electronic Manufacturing Services,S&P 600
+PMT,PennyMac Mortgage Investment Trust,Real Estate,Mortgage REITs,S&P 600
+POOL,Pool Corporation,Consumer Discretionary,Distributors,S&P 600
+POWI,Power Integrations,Information Technology,Semiconductors,S&P 600
+POWL,"Powell Industries, Inc.",Industrials,Electrical Components & Equipment,S&P 600
+PPLI,People Inc.,Communication Services,Interactive Media & Services,S&P 600
+PRDO,Perdoceo Education Corp.,Consumer Discretionary,Education Services,S&P 600
+PRG,"PROG Holdings, Inc.",Financials,Consumer Finance,S&P 600
+PRGO,Perrigo,Health Care,Pharmaceuticals,S&P 600
+PRGS,Progress Software Corporation,Information Technology,Systems Software,S&P 600
+PRIM,Primoris Services Corporation,Industrials,Construction & Engineering,S&P 600
+PRK,Park National Corp.,Financials,Regional Banks,S&P 600
+PRKS,United Parks & Resorts,Consumer Discretionary,Leisure Facilities,S&P 600
+PRLB,Protolabs,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+PRSU,"Pursuit Attractions & Hospitality, Inc.",Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 600
+PRVA,"Privia Health Group, Inc.",Health Care,Health Care Services,S&P 600
+PSMT,PriceSmart,Consumer Staples,Consumer Staples Merchandise Retail,S&P 600
+PTCT,"PTC Therapeutics, Inc.",Health Care,Pharmaceuticals,S&P 600
+PTEN,"Patterson-UTI Energy, Inc.",Energy,Oil & Gas Drilling,S&P 600
+PTGX,"Protagonist Therapeutics, Inc.",Health Care,Biotechnology,S&P 600
+PTON,"Peloton Interactive, Inc.",Consumer Discretionary,Leisure Products,S&P 600
+PZZA,Papa John's Pizza,Consumer Discretionary,Restaurants,S&P 600
+QDEL,QuidelOrtho,Health Care,Health Care Supplies,S&P 600
+QNST,"QuinStreet, Inc.",Communication Services,Interactive Media & Services,S&P 600
+QTWO,"Q2 Holdings, Inc.",Information Technology,Application Software,S&P 600
+RAMP,"LiveRamp Holdings, Inc.",Information Technology,Application Software,S&P 600
+RAL,Ralliant Corp,Information Technology,Electronic Equipment & Instruments,S&P 600
+RCUS,"Arcus Biosciences, Inc.",Health Care,Biotechnology,S&P 600
+RDN,"Radian Group, Inc.",Financials,Property & Casualty Insurance,S&P 600
+RDNT,"RadNet, Inc.",Health Care,Health Care Services,S&P 600
+RELY,Remitly,Financials,Transaction & Payment Processing Services,S&P 600
+RES,"RPC, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+REYN,Reynolds Consumer Products,Consumer Staples,Household Products,S&P 600
+REX,REX American Resources Corporation,Energy,Oil & Gas Refining & Marketing,S&P 600
+REZI,"Resideo Technologies, Inc.",Industrials,Trading Companies & Distributors,S&P 600
+RHI,Robert Half,Industrials,Human Resource & Employment Services,S&P 600
+RHP,Ryman Hospitality Properties,Real Estate,Hotel & Resort REITs,S&P 600
+RITM,Rithm Capital,Financials,Mortgage REITs,S&P 600
+RNG,"RingCentral, Inc.",Information Technology,Application Software,S&P 600
+RNST,Renasant Corp.,Financials,Regional Banks,S&P 600
+ROAD,"Construction Partners, Inc.",Industrials,Construction & Engineering,S&P 600
+ROCK,"Gibraltar Industries, Inc.",Industrials,Building Products,S&P 600
+ROG,Rogers Corporation,Information Technology,Electronic Components,S&P 600
+RRR,"Red Rock Resorts, Inc.",Consumer Discretionary,Casinos & Gaming,S&P 600
+RSI,"Rush Street Interactive, Inc.",Consumer Discretionary,Casinos & Gaming,S&P 600
+RUN,Sunrun,Industrials,Building Products,S&P 600
+RUSHA,Rush Enterprises (Class A),Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 600
+RUSHB,Rush Enterprises (Class B),Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 600
+RXO,"RXO, Inc.",Industrials,Cargo Ground Transportation,S&P 600
+SAFE,"Safehold, Inc.",Real Estate,Other Specialized REITs,S&P 600
+SABR,Sabre,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 600
+SAFT,"Safety Insurance Group, Inc.",Financials,Property & Casualty Insurance,S&P 600
+SAH,"Sonic Automotive, Inc.",Consumer Discretionary,Automotive Retail,S&P 600
+SBCF,Seacoast Banking Corporation of Florida,Financials,Regional Banks,S&P 600
+SBH,"Sally Beauty Holdings, Inc.",Consumer Discretionary,Other Specialty Retail,S&P 600
+SBSI,"Southside Bancshares, Inc.",Financials,Regional Banks,S&P 600
+SCHL,Scholastic Corporation,Consumer Discretionary,Publishing,S&P 600
+SCL,Stepan Company,Materials,Specialty Chemicals,S&P 600
+SCSC,"ScanSource, Inc.",Information Technology,Technology Distributors,S&P 600
+SDGR,"Schrödinger, Inc.",Health Care,Health Care Services,S&P 600
+SEDG,SolarEdge,Information Technology,Semiconductor Materials & Equipment,S&P 600
+SEI,"Solaris Energy Infrastructure, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+SEZL,Sezzle,Financials,Transaction & Payment Processing Services,S&P 600
+SFBS,"ServisFirst Bancshares, Inc.",Financials,Regional Banks,S&P 600
+SFNC,Simmons First National Corporation,Financials,Regional Banks,S&P 600
+SHAK,"Shake Shack, Inc.",Consumer Discretionary,Restaurants,S&P 600
+SHEN,Shenandoah Telecommunications Co,Communication Services,Wireless Telecommunication Services,S&P 600
+SHO,"Sunstone Hotel Investors, Inc.",Real Estate,Hotel & Resort REITs,S&P 600
+SHOO,"Steven Madden, Ltd.",Consumer Discretionary,Footwear,S&P 600
+SIG,Signet Jewelers,Consumer Discretionary,Other Specialty Retail,S&P 600
+SKT,"Tanger Factory Outlet Centers, Inc.",Real Estate,Retail REITs,S&P 600
+SKY,"Champion Homes, Inc.",Consumer Discretionary,Homebuilding,S&P 600
+SKYW,"SkyWest, Inc.",Industrials,Passenger Airlines,S&P 600
+SLG,SL Green Realty,Real Estate,Office REITs,S&P 600
+SLVM,Sylvamo Corp.,Materials,Paper Products,S&P 600
+SM,SM Energy Company,Energy,Oil & Gas Exploration & Production,S&P 600
+SMP,"Standard Motor Products, Inc.",Consumer Discretionary,Automotive Parts & Equipment,S&P 600
+SMPL,Simply Good Foods Company,Consumer Staples,Packaged Foods & Meats,S&P 600
+SNDR,Schneider National,Industrials,Cargo Ground Transportation,S&P 600
+SNEX,StoneX Group Inc.,Financials,Investment Banking & Brokerage,S&P 600
+SONO,"Sonos, Inc.",Consumer Discretionary,Consumer Electronics,S&P 600
+SPHR,Sphere Entertainment,Communication Services,Movies & Entertainment,S&P 600
+SPNT,SiriusPoint Ltd.,Financials,Reinsurance,S&P 600
+SPSC,"SPS Commerce, Inc.",Information Technology,Application Software,S&P 600
+SRPT,Sarepta Therapeutics,Health Care,Biotechnology,S&P 600
+STAA,STAAR Surgical Company,Health Care,Health Care Equipment,S&P 600
+STBA,"S&T Bancorp, Inc.",Financials,Regional Banks,S&P 600
+STC,Stewart Information Services Corporation,Financials,Property & Casualty Insurance,S&P 600
+STEP,StepStone Group,Financials,Asset Management & Custody Banks,S&P 600
+STRA,"Strategic Education, Inc.",Consumer Discretionary,Education Services,S&P 600
+SUPN,"Supernus, Inc.",Health Care,Pharmaceuticals,S&P 600
+SXI,Standex International Corporation,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+SXT,Sensient Technologies,Materials,Specialty Chemicals,S&P 600
+TALO,"Talos Energy, Inc.",Energy,Oil & Gas Exploration & Production,S&P 600
+TBBK,"The Bancorp, Inc.",Financials,Regional Banks,S&P 600
+TDC,Teradata,Information Technology,IT Consulting & Other Services,S&P 600
+TDS,"Telephone and Data Systems, Inc.",Communication Services,Integrated Telecommunication Services,S&P 600
+TDW,"Tidewater, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+TENB,"Tenable, Inc.",Information Technology,Application Software,S&P 600
+TFIN,"Triumph Bancorp, Inc.",Financials,Regional Banks,S&P 600
+TFX,Teleflex,Health Care,Health Care Equipment,S&P 600
+TGTX,"TG Therapeutics, Inc.",Health Care,Biotechnology,S&P 600
+THRM,Gentherm Incorporated,Consumer Discretionary,Automotive Parts & Equipment,S&P 600
+TILE,"Interface, Inc.",Industrials,Office Services & Supplies,S&P 600
+TMDX,"TransMedics Group, Inc.",Health Care,Health Care Equipment,S&P 600
+TMP,Tompkins Financial Corporation,Financials,Regional Banks,S&P 600
+TNC,Tennant Company,Industrials,Industrial Machinery & Supplies & Components,S&P 600
+TNDM,Tandem Diabetes Care,Health Care,Health Care Equipment,S&P 600
+TPC,Tutor Perini Corporation,Industrials,Construction & Engineering,S&P 600
+TR,"Tootsie Roll Industries, Inc.",Consumer Staples,Packaged Foods & Meats,S&P 600
+TRIP,TripAdvisor,Communication Services,Interactive Media & Services,S&P 600
+TRMK,Trustmark Corp.,Financials,Regional Banks,S&P 600
+TRN,"Trinity Industries, Inc.",Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 600
+TRNO,Terreno Realty Corporation,Real Estate,Industrial REITs,S&P 600
+TRST,TrustCo Bank Corp NY,Financials,Regional Banks,S&P 600
+TRUP,Trupanion,Financials,Life & Health Insurance,S&P 600
+UA,Under Armour (Class C),Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 600
+UAA,Under Armour (Class A),Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 600
+UCB,"United Community Banks, Inc.",Financials,Regional Banks,S&P 600
+UCTT,"Ultra Clean Holdings, Inc.",Information Technology,Semiconductor Materials & Equipment,S&P 600
+UE,Urban Edge Properties,Real Estate,Retail REITs,S&P 600
+UFCS,"United Fire Group, Inc.",Financials,Property & Casualty Insurance,S&P 600
+UFPT,"UFP Technologies, Inc.",Health Care,Health Care Equipment,S&P 600
+UNF,UniFirst Corporation,Industrials,Diversified Support Services,S&P 600
+UNFI,United Natural Foods Inc,Consumer Staples,Food Retail,S&P 600
+UNIT,Uniti Group,Communication Services,Alternative Carriers,S&P 600
+UPBD,"Upbound Group, Inc.",Consumer Discretionary,Computer & Electronics Retail,S&P 600
+UPWK,"Upwork, Inc.",Industrials,Human Resource & Employment Services,S&P 600
+URBN,"Urban Outfitters, Inc.",Consumer Discretionary,Apparel Retail,S&P 600
+USLM,"United States Lime & Minerals, Inc.",Materials,Construction Materials,S&P 600
+USPH,"U.S. Physical Therapy, Inc.",Health Care,Health Care Facilities,S&P 600
+UTI,Universal Technical Institute,Consumer Discretionary,Education Services,S&P 600
+UTL,Unitil Corporation,Utilities,Electric Utilities,S&P 600
+UVV,Universal Corporation,Consumer Staples,Tobacco,S&P 600
+VAC,Marriott Vacations Worldwide,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 600
+VCEL,Vericel,Health Care,Biotechnology,S&P 600
+VCTR,"Victory Capital Holdings, Inc.",Financials,Asset Management & Custody Banks,S&P 600
+VCYT,"Veracyte, Inc.",Health Care,Health Care Services,S&P 600
+VECO,Veeco Instruments Inc.,Information Technology,Semiconductor Materials & Equipment,S&P 600
+VGNT,Versigent PLC,Consumer Discretionary,Other Specialty Retail,S&P 600
+VIR,"Vir Biotechnology, Inc.",Health Care,Biotechnology,S&P 600
+VIRT,"Virtu Financial, Inc.",Financials,Financial Exchanges & Data,S&P 600
+VRRM,Verra Mobility Corporation,Industrials,Data Processing & Outsourced Services,S&P 600
+VRTS,"Virtus Investment Partners, Inc.",Financials,Asset Management & Custody Banks,S&P 600
+VSAT,"Viasat, Inc.",Information Technology,Communications Equipment,S&P 600
+VSEC,VSE Corporation,Industrials,Aerospace & Defense,S&P 600
+VSH,Vishay Intertechnology,Information Technology,Electronic Components,S&P 600
+VSNT,"Versant Media Group, Inc.",Communication Services,Cable & Satellite,S&P 600
+VSTS,Vestis,Industrials,Diversified Support Services,S&P 600
+VSXY,Victoria's Secret,Consumer Discretionary,Apparel Retail,S&P 600
+VTOL,Bristow Group Inc.,Energy,Oil & Gas Equipment & Services,S&P 600
+VVX,"V2X, Inc.",Industrials,Aerospace & Defense,S&P 600
+VYX,NCR Voyix,Information Technology,IT Consulting & Other Services,S&P 600
+WABC,Westamerica Bank,Financials,Regional Banks,S&P 600
+WAFD,"WaFd, Inc.",Financials,Regional Banks,S&P 600
+WAY,Waystar Holding Corp,Health Care,Health Care Technology,S&P 600
+WD,"Walker & Dunlop, Inc.",Financials,Commercial & Residential Mortgage Finance,S&P 600
+WDFC,WD-40 Company,Consumer Staples,Household Products,S&P 600
+WEN,The Wendy's Company,Consumer Discretionary,Restaurants,S&P 600
+WERN,Werner Enterprises,Industrials,Cargo Ground Transportation,S&P 600
+WGO,"Winnebago Industries, Inc.",Consumer Discretionary,Automobile Manufacturers,S&P 600
+WHD,"Cactus, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
+WINA,Winmark,Consumer Discretionary,Other Specialty Retail,S&P 600
+WK,Workiva,Information Technology,Application Software,S&P 600
+WKC,World Kinect Corporation,Energy,Oil & Gas Refining & Marketing,S&P 600
+WLY,John Wiley & Sons,Communication Services,Publishing,S&P 600
+WOR,Worthington Enterprises,Industrials,Building Products,S&P 600
+WRBY,Warby Parker,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",S&P 600
+WRLD,World Acceptance Corporation,Financials,Consumer Finance,S&P 600
+WS,Worthington Steel,Materials,Steel,S&P 600
+WSBC,WesBanco,Financials,Regional Banks,S&P 600
+WSC,WillScot Holdings Corp.,Industrials,Office Services & Supplies,S&P 600
+WSFS,WSFS Financial Corporation,Financials,Regional Banks,S&P 600
+WT,"WisdomTree Investments, Inc.",Financials,Asset Management & Custody Banks,S&P 600
+WU,Western Union,Financials,Transaction & Payment Processing Services,S&P 600
+WWW,"Wolverine World Wide, Inc.",Consumer Discretionary,Footwear,S&P 600
+XHR,"Xenia Hotels & Resorts, Inc.",Real Estate,Hotel & Resort REITs,S&P 600
+XNCR,Xencor Inc,Health Care,Biotechnology,S&P 600
+XPEL,"XPEL, Inc.",Consumer Discretionary,Automotive Parts & Equipment,S&P 600
+YELP,"Yelp, Inc.",Communication Services,Interactive Media & Services,S&P 600
+YOU,"Clear Secure, Inc.",Information Technology,Application Software,S&P 600
+ZD,Ziff Davis,Communication Services,Advertising,S&P 600
+ZWS,Zurn Elkay Water Solutions Corp.,Industrials,Industrial Machinery & Supplies & Components,S&P 600

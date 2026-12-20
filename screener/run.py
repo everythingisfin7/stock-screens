@@ -12,7 +12,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader
 
 from . import alerts as al
-from .data import download_prices, fetch_fundamentals, load_universe
+from .data import download_prices, fetch_fundamentals, load_universe, yahoo_symbol
 from .metrics import build_metrics, market_direction
 from .screens import apply_canslim, apply_lynch
 
@@ -44,9 +44,13 @@ def main() -> None:
     prices = download_prices(syms)
     market = market_direction(prices["SPY"])
     dcfg = cfg.get("data", {})
-    funds, fstats = fetch_fundamentals(syms, workers=dcfg.get("workers", 2),
+    priced = [s for s in syms if yahoo_symbol(s) in prices]
+    if len(priced) < len(syms):
+        log.info("no recent prices (likely delisted or acquired): %s", " ".join(s for s in syms if s not in priced))
+    funds, fstats = fetch_fundamentals(priced, workers=dcfg.get("workers", 2),
                                        delay=dcfg.get("delay_seconds", 0.4),
-                                       retry_pause=dcfg.get("retry_pause_seconds", 90))
+                                       retry_pause=dcfg.get("retry_pause_seconds", 90),
+                                       max_refresh=dcfg.get("max_refresh_per_run"))
     df = build_metrics(universe, prices, funds)
     df = apply_lynch(df, cfg["lynch"])
     df = apply_canslim(df, cfg["canslim"], market["ok"])

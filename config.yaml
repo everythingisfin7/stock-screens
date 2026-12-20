@@ -1,7 +1,7 @@
 # Stock screening dashboard configuration.
 # Edit thresholds here; the nightly GitHub Action picks up changes automatically.
 
-universe: sp500            # sp500 | watchlist_only
+universe: sp1500           # sp1500 (S&P 500 + 400 mid caps + 600 small caps) | sp500 | watchlist_only
 watchlist:                 # your own tickers, always scored against both models
   - AAPL
   - MSFT
@@ -13,6 +13,8 @@ data:                      # how gently to request fundamentals from Yahoo
   workers: 2               # parallel requests
   delay_seconds: 0.4       # minimum gap between requests (all workers combined)
   retry_pause_seconds: 90  # wait before retrying failures one at a time
+  max_refresh_per_run: 750 # EPS/debt/ownership refreshed for this many stocks per run, oldest first
+                           # (P/E, market cap and yield always use today's price)
 
 lynch:
   min_growth: 10           # % EPS growth (Lynch liked 20-25%; avoid "too hot" >50%)
@@ -20,7 +22,7 @@ lynch:
   max_peg: 1.0             # P/E divided by growth rate
   min_lynch_ratio: 1.5     # (growth + dividend yield) / P/E  — 2.0+ is "excellent"
   max_debt_to_equity: 0.8  # total debt / equity (0.8 = 80%)
-  min_market_cap_b: 1      # $ billions
+  min_market_cap_b: 0.5    # $ billions (S&P 600 small caps start around here)
 
 canslim:
   c_min_quarterly_eps_growth: 25   # % latest quarter EPS vs same quarter a year ago

@@ -89,19 +89,24 @@ def build_metrics(universe: pd.DataFrame, prices: dict, funds: dict) -> pd.DataF
         row = {"symbol": sym, "name": info.get("longName") or u["name"],
                "sector": u["sector"] or info.get("sector"),
                "sub_industry": u["sub_industry"] or info.get("industry"),
-               "in_sp500": bool(u["in_sp500"]), "on_watchlist": bool(u["on_watchlist"]),
+               "index": u["index"], "in_sp500": bool(u["in_sp500"]), "on_watchlist": bool(u["on_watchlist"]),
                "fund_date": f.get("fetched"), "fund_stale": bool(f.get("stale"))}
         row.update(price_metrics(px))
         row.update(eps_metrics(f))
         price = row["price"]
-        mcap = num(info.get("marketCap"))
+        # Price-driven ratios use today's close, so rotating fundamentals refreshes never make them stale
+        shares, teps = num(info.get("sharesOutstanding")), num(info.get("trailingEps"))
+        ymcap, yprice = num(info.get("marketCap")), num(info.get("currentPrice"))
+        # scale Yahoo's market cap (which counts every share class) by the move since it was fetched
+        mcap = ymcap * price / yprice if ymcap and yprice and price else (shares * price if shares and price else ymcap)
+        pe = price / teps if teps and teps > 0 and price else None
         dte = num(info.get("debtToEquity"))
         div_rate = num(info.get("dividendRate"))
         dy = (div_rate / price * 100) if div_rate and price else (num(info.get("dividendYield")) or 0.0)
         cash, debt = num(info.get("totalCash")) or 0, num(info.get("totalDebt")) or 0
         row.update({
             "market_cap_b": round(mcap / 1e9, 1) if mcap else None,
-            "pe": round(num(info.get("trailingPE")), 1) if num(info.get("trailingPE")) else None,
+            "pe": round(pe, 1) if pe else None,
             "forward_pe": round(num(info.get("forwardPE")), 1) if num(info.get("forwardPE")) else None,
             "trailing_eps": num(info.get("trailingEps")),
             "debt_to_equity": round(dte / 100, 2) if dte is not None else None,

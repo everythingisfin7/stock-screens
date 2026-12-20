@@ -94,7 +94,7 @@ footer { margin-top: 24px; color: var(--text-muted); font-size: 12px; }
   <header>
     <div>
       <h1>Stock Screens</h1>
-      <div class="sub">Peter Lynch &amp; CAN SLIM screens on the S&amp;P 500 · updated <span id="gen"></span></div>
+      <div class="sub">Peter Lynch &amp; CAN SLIM screens on the <span id="uniName">S&amp;P 1500</span> · updated <span id="gen"></span></div>
     </div>
     <button class="themebtn" id="themeBtn">Toggle theme</button>
   </header>
@@ -116,6 +116,7 @@ footer { margin-top: 24px; color: var(--text-muted); font-size: 12px; }
     <div class="filters">
       <input id="q" type="search" placeholder="Search ticker or name" aria-label="Search">
       <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
+      <select id="idx" aria-label="Index"><option value="">All indexes</option></select>
       <select id="cat" aria-label="Lynch category"><option value="">All Lynch categories</option></select>
       <label><input type="checkbox" id="passOnly" checked> Passing only</label>
       <span class="sub" id="rowCount"></span>
@@ -130,7 +131,7 @@ footer { margin-top: 24px; color: var(--text-muted); font-size: 12px; }
   </section>
 
   <footer>
-    Data: Yahoo Finance via yfinance. RS rating is a percentile within this universe, not all U.S. stocks as IBD's is.
+    Data: Yahoo Finance via yfinance. RS rating is a percentile within the stocks scored here (IBD ranks about 6,000). P/E, market cap and yield use each day's close; EPS, debt and ownership are refreshed on a rotation.
     Growth is the annual EPS CAGR over up to 3 years. These are automated screens, not investment advice.
   </footer>
 </div>
@@ -156,6 +157,13 @@ $('#themeBtn').onclick = () => {
 };
 
 // ---------- Tiles ----------
+function fundNote() {
+  const f = D.counts.fundamentals; if (!f) return '';
+  const old = f.oldest_days != null ? ` · fundamentals at most ${f.oldest_days} day${f.oldest_days === 1 ? '' : 's'} old` : '';
+  return (f.missing ? ` · ${f.missing} without fundamentals` : '') + old;
+}
+const IDX = [...new Set(S.map(s => s.index).filter(i => i && i.startsWith('S&P')))];
+document.getElementById('uniName').textContent = IDX.length >= 3 ? 'S&P 1500' : IDX.length ? IDX.join(' + ') : 'watchlist';
 function tiles() {
   const m = D.market;
   const mColor = m.status.startsWith('Confirmed') ? 'var(--good)' : m.status.includes('pressure') ? 'var(--warning)' : 'var(--critical)';
@@ -171,7 +179,7 @@ function tiles() {
     <div class="card tile"><div class="label">Pass the CAN SLIM screen</div><div class="value">${D.counts.canslim}</div>
       <div class="note">C + A + N + L all pass, price above its 50-day average</div></div>
     <div class="card tile"><div class="label">Stocks scored</div><div class="value">${D.counts.scored}</div>
-      <div class="note">of ${D.counts.universe} in universe + watchlist${D.counts.fundamentals && D.counts.fundamentals.stale ? ` · ${D.counts.fundamentals.stale} using earlier fundamentals` : ''}</div></div>`;
+      <div class="note">of ${D.counts.universe} in universe + watchlist${fundNote()}</div></div>`;
 }
 
 // ---------- Changes ----------
@@ -270,6 +278,7 @@ function spark(vals) {
 const base = [
   {k: 'symbol', t: 'Ticker', l: 1, f: s => `<a href="https://finance.yahoo.com/quote/${s.symbol.replace('.', '-')}" target="_blank" rel="noopener">${s.symbol}</a>`},
   {k: 'name', t: 'Name', l: 1, f: s => `<span class="nm" title="${esc(s.name)}">${esc(s.name)}</span>`},
+  {k: 'index', t: 'Index', l: 1, f: s => `<span class="tag">${esc((s.index || '').replace('S&P ', ''))}</span>`},
   {k: 'price', t: 'Price', f: s => fmt(s.price, 2)},
   {k: 'spark', t: '6 months', sort: false, f: s => spark(s.spark)},
 ];
@@ -288,7 +297,7 @@ const TABS = {
       {k: 'div_yield', t: 'Yield', f: s => fmt(s.div_yield, 2, '%')},
       {k: 'debt_to_equity', t: 'Debt/equity', f: s => fmt(s.debt_to_equity, 2)},
       {k: 'net_cash_pct_mcap', t: 'Net cash % of market cap', f: s => signed(s.net_cash_pct_mcap, 0)},
-      {k: 'market_cap_b', t: 'Market cap ($B)', f: s => fmt(s.market_cap_b, 0)},
+      {k: 'market_cap_b', t: 'Market cap ($B)', f: s => fmt(s.market_cap_b, s.market_cap_b < 10 ? 1 : 0)},
       ...['growth', 'peg', 'lynch_ratio', 'debt', 'net_cash'].map(c => ({k: 'ly_' + c, t: {growth: 'Growth', peg: 'PEG', lynch_ratio: 'Ratio', debt: 'Debt', net_cash: 'Cash'}[c], f: s => check(s['ly_' + c])})),
       {k: 'lynch_score', t: 'Score', f: s => `${s.lynch_score}/6`},
     ]},
@@ -328,7 +337,7 @@ const TABS = {
     desc: 'Every scored stock with headline metrics from both models.',
     cols: [...base,
       {k: 'sector', t: 'Sector', l: 1, f: s => esc(s.sector || '–')},
-      {k: 'market_cap_b', t: 'Market cap ($B)', f: s => fmt(s.market_cap_b, 0)},
+      {k: 'market_cap_b', t: 'Market cap ($B)', f: s => fmt(s.market_cap_b, s.market_cap_b < 10 ? 1 : 0)},
       {k: 'pe', t: 'P/E', f: s => fmt(s.pe)},
       {k: 'peg', t: 'PEG', f: s => fmt(s.peg, 2)},
       {k: 'rs_rating', t: 'RS rating', f: s => s.rs_rating ?? '–'},
@@ -346,8 +355,9 @@ $('#tabs').innerHTML = Object.entries(TABS).map(([k, v]) => {
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t;
   document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === tab)); renderTable(); };
 [...new Set(S.map(s => s.sector).filter(Boolean))].sort().forEach(s => $('#sector').insertAdjacentHTML('beforeend', `<option>${esc(s)}</option>`));
+[...new Set(S.map(s => s.index).filter(Boolean))].sort().forEach(s => $('#idx').insertAdjacentHTML('beforeend', `<option>${esc(s)}</option>`));
 [...new Set(S.map(s => s.lynch_category))].sort().forEach(s => $('#cat').insertAdjacentHTML('beforeend', `<option>${esc(s)}</option>`));
-['#q', '#sector', '#cat', '#passOnly'].forEach(id => $(id).addEventListener('input', renderTable));
+['#q', '#sector', '#idx', '#cat', '#passOnly'].forEach(id => $(id).addEventListener('input', renderTable));
 
 function renderTable() {
   const T = TABS[tab], q = $('#q').value.trim().toLowerCase();
@@ -356,7 +366,8 @@ function renderTable() {
   let rows = S.filter(s =>
     (!T.filter || T.filter(s)) && (!T.pass || !$('#passOnly').checked || s[T.pass]) &&
     (!q || s.symbol.toLowerCase().includes(q) || (s.name || '').toLowerCase().includes(q)) &&
-    (!$('#sector').value || s.sector === $('#sector').value) && (!$('#cat').value || s.lynch_category === $('#cat').value));
+    (!$('#sector').value || s.sector === $('#sector').value) && (!$('#cat').value || s.lynch_category === $('#cat').value) &&
+    (!$('#idx').value || s.index === $('#idx').value));
   const [sk, dir] = sort[tab];
   rows.sort((a, b) => {
     let x = a[sk], y = b[sk];

@@ -21,27 +21,55 @@ import yfinance as yf
 log = logging.getLogger(__name__)
 
 SP500_CSV = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
+WIKI_LIST = "https://en.wikipedia.org/wiki/List_of_S%26P_{n}_companies"
+UNIVERSE_FILE = Path("data/universe.csv")   # last good member list, used if a source is down
 CACHE_DIR = Path("data/cache")
+INDEXES = {"sp500": ["S&P 500"], "sp1500": ["S&P 500", "S&P 400", "S&P 600"]}
+
+
+def _fetch_index(index: str) -> pd.DataFrame:
+    if index == "S&P 500":
+        resp = requests.get(SP500_CSV, timeout=30)
+        resp.raise_for_status()
+        df = pd.read_csv(io.StringIO(resp.text))
+    else:
+        resp = requests.get(WIKI_LIST.format(n=index.split()[-1]), timeout=30,
+                            headers={"User-Agent": "stock-screens/1.0 (personal research)"})
+        resp.raise_for_status()
+        df = next(t for t in pd.read_html(io.StringIO(resp.text)) if "Symbol" in t.columns)
+    df = df.rename(columns={"Symbol": "symbol", "Security": "name", "GICS Sector": "sector",
+                            "GICS Sub-Industry": "sub_industry"})[["symbol", "name", "sector", "sub_industry"]]
+    df["index"] = index
+    if len(df) < 300:
+        raise ValueError(f"{index}: only {len(df)} members parsed")
+    return df
 
 
 def load_universe(cfg: dict) -> pd.DataFrame:
-    """Return DataFrame with columns: symbol, name, sector, sub_industry."""
+    """Return DataFrame with columns: symbol, name, sector, sub_industry, index, in_sp500, on_watchlist."""
     watch = [t.upper() for t in cfg.get("watchlist", [])]
-    rows = []
-    if cfg.get("universe", "sp500") == "sp500":
-        resp = requests.get(SP500_CSV, timeout=30)
-        resp.raise_for_status()
-        sp = pd.read_csv(io.StringIO(resp.text))
-        for _, r in sp.iterrows():
-            rows.append({"symbol": r["Symbol"], "name": r["Security"],
-                         "sector": r["GICS Sector"], "sub_industry": r["GICS Sub-Industry"]})
-    known = {r["symbol"] for r in rows}
-    for t in watch:
-        if t not in known:
-            rows.append({"symbol": t, "name": t, "sector": None, "sub_industry": None})
-    df = pd.DataFrame(rows).drop_duplicates("symbol").reset_index(drop=True)
-    df["in_sp500"] = df["symbol"].isin(known)
+    saved = pd.read_csv(UNIVERSE_FILE) if UNIVERSE_FILE.exists() else pd.DataFrame(columns=["index"])
+    parts = []
+    for index in INDEXES.get(cfg.get("universe", "sp1500"), []):
+        try:
+            parts.append(_fetch_index(index))
+        except Exception as e:
+            old = saved[saved["index"] == index]
+            log.warning("could not load %s list (%s); using saved list of %d", index, e, len(old))
+            parts.append(old)
+    df = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(
+        columns=["symbol", "name", "sector", "sub_industry", "index"])
+    df["symbol"] = df["symbol"].astype(str).str.strip().str.upper()
+    df = df.drop_duplicates("symbol")
+    if len(df):
+        UNIVERSE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(UNIVERSE_FILE, index=False)
+    extra = [{"symbol": t, "name": t, "sector": None, "sub_industry": None, "index": "Watchlist"}
+             for t in watch if t not in set(df["symbol"])]
+    df = pd.concat([df, pd.DataFrame(extra)], ignore_index=True).reset_index(drop=True)
+    df["in_sp500"] = df["index"] == "S&P 500"
     df["on_watchlist"] = df["symbol"].isin(watch)
+    log.info("universe: %s", df["index"].value_counts().to_dict())
     return df
 
 
@@ -64,6 +92,9 @@ def download_prices(symbols: list[str], period: str = "2y") -> dict[str, pd.Data
                 continue
             if len(df) > 30:
                 out[s] = df
+    if out:  # drop symbols whose prices stopped (delisted / acquired but still on a stale member list)
+        latest = max(df.index[-1] for df in out.values())
+        out = {s: df for s, df in out.items() if (latest - df.index[-1]).days <= 7}
     log.info("prices: %d/%d symbols", len(out), len(ysyms))
     return out
 
@@ -154,19 +185,28 @@ def _run_pass(symbols: list[str], workers: int, delay: float, label: str) -> dic
 
 
 def fetch_fundamentals(symbols: list[str], workers: int = 2, delay: float = 0.4,
-                       retry_pause: int = 90) -> tuple[dict[str, dict], dict]:
+                       retry_pause: int = 90, max_refresh: int | None = None) -> tuple[dict[str, dict], dict]:
     """Fetch fundamentals slowly enough to stay under Yahoo's limits.
 
-    Pass 1 uses `workers` threads with at least `delay` seconds between requests. Anything that still
-    failed is retried one at a time, twice as slowly, after a `retry_pause`. Whatever is still missing
-    falls back to the last cached copy and is marked stale.
+    Stocks with no cached copy are always fetched. Of the rest, up to `max_refresh` are refreshed each
+    run, oldest first, so a large universe is refreshed on a rotation. (Price-driven numbers such as
+    P/E and market cap are recomputed from each day's close, so they never go stale.)
+    Pass 1 uses `workers` threads with at least `delay` seconds between requests; failures are retried
+    one at a time, twice as slowly, after `retry_pause`; anything still failing keeps its cached copy.
     """
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_file = CACHE_DIR / "fundamentals.json"
     cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+    today = time.strftime("%Y-%m-%d")
 
-    out = _run_pass(symbols, workers, delay, "pass 1")
-    failed = [s for s in symbols if s not in out]
+    new = [s for s in symbols if s not in cache]
+    due = sorted((s for s in symbols if s in cache and cache[s].get("fetched", "") < today),
+                 key=lambda s: cache[s].get("fetched", ""))
+    todo = new + (due if max_refresh is None else due[:max_refresh])
+    log.info("fundamentals: %d new, %d of %d cached due for refresh", len(new), len(todo) - len(new), len(due))
+
+    out = _run_pass(todo, workers, delay, "pass 1")
+    failed = [s for s in todo if s not in out]
     if failed:
         log.info("fundamentals: %d failed in pass 1; retrying one at a time after %ds", len(failed), retry_pause)
         time.sleep(retry_pause)
@@ -174,17 +214,19 @@ def fetch_fundamentals(symbols: list[str], workers: int = 2, delay: float = 0.4,
 
     cache.update(out)
     cache_file.write_text(json.dumps(cache))
-    stale, missing = [], []
+    fetched, failed_now = len(out), [s for s in todo if s not in out]
+    missing = []
     for s in symbols:
-        if s in out:
-            continue
-        if s in cache:
-            out[s] = {**cache[s], "stale": True}
-            stale.append(s)
-        else:
-            missing.append(s)
-    stats = {"fresh": len(symbols) - len(stale) - len(missing), "stale": len(stale), "missing": len(missing)}
-    log.info("fundamentals: %s; missing: %s", stats, " ".join(missing) or "none")
+        if s not in out:
+            if s in cache:
+                out[s] = cache[s]
+            else:
+                missing.append(s)
+    dates = sorted(v.get("fetched", today) for k, v in out.items())
+    oldest = (pd.Timestamp(today) - pd.Timestamp(dates[0])).days if dates else 0
+    stats = {"fetched": fetched, "failed": len(failed_now), "from_cache": len(symbols) - fetched - len(missing),
+             "missing": len(missing), "oldest_days": oldest}
+    log.info("fundamentals: %s; missing: %s", stats, " ".join(missing[:30]) or "none")
     return out, stats
 
 
