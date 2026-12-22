@@ -908,7 +908,6 @@ AAT,American Assets Trust,Real Estate,Diversified REITs,S&P 600
 ABCB,Ameris Bancorp,Financials,Regional Banks,S&P 600
 ABG,Asbury Automotive Group,Consumer Discretionary,Automotive Retail,S&P 600
 ABM,"ABM Industries, Inc.",Industrials,Environmental & Facilities Services,S&P 600
-ABR,Arbor Realty Trust,Financials,Mortgage REITs,S&P 600
 ACAD,Acadia Pharmaceuticals,Health Care,Pharmaceuticals,S&P 600
 ACHC,Acadia Healthcare,Health Care,Health Care Facilities,S&P 600
 ACIW,ACI Worldwide,Information Technology,Application Software,S&P 600
@@ -961,6 +960,7 @@ ATEN,"A10 Networks, Inc.",Information Technology,Systems Software,S&P 600
 ATMU,Atmus Filtration Technologies Inc.,Industrials,Industrial Machinery & Supplies & Components,S&P 600
 AUB,"Atlantic Union Bankshares, Corp.",Financials,Regional Banks,S&P 600
 AVA,Avista Corporation,Utilities,Multi-Utilities,S&P 600
+AVPT,AvePoint,Information Technology,Systems Software,S&P 600
 AWI,"Armstrong World Industries, Inc.",Industrials,Building Products,S&P 600
 AWR,American States Water Company,Utilities,Water Utilities,S&P 600
 AX,"Axos Financial, Inc.",Financials,Regional Banks,S&P 600
@@ -1155,6 +1155,7 @@ HTH,Hilltop Holdings Inc.,Financials,Regional Banks,S&P 600
 HTLD,"Heartland Express, Inc.",Industrials,Cargo Ground Transportation,S&P 600
 HTO,H2O America,Utilities,Water Utilities,S&P 600
 HUBG,"Hub Group, Inc.",Industrials,Air Freight & Logistics,S&P 600
+HURN,Huron Consulting Group,Industrials,Research & Consulting Services,S&P 600
 HWKN,"Hawkins, Inc.",Materials,Commodity Chemicals,S&P 600
 HZO,"MarineMax, Inc.",Consumer Discretionary,Other Specialty Retail,S&P 600
 IART,Integra Lifesciences Holdings,Health Care,Health Care Equipment,S&P 600
@@ -1163,7 +1164,6 @@ ICHR,"Ichor Holdings, Ltd.",Information Technology,Semiconductor Materials & Equ
 ICUI,ICU Medical,Health Care,Health Care Supplies,S&P 600
 IIPR,"Innovative Industrial Properties, Inc.",Real Estate,Industrial REITs,S&P 600
 INDB,Independent Bank Corp.,Financials,Regional Banks,S&P 600
-INDV,Indivior,Health Care,Pharmaceuticals,S&P 600
 INSP,"Inspire Medical Systems, Inc.",Health Care,Health Care Equipment,S&P 600
 INSW,"International Seaways, Inc.",Energy,Oil & Gas Storage & Transportation,S&P 600
 INVA,"Innoviva, Inc.",Health Care,Pharmaceuticals,S&P 600
@@ -1210,6 +1210,7 @@ LKQ,LKQ Corporation,Consumer Discretionary,Distributors,S&P 600
 LMAT,LeMaitre Vascular,Health Care,Health Care Equipment,S&P 600
 LNC,Lincoln Financial,Financials,Multi-line Insurance,S&P 600
 LNN,Lindsay Corporation,Materials,Agricultural & Farm Machinery,S&P 600
+LOAR,"Loar Holdings, Inc.",Industrials,Aerospace & Defense,S&P 600
 LPG,Dorian LPG Ltd.,Energy,Oil & Gas Storage & Transportation,S&P 600
 LQDA,Liquidia Corporation,Health Care,Pharmaceuticals,S&P 600
 LQDT,"Liquidity Services, Inc.",Industrials,Diversified Support Services,S&P 600
@@ -1218,7 +1219,6 @@ LTC,"LTC Properties, Inc.",Real Estate,Health Care REITs,S&P 600
 LTH,"Life Time Group Holdings, Inc.",Consumer Discretionary,Leisure Facilities,S&P 600
 LUMN,Lumen Technologies,Communication Services,Alternative Carriers,S&P 600
 LW,Lamb Weston,Consumer Staples,Packaged Foods & Meats,S&P 600
-LXP,Lexington Realty Trust,Real Estate,Diversified REITs,S&P 600
 LYFT,"Lyft, Inc.",Industrials,Passenger Ground Transportation,S&P 600
 LZ,"LegalZoom.com, Inc.",Industrials,Research & Consulting Services,S&P 600
 LZB,"La-Z-Boy, Inc.",Consumer Discretionary,Home Furnishings,S&P 600
@@ -1237,6 +1237,7 @@ MD,Pediatrix Medical Group,Health Care,Health Care Services,S&P 600
 MDU,"MDU Resources Group, Inc.",Utilities,Multi-Utilities,S&P 600
 MFP,"Midera Food Processing, Inc.",Industrials,Industrial Machinery & Supplies & Components,S&P 600
 MGEE,"MGE Energy, Inc.",Utilities,Electric Utilities,S&P 600
+MGRC,McGrath RentCorp,Industrials,Environmental & Facilities Services,S&P 600
 MGY,"Magnolia Oil & Gas, Corp.",Energy,Oil & Gas Exploration & Production,S&P 600
 MHK,Mohawk Industries,Consumer Discretionary,Home Furnishings,S&P 600
 MHO,"M/I Homes, Inc.",Consumer Discretionary,Homebuilding,S&P 600
@@ -1251,6 +1252,7 @@ MRP,"Millrose Properties, Inc.",Real Estate,Single-Family Residential REITs,S&P 
 MRTN,"Marten Transport, Ltd.",Industrials,Cargo Ground Transportation,S&P 600
 MSEX,Middlesex Water Company,Utilities,Water Utilities,S&P 600
 MSGK,MSG Knickerbockers Corp.,Communication Services,Movies & Entertainment,S&P 600
+MSGR,MSG Rangers Corp.,Communication Services,Movies & Entertainment,S&P 600
 MTCH,Match Group,Communication Services,Interactive Media & Services,S&P 600
 MTH,Meritage Homes Corporation,Consumer Discretionary,Homebuilding,S&P 600
 MTRN,Materion Corp.,Materials,Diversified Metals & Mining,S&P 600
@@ -1343,7 +1345,6 @@ PZZA,Papa John's Pizza,Consumer Discretionary,Restaurants,S&P 600
 QDEL,QuidelOrtho,Health Care,Health Care Supplies,S&P 600
 QNST,"QuinStreet, Inc.",Communication Services,Interactive Media & Services,S&P 600
 QTWO,"Q2 Holdings, Inc.",Information Technology,Application Software,S&P 600
-RAMP,"LiveRamp Holdings, Inc.",Information Technology,Application Software,S&P 600
 RAL,Ralliant Corp,Information Technology,Electronic Equipment & Instruments,S&P 600
 RCUS,"Arcus Biosciences, Inc.",Health Care,Biotechnology,S&P 600
 RDN,"Radian Group, Inc.",Financials,Property & Casualty Insurance,S&P 600
@@ -1408,7 +1409,7 @@ STBA,"S&T Bancorp, Inc.",Financials,Regional Banks,S&P 600
 STC,Stewart Information Services Corporation,Financials,Property & Casualty Insurance,S&P 600
 STEP,StepStone Group,Financials,Asset Management & Custody Banks,S&P 600
 STRA,"Strategic Education, Inc.",Consumer Discretionary,Education Services,S&P 600
-SUPN,"Supernus, Inc.",Health Care,Pharmaceuticals,S&P 600
+SUPN,"Supernus, Inc",Health Care,Pharmaceuticals,S&P 600
 SXI,Standex International Corporation,Industrials,Industrial Machinery & Supplies & Components,S&P 600
 SXT,Sensient Technologies,Materials,Specialty Chemicals,S&P 600
 TALO,"Talos Energy, Inc.",Energy,Oil & Gas Exploration & Production,S&P 600
