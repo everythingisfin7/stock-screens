@@ -12,7 +12,6 @@ APD,Air Products,Materials,Industrial Gases,S&P 500
 ABNB,Airbnb,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 500
 AKAM,Akamai Technologies,Information Technology,Internet Services & Infrastructure,S&P 500
 ALB,Albemarle Corporation,Materials,Specialty Chemicals,S&P 500
-ARE,Alexandria Real Estate Equities,Real Estate,Office REITs,S&P 500
 ALGN,Align Technology,Health Care,Health Care Supplies,S&P 500
 ALLE,Allegion,Industrials,Building Products,S&P 500
 LNT,Alliant Energy,Utilities,Electric Utilities,S&P 500
@@ -96,6 +95,7 @@ CF,CF Industries,Materials,Fertilizers & Agricultural Chemicals,S&P 500
 CRL,Charles River Laboratories,Health Care,Life Sciences Tools & Services,S&P 500
 SCHW,Charles Schwab Corporation,Financials,Investment Banking & Brokerage,S&P 500
 CHTR,Charter Communications,Communication Services,Cable & Satellite,S&P 500
+LNG,Cheniere Energy,Energy,Oil & Gas Storage & Transportation,S&P 500
 CVX,Chevron Corporation,Energy,Integrated Oil & Gas,S&P 500
 CMG,Chipotle Mexican Grill,Consumer Discretionary,Restaurants,S&P 500
 CB,Chubb Limited,Financials,Property & Casualty Insurance,S&P 500
@@ -319,7 +319,6 @@ MPWR,Monolithic Power Systems,Information Technology,Semiconductors,S&P 500
 MNST,Monster Beverage,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,S&P 500
 MCO,Moody's Corporation,Financials,Financial Exchanges & Data,S&P 500
 MS,Morgan Stanley,Financials,Investment Banking & Brokerage,S&P 500
-MOS,Mosaic Company (The),Materials,Fertilizers & Agricultural Chemicals,S&P 500
 MSI,Motorola Solutions,Information Technology,Communications Equipment,S&P 500
 MSCI,MSCI,Financials,Financial Exchanges & Data,S&P 500
 NDAQ,"Nasdaq, Inc.",Financials,Financial Exchanges & Data,S&P 500
@@ -393,6 +392,7 @@ RVTY,Revvity,Health Care,Health Care Equipment,S&P 500
 HOOD,Robinhood Markets,Financials,Investment Banking & Brokerage,S&P 500
 RKT,Rocket Companies,Financials,Commercial & Residential Mortgage Finance,S&P 500
 ROK,Rockwell Automation,Industrials,Electrical Components & Equipment,S&P 500
+ROIV,Roivant Sciences,Health Care,Biotechnology,S&P 500
 ROL,"Rollins, Inc.",Industrials,Environmental & Facilities Services,S&P 500
 ROP,Roper Technologies,Information Technology,Electronic Equipment & Instruments,S&P 500
 ROST,Ross Stores,Consumer Discretionary,Apparel Retail,S&P 500
@@ -806,7 +806,6 @@ RIG,Transocean,Energy,Oil & Gas Drilling[29],S&P 400
 RLI,RLI Corp.,Financials,Property & Casualty Insurance,S&P 400
 RMBS,Rambus,Information Technology,Semiconductors,S&P 400
 RNR,RenaissanceRe,Financials,Reinsurance,S&P 400
-ROIV,Roivant Sciences,Health Care,Biotechnology,S&P 400
 RPM,RPM International,Materials,Specialty Chemicals,S&P 400
 RRC,Range Resources,Energy,Oil & Gas Exploration & Production,S&P 400
 RRX,Regal Rexnord,Industrials,Electrical Components & Equipment,S&P 400
