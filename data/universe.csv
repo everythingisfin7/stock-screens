@@ -722,6 +722,7 @@ LOPE,Grand Canyon Education,Consumer Discretionary,Education Services,S&P 400
 LPX,Louisiana-Pacific,Industrials,Building Products,S&P 400
 LSCC,Lattice Semiconductor,Information Technology,Semiconductors,S&P 400
 LSTR,Landstar System,Industrials,Cargo Ground Transportation,S&P 400
+LTH,"Life Time, Inc.",Consumer Discretionary,Leisure Facilities,S&P 400
 M,Macy's,Consumer Discretionary,Broadline Retail,S&P 400
 MANH,Manhattan Associates,Information Technology,Application Software,S&P 400
 MAT,Mattel,Consumer Discretionary,Leisure Products,S&P 400
@@ -846,6 +847,7 @@ SUI,Sun Communities,Real Estate,Single-Family Residential REITs,S&P 400
 SWX,Southwest Gas Corp,Utilities,Gas Utilities,S&P 400
 SYNA,Synaptics,Information Technology,Semiconductors,S&P 400
 TEX,Terex,Industrials,Construction Machinery & Heavy Transportation Equipment,S&P 400
+TGTX,TG Therapeutics,Health Care,Biotechnology,S&P 400
 THC,Tenet Health,Health Care,Health Care Facilities,S&P 400
 THG,Hanover Insurance,Financials,Property & Casualty Insurance,S&P 400
 THO,Thor Industries,Consumer Discretionary,Leisure Products,S&P 400
@@ -886,7 +888,6 @@ WCC,WESCO International,Industrials,Trading Companies & Distributors,S&P 400
 WEX,WEX Inc.,Financials,Transaction & Payment Processing Services,S&P 400
 WFRD,Weatherford International,Energy,Oil & Gas Equipment & Services,S&P 400
 WH,Wyndham Hotels & Resorts,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",S&P 400
-WHR,Whirlpool Corporation,Consumer Discretionary,Household Appliances,S&P 400
 WING,Wingstop,Consumer Discretionary,Restaurants,S&P 400
 WLK,Westlake Corporation,Materials,Specialty Chemicals,S&P 400
 WMG,Warner Music Group,Communication Services,Movies & Entertainment,S&P 400
@@ -1216,7 +1217,6 @@ LQDA,Liquidia Corporation,Health Care,Pharmaceuticals,S&P 600
 LQDT,"Liquidity Services, Inc.",Industrials,Diversified Support Services,S&P 600
 LRN,"Stride, Inc.",Consumer Discretionary,Education Services,S&P 600
 LTC,"LTC Properties, Inc.",Real Estate,Health Care REITs,S&P 600
-LTH,"Life Time Group Holdings, Inc.",Consumer Discretionary,Leisure Facilities,S&P 600
 LUMN,Lumen Technologies,Communication Services,Alternative Carriers,S&P 600
 LW,Lamb Weston,Consumer Staples,Packaged Foods & Meats,S&P 600
 LYFT,"Lyft, Inc.",Industrials,Passenger Ground Transportation,S&P 600
@@ -1419,7 +1419,6 @@ TDW,"Tidewater, Inc.",Energy,Oil & Gas Equipment & Services,S&P 600
 TENB,"Tenable, Inc.",Information Technology,Application Software,S&P 600
 TFIN,"Triumph Bancorp, Inc.",Financials,Regional Banks,S&P 600
 TFX,Teleflex,Health Care,Health Care Equipment,S&P 600
-TGTX,"TG Therapeutics, Inc.",Health Care,Biotechnology,S&P 600
 THRM,Gentherm Incorporated,Consumer Discretionary,Automotive Parts & Equipment,S&P 600
 TILE,"Interface, Inc.",Industrials,Office Services & Supplies,S&P 600
 TMDX,"TransMedics Group, Inc.",Health Care,Health Care Equipment,S&P 600
